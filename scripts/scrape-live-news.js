@@ -120,6 +120,7 @@ function detectPairs(title, desc) {
   }
   if (/eur\/pln|eurpln/.test(text)) pairs.add('EUR/PLN');
   if (/usd\/pln|usdpln/.test(text)) pairs.add('USD/PLN');
+  if (/\bron\b|eur\/ron|eurron|leu\b|lei\b|\bbnr\b|roumanie|romania|romanian|bucharest|bucarest/.test(text)) pairs.add('EUR/RON');
   if (/\bhuf\b|forint|\bmnb\b|hongrie|hungary|hungarian|usd\/huf|usdhuf/.test(text)) pairs.add('USD/HUF');
   if (/\bczk\b|koruna|couronne tchèque|\bcnb\b|république tchèque|czech|czk\/usd|czkusd/.test(text)) pairs.add('CZK/USD');
   if (/\bgbp\b|pound|sterling|\bboe\b|bank of england|banque d'angleterre|livre sterling|eur\/gbp|gbp\/usd/.test(text)) {
