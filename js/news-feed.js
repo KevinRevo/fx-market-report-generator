@@ -115,6 +115,10 @@ window.NewsFeed = (() => {
     const curDay = now.getDate();
     const curHour = now.getHours();
 
+    // Year rollover handling: Jan/Feb events are FUTURE when we are in Nov/Dec
+    if (curMonth >= 11 && month <= 2) return false;
+    if (curMonth <= 2 && month >= 11) return true;
+
     // Past month
     if (month < curMonth) return true;
     if (month > curMonth) return false;
@@ -791,41 +795,41 @@ window.NewsFeed = (() => {
             enabled: true
           }
         ],
-        // Strictly current/future catalysts (>= 17/11/2026)
+        // Strictly current/future catalysts (>= 02/12/2026)
         upcomingEvents: [
-          {
-            id: 'ue-eurusd-nov-3',
-            title: 'Publication définitive de l\'inflation IPCH en Zone Euro (17/11)',
-            url: 'https://fr.tradingeconomics.com/euro-area/inflation-cpi',
-            desc: 'Tous les regards sont tournés vers Christine Lagarde pour évaluer le rythme de désinflation des services.',
-            enabled: true
-          },
-          {
-            id: 'ue-eurusd-nov-4',
-            title: 'Minutes du FOMC de la Réserve Fédérale (18/11)',
-            url: 'https://fr.tradingeconomics.com/united-states/interest-rate',
-            desc: 'Révélation des discussions internes du comité de politique monétaire américain sur le rythme futur des taux directeurs.',
-            enabled: true
-          },
-          {
-            id: 'ue-eurusd-nov-5',
-            title: 'Indices flash PMI d\'activité économique en Zone Euro & États-Unis (20/11)',
-            url: 'https://fr.tradingeconomics.com/calendar',
-            desc: 'Baromètre avancé de la croissance industrielle et des services de part et d\'autre de l\'Atlantique.',
-            enabled: true
-          },
-          {
-            id: 'ue-eurusd-nov-6',
-            title: 'Comptes rendus de politique monétaire de la BCE (26/11)',
-            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.fr.html',
-            desc: 'Détail des débats au sein du Conseil des gouverneurs de la BCE sur la trajectoire des taux.',
-            enabled: true
-          },
           {
             id: 'ue-eurusd-dec-1',
             title: 'Rapport mensuel sur l\'emploi américain (NFP) (04/12)',
             url: 'https://fr.tradingeconomics.com/united-states/non-farm-payrolls',
             desc: 'Indicateur majeur pour le marché du travail américain avant la dernière réunion FOMC de l\'année.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurusd-dec-2',
+            title: 'Réunion et décision de politique monétaire de la BCE (10/12)',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.fr.html',
+            desc: 'Décision sur les taux directeurs et nouvelles projections macroéconomiques de la Banque Centrale Européenne.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurusd-dec-3',
+            title: 'Décision de politique monétaire du FOMC (Réserve Fédérale) (16/12)',
+            url: 'https://fr.tradingeconomics.com/united-states/interest-rate',
+            desc: 'Dernier comité monétaire américain de 2026 et mise à jour des projections de taux (dot plot) pour 2027.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurusd-dec-4',
+            title: 'Publication définitive de l\'inflation IPCH en Zone Euro (18/12)',
+            url: 'https://fr.tradingeconomics.com/euro-area/inflation-cpi',
+            desc: 'Baromètre clé de la désinflation des services et de la trajectoire des taux européens pour 2027.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurusd-jan-1',
+            title: 'Rapport mensuel sur l\'emploi américain (NFP) de décembre (08/01)',
+            url: 'https://fr.tradingeconomics.com/united-states/non-farm-payrolls',
+            desc: 'Premier indicateur majeur de l\'emploi américain de l\'année 2027.',
             enabled: true
           }
         ]
@@ -857,41 +861,41 @@ window.NewsFeed = (() => {
             enabled: true
           }
         ],
-        // Strictly current/future catalysts (>= 17/11/2026)
+        // Strictly current/future catalysts (>= 02/12/2026)
         upcomingEvents: [
-          {
-            id: 'ue-eurusd-en-nov-3',
-            title: 'Eurozone Final HICP Inflation Data (17/11)',
-            url: 'https://tradingeconomics.com/euro-area/inflation-cpi',
-            desc: 'Key release for Christine Lagarde to assess services disinflation momentum and ECB rate cut timing.',
-            enabled: true
-          },
-          {
-            id: 'ue-eurusd-en-nov-4',
-            title: 'Federal Reserve FOMC Minutes (18/11)',
-            url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm',
-            desc: 'In-depth insight into policymakers\' discussions regarding the path of monetary policy and balance sheet reduction.',
-            enabled: true
-          },
-          {
-            id: 'ue-eurusd-en-nov-5',
-            title: 'Eurozone & US Flash PMI Business Activity (20/11)',
-            url: 'https://www.fxstreet.com/economic-calendar',
-            desc: 'Leading indicator of transatlantic manufacturing and services activity across major developed economies.',
-            enabled: true
-          },
-          {
-            id: 'ue-eurusd-en-nov-6',
-            title: 'ECB Monetary Policy Meeting Accounts (26/11)',
-            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.en.html',
-            desc: 'Detailed record of Governing Council deliberations and forward policy considerations.',
-            enabled: true
-          },
           {
             id: 'ue-eurusd-en-dec-1',
             title: 'US Non-Farm Payrolls (NFP) Release (04/12)',
             url: 'https://tradingeconomics.com/united-states/non-farm-payrolls',
             desc: 'Crucial US labor market scorecard ahead of the December Federal Reserve policy decision.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurusd-en-dec-2',
+            title: 'ECB Governing Council Rate Decision (10/12)',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.en.html',
+            desc: 'Monetary policy decision and updated Eurosystem macroeconomic projections.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurusd-en-dec-3',
+            title: 'Federal Reserve FOMC Rate Decision & Dot Plot (16/12)',
+            url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm',
+            desc: 'Final 2026 FOMC decision and updated Summary of Economic Projections for 2027.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurusd-en-dec-4',
+            title: 'Eurozone Final HICP Inflation Data (18/12)',
+            url: 'https://tradingeconomics.com/euro-area/inflation-cpi',
+            desc: 'Key gauge of services disinflation momentum and 2027 ECB policy trajectory.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurusd-en-jan-1',
+            title: 'US December Non-Farm Payrolls (NFP) (08/01)',
+            url: 'https://tradingeconomics.com/united-states/non-farm-payrolls',
+            desc: 'First major US labor market release of 2027.',
             enabled: true
           }
         ]
@@ -920,10 +924,10 @@ window.NewsFeed = (() => {
         ],
         upcomingEvents: [
           {
-            id: 'ue-eurchf-nov-2',
-            title: 'Indicateurs d\'activité PMI Zone Euro & Suisse (20/11)',
+            id: 'ue-eurchf-dec-0',
+            title: 'Publication de l\'inflation CPI en Suisse (03/12)',
             url: 'https://fr.tradingeconomics.com/switzerland/inflation-cpi',
-            desc: 'Toute nouvelle dégradation manufacturière en zone euro renforcera les flux de repli vers le franc suisse.',
+            desc: 'Donnée déterminante pour évaluer la marge de manœuvre de la BNS sur les taux et le franc suisse.',
             enabled: true
           },
           {
@@ -931,6 +935,13 @@ window.NewsFeed = (() => {
             title: 'Décision de politique monétaire de la BNS (10/12)',
             url: 'https://www.snb.ch/fr/',
             desc: 'Ajustement des prévisions d\'inflation suisses et orientations sur les interventions de change.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurchf-dec-2',
+            title: 'Réunion de politique monétaire de la BCE (10/12)',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.fr.html',
+            desc: 'Impact direct sur le différentiel de rendement Zone Euro / Suisse.',
             enabled: true
           }
         ]
@@ -957,10 +968,10 @@ window.NewsFeed = (() => {
         ],
         upcomingEvents: [
           {
-            id: 'ue-eurchf-en-nov-2',
-            title: 'Eurozone & Swiss Flash PMI Business Activity (20/11)',
+            id: 'ue-eurchf-en-dec-0',
+            title: 'Swiss CPI Inflation Release (03/12)',
             url: 'https://tradingeconomics.com/switzerland/inflation-cpi',
-            desc: 'Further industrial softness in the Eurozone will reinforce defensive safe-haven capital allocations into CHF.',
+            desc: 'Key price gauge shaping SNB policy rate expectations and franc intervention risk.',
             enabled: true
           },
           {
@@ -968,6 +979,13 @@ window.NewsFeed = (() => {
             title: 'SNB Monetary Policy Assessment (10/12)',
             url: 'https://www.snb.ch/en/',
             desc: 'Updated Swiss CPI projections and guidance on potential FX market interventions.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurchf-en-dec-2',
+            title: 'ECB Governing Council Rate Decision (10/12)',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.en.html',
+            desc: 'Direct catalyst for the Eurozone-Switzerland sovereign yield spread.',
             enabled: true
           }
         ]
@@ -996,24 +1014,24 @@ window.NewsFeed = (() => {
         ],
         upcomingEvents: [
           {
-            id: 'ue-eurpln-nov-3',
-            title: 'Publication définitive de l\'inflation IPCH en Zone Euro (17/11)',
-            url: 'https://fr.tradingeconomics.com/euro-area/inflation-cpi',
-            desc: 'Tous les regards sont tournés vers Christine Lagarde pour évaluer le rythme de désinflation en Europe centrale et occidentale.',
-            enabled: true
-          },
-          {
-            id: 'ue-eurpln-nov-4',
-            title: 'Production industrielle et ventes au détail en Pologne (21/11)',
-            url: 'https://fr.tradingeconomics.com/poland/inflation-cpi',
-            desc: 'Indicateurs mensuels d\'activité pour confirmer la dynamique de croissance du zloty en fin d\'année.',
-            enabled: true
-          },
-          {
             id: 'ue-eurpln-dec-1',
             title: 'Décision de politique monétaire de la NBP (02/12)',
             url: 'https://fr.tradingeconomics.com/poland/interest-rate',
-            desc: 'Prochaine réunion du Conseil de politique monétaire polonais sur le maintien des taux à 5,75 %.',
+            desc: 'Réunion du Conseil de politique monétaire polonais sur le maintien des taux à 5,75 %.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurpln-dec-2',
+            title: 'Réunion de politique monétaire de la BCE (10/12)',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.fr.html',
+            desc: 'Impact direct sur le différentiel de portage entre l\'Euro et le Zloty polonais.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurpln-dec-3',
+            title: 'Publication définitive de l\'inflation CPI en Pologne (15/12)',
+            url: 'https://fr.tradingeconomics.com/poland/inflation-cpi',
+            desc: 'Confirmation de la trajectoire des prix à la consommation en Europe centrale.',
             enabled: true
           }
         ]
@@ -1040,24 +1058,24 @@ window.NewsFeed = (() => {
         ],
         upcomingEvents: [
           {
-            id: 'ue-eurpln-en-nov-3',
-            title: 'Eurozone Final HICP Inflation Data (17/11)',
-            url: 'https://tradingeconomics.com/euro-area/inflation-cpi',
-            desc: 'Benchmark price index release influencing cross-currency flows across Central and Eastern Europe.',
-            enabled: true
-          },
-          {
-            id: 'ue-eurpln-en-nov-4',
-            title: 'Poland Industrial Output & Retail Sales (21/11)',
-            url: 'https://tradingeconomics.com/poland/inflation-cpi',
-            desc: 'Monthly hard data indicators guiding late-year policy positioning for the Polish central bank.',
-            enabled: true
-          },
-          {
             id: 'ue-eurpln-en-dec-1',
             title: 'NBP Monetary Policy Rate Decision (02/12)',
             url: 'https://nbp.pl/en/monetary-policy/mpc-schedule/',
             desc: 'Key rate review testing whether Poland retains its 5.75% carry advantage heading into 2027.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurpln-en-dec-2',
+            title: 'ECB Governing Council Rate Decision (10/12)',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.en.html',
+            desc: 'Direct driver for the EUR/PLN carry differential heading into year-end.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurpln-en-dec-3',
+            title: 'Poland Final CPI Inflation Print (15/12)',
+            url: 'https://tradingeconomics.com/poland/inflation-cpi',
+            desc: 'Key inflation check guiding NBP forward rate guidance for Q1 2027.',
             enabled: true
           }
         ]
@@ -1086,17 +1104,24 @@ window.NewsFeed = (() => {
         ],
         upcomingEvents: [
           {
-            id: 'ue-usdhuf-nov-2',
-            title: 'Réunion de politique monétaire de la MNB (24/11)',
+            id: 'ue-usdhuf-dec-1',
+            title: 'Publication mensuelle de l\'inflation CPI en Hongrie (08/12)',
+            url: 'https://fr.tradingeconomics.com/hungary/inflation-cpi',
+            desc: 'Indicateur déterminant pour la trajectoire des taux de la MNB en fin d\'année.',
+            enabled: true
+          },
+          {
+            id: 'ue-usdhuf-dec-2',
+            title: 'Réunion de politique monétaire de la MNB (15/12)',
             url: 'https://fr.tradingeconomics.com/hungary/interest-rate',
             desc: 'Toute velléité d\'assouplissement prématuré risquerait de déclencher un nouvel accès de faiblesse sur le forint.',
             enabled: true
           },
           {
-            id: 'ue-usdhuf-dec-1',
-            title: 'Publication mensuelle de l\'inflation CPI en Hongrie (08/12)',
-            url: 'https://fr.tradingeconomics.com/hungary/inflation-cpi',
-            desc: 'Indicateur déterminant pour la trajectoire des taux de la MNB en fin d\'année.',
+            id: 'ue-usdhuf-dec-3',
+            title: 'Décision de politique monétaire du FOMC (Réserve Fédérale) (16/12)',
+            url: 'https://fr.tradingeconomics.com/united-states/interest-rate',
+            desc: 'Catalyseur majeur pour le dollar américain face aux devises d\'Europe centrale.',
             enabled: true
           }
         ]
@@ -1123,17 +1148,24 @@ window.NewsFeed = (() => {
         ],
         upcomingEvents: [
           {
-            id: 'ue-usdhuf-en-nov-2',
-            title: 'National Bank of Hungary (MNB) Policy Meeting (24/11)',
+            id: 'ue-usdhuf-en-dec-1',
+            title: 'Hungary Monthly CPI Inflation Release (08/12)',
+            url: 'https://tradingeconomics.com/hungary/inflation-cpi',
+            desc: 'Crucial inflation scorecard guiding year-end MNB monetary policy decisions.',
+            enabled: true
+          },
+          {
+            id: 'ue-usdhuf-en-dec-2',
+            title: 'National Bank of Hungary (MNB) Policy Meeting (15/12)',
             url: 'https://tradingeconomics.com/hungary/interest-rate',
             desc: 'Any dovish surprise would risk triggering a sharp sell-off in the forint against the dollar.',
             enabled: true
           },
           {
-            id: 'ue-usdhuf-en-dec-1',
-            title: 'Hungary Monthly CPI Inflation Release (08/12)',
-            url: 'https://tradingeconomics.com/hungary/inflation-cpi',
-            desc: 'Crucial inflation scorecard guiding year-end MNB monetary policy decisions.',
+            id: 'ue-usdhuf-en-dec-3',
+            title: 'Federal Reserve FOMC Rate Decision (16/12)',
+            url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm',
+            desc: 'Major USD yield catalyst directly impacting Central European currency pairs.',
             enabled: true
           }
         ]
@@ -1162,17 +1194,17 @@ window.NewsFeed = (() => {
         ],
         upcomingEvents: [
           {
-            id: 'ue-czkusd-nov-2',
-            title: 'Conférence de presse et décision sur les taux de la CNB (26/11)',
-            url: 'https://fr.tradingeconomics.com/czech-republic/interest-rate',
-            desc: 'Orientation des gouverneurs tchèques sur la gestion active de la stabilité du taux de change.',
-            enabled: true
-          },
-          {
             id: 'ue-czkusd-dec-1',
             title: 'Publication de l\'inflation CPI en République tchèque (10/12)',
             url: 'https://fr.tradingeconomics.com/czech-republic/inflation-cpi',
             desc: 'Mesure de la trajectoire des prix à la consommation pour le début de l\'année 2027.',
+            enabled: true
+          },
+          {
+            id: 'ue-czkusd-dec-2',
+            title: 'Conférence de presse et décision sur les taux de la CNB (17/12)',
+            url: 'https://fr.tradingeconomics.com/czech-republic/interest-rate',
+            desc: 'Orientation des gouverneurs tchèques sur la gestion active de la stabilité du taux de change.',
             enabled: true
           }
         ]
@@ -1199,17 +1231,17 @@ window.NewsFeed = (() => {
         ],
         upcomingEvents: [
           {
-            id: 'ue-czkusd-en-nov-2',
-            title: 'CNB Monetary Policy Meeting & Economic Forecast (26/11)',
-            url: 'https://tradingeconomics.com/czech-republic/interest-rate',
-            desc: 'Board forward guidance regarding active exchange rate stabilization and 2027 macroeconomic targets.',
-            enabled: true
-          },
-          {
             id: 'ue-czkusd-en-dec-1',
             title: 'Czech CPI Inflation Report (10/12)',
             url: 'https://tradingeconomics.com/czech-republic/inflation-cpi',
             desc: 'Key price gauge informing early 2027 CNB monetary positioning.',
+            enabled: true
+          },
+          {
+            id: 'ue-czkusd-en-dec-2',
+            title: 'CNB Monetary Policy Meeting & Economic Forecast (17/12)',
+            url: 'https://tradingeconomics.com/czech-republic/interest-rate',
+            desc: 'Board forward guidance regarding active exchange rate stabilization and 2027 macroeconomic targets.',
             enabled: true
           }
         ]
@@ -1238,17 +1270,17 @@ window.NewsFeed = (() => {
         ],
         upcomingEvents: [
           {
-            id: 'ue-eurgbp-nov-2',
-            title: 'Publication de l\'inflation CPI au Royaume-Uni (18/11)',
-            url: 'https://fr.tradingeconomics.com/united-kingdom/inflation-cpi',
-            desc: 'Un chiffre supérieur aux attentes confortera la fermeté de la livre face à la monnaie unique.',
+            id: 'ue-eurgbp-dec-0',
+            title: 'Décision de politique monétaire de la BCE (10/12)',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.fr.html',
+            desc: 'Impact direct sur l\'écart de taux entre la Zone Euro et le Royaume-Uni.',
             enabled: true
           },
           {
-            id: 'ue-eurgbp-nov-3',
-            title: 'Indices Flash PMI Royaume-Uni & Zone Euro (20/11)',
-            url: 'https://fr.tradingeconomics.com/calendar',
-            desc: 'Baromètre avancé testant la résilience de l\'activité manufacturière et tertiaire britannique.',
+            id: 'ue-eurgbp-dec-0b',
+            title: 'Publication de l\'inflation CPI au Royaume-Uni (16/12)',
+            url: 'https://fr.tradingeconomics.com/united-kingdom/inflation-cpi',
+            desc: 'Un chiffre supérieur aux attentes confortera la fermeté de la livre face à la monnaie unique.',
             enabled: true
           },
           {
@@ -1282,17 +1314,17 @@ window.NewsFeed = (() => {
         ],
         upcomingEvents: [
           {
-            id: 'ue-eurgbp-en-nov-2',
-            title: 'UK CPI Inflation Release (18/11)',
-            url: 'https://tradingeconomics.com/united-kingdom/inflation-cpi',
-            desc: 'Higher-than-expected inflation would solidify Sterling strength against the single currency.',
+            id: 'ue-eurgbp-en-dec-0',
+            title: 'ECB Governing Council Rate Decision (10/12)',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.en.html',
+            desc: 'Direct catalyst for the EUR/GBP interest rate differential.',
             enabled: true
           },
           {
-            id: 'ue-eurgbp-en-nov-3',
-            title: 'UK & Eurozone Flash PMI Business Activity (20/11)',
-            url: 'https://www.fxstreet.com/economic-calendar',
-            desc: 'Transatlantic flash indicators tracking private sector output across Britain and the continent.',
+            id: 'ue-eurgbp-en-dec-0b',
+            title: 'UK CPI Inflation Release (16/12)',
+            url: 'https://tradingeconomics.com/united-kingdom/inflation-cpi',
+            desc: 'Higher-than-expected inflation would solidify Sterling strength against the single currency.',
             enabled: true
           },
           {
@@ -1417,15 +1449,74 @@ window.NewsFeed = (() => {
       } catch (_) {}
 
       // 2. If running on static host (e.g. GitHub Pages), fetch static pre-scraped json
+      let staticTimestamp = 0;
       if (!liveArticles || liveArticles.length === 0) {
         try {
           const res = await fetch(`./data/live-press-review.json?t=${Date.now()}`, { signal: AbortSignal.timeout(5000) });
           if (res.ok) {
             const json = await res.json();
+            if (json.timestamp) staticTimestamp = new Date(json.timestamp).getTime() || 0;
             if (json.success && Array.isArray(json.articles) && json.articles.length > 0) {
               liveArticles = json.articles;
             }
           }
+        } catch (_) {}
+      }
+
+      // 2b. Browser-side live RSS fallback if static JSON is stale (> 4h) or force-refreshed on static hosting
+      let clientRssItems = [];
+      const isStaticStale = !staticTimestamp || (Date.now() - staticTimestamp > 4 * 3600 * 1000);
+      if ((!liveArticles || liveArticles.length === 0 || (isStaticStale && !window.location.hostname.includes('localhost')) || force) && typeof fetch === 'function') {
+        try {
+          const rssFeeds = [
+            { id: 'investing_fr_fx', name: 'Investing.com (FR)', lang: 'fr', url: 'https://fr.investing.com/rss/news_1.rss' },
+            { id: 'fxstreet', name: 'FXStreet', lang: 'en', url: 'https://www.fxstreet.com/rss/news' },
+            { id: 'investing_en', name: 'Investing.com', lang: 'en', url: 'https://www.investing.com/rss/news_1.rss' }
+          ];
+          const rssResults = await Promise.allSettled(rssFeeds.map(f =>
+            fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`, {
+              signal: AbortSignal.timeout(4500)
+            }).then(r => r.json()).then(data => ({ feed: f, data }))
+          ));
+          const nowRss = Date.now();
+          const MAX_AGE_RSS = 14 * 24 * 3600 * 1000;
+          rssResults.forEach(res => {
+            if (res.status === 'fulfilled' && res.value?.data?.status === 'ok' && Array.isArray(res.value.data.items)) {
+              const feed = res.value.feed;
+              res.value.data.items.forEach(item => {
+                if (!item.title || !item.link || !item.pubDate) return;
+                const d = new Date(item.pubDate.replace(' ', 'T') + (item.pubDate.includes('T') || item.pubDate.includes('GMT') ? '' : 'Z'));
+                if (isNaN(d.getTime())) return;
+                const pTime = d.getTime();
+                if (nowRss - pTime > MAX_AGE_RSS || pTime - nowRss > 24 * 3600 * 1000) return;
+
+                const cleanDesc = (item.description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+                const artDate = d.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: '2-digit', year: 'numeric' });
+                const artIso = d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+                const isToday = isArticleToday(pTime, artDate, artIso);
+
+                clientRssItems.push({
+                  id: feed.id + '-rss-' + pTime + '-' + Math.random().toString(36).substr(2, 5),
+                  title: item.title.trim(),
+                  summary: cleanDesc.length > 200 ? cleanDesc.slice(0, 197) + '...' : cleanDesc,
+                  link: item.link,
+                  publisher: feed.name,
+                  sourceId: feed.id,
+                  lang: feed.lang,
+                  category: detectClientCategory(item.title, cleanDesc),
+                  pairs: detectClientPairs(item.title, cleanDesc),
+                  isToday,
+                  isKeyDossier: !isToday,
+                  importanceScore: isToday ? 85 : 65,
+                  pubTime: pTime,
+                  isoDate: artIso,
+                  dateStr: artDate,
+                  timeAgo: computeDynamicTimeAgo(pTime, artDate),
+                  type: isToday ? 'today' : 'key_dossier'
+                });
+              });
+            }
+          });
         } catch (_) {}
       }
 
@@ -1506,7 +1597,8 @@ window.NewsFeed = (() => {
         });
       };
 
-      // Priority 1: Live server-scraped & static JSON articles (clean, verified, recent)
+      // Priority 1: Live RSS, server-scraped & static JSON articles (clean, verified, recent)
+      (clientRssItems || []).forEach(addArticle);
       (liveArticles || []).forEach(addArticle);
       (clientLiveItems || []).forEach(addArticle);
 
@@ -1519,9 +1611,12 @@ window.NewsFeed = (() => {
         state.articles = combined.sort((a, b) => {
           if (a.isToday && !b.isToday) return -1;
           if (!a.isToday && b.isToday) return 1;
+          const scoreDiff = (b.importanceScore || 0) - (a.importanceScore || 0);
+          if (Math.abs(scoreDiff) >= 15) return scoreDiff;
           return (b.pubTime || 0) - (a.pubTime || 0);
         });
         state.lastUpdated = new Date();
+        syncLatestImportantNewsIntoEmail();
 
         if (window.App && window.App.showToast) {
           const todayCount = state.articles.filter(a => a.isToday).length;
@@ -2679,11 +2774,74 @@ Kevin Saudubray`;
     bindEvents();
   }
 
+  // ─── Retain Top Most Important & Latest Live News in Email Key Drivers ───
+  function syncLatestImportantNewsIntoEmail() {
+    if (!Array.isArray(state.articles) || state.articles.length === 0) return;
+    const pair = state.email.pair || 'EUR/USD';
+    const lang = state.email.lang || 'fr';
+    const isEn = (lang === 'en');
+    const now = Date.now();
+    const MAX_EMAIL_NEWS_AGE = 7 * 24 * 3600 * 1000;
+
+    // Filter strictly by exact language + recent (<= 7 days)
+    const langFresh = state.articles.filter(a =>
+      a.lang === lang &&
+      a.link &&
+      (!a.pubTime || (now - a.pubTime <= MAX_EMAIL_NEWS_AGE))
+    );
+    if (langFresh.length === 0) return;
+
+    // Prefer exact pair match, then general EUR/USD macro drivers
+    const pairMatches = langFresh.filter(a => Array.isArray(a.pairs) && a.pairs.includes(pair));
+    const pool = pairMatches.length >= 2
+      ? pairMatches
+      : [...pairMatches, ...langFresh.filter(a => !pairMatches.includes(a))];
+
+    // Sort by today + importanceScore + recency
+    const ranked = pool.slice().sort((a, b) => {
+      if (a.isToday && !b.isToday) return -1;
+      if (!a.isToday && b.isToday) return 1;
+      const sDiff = (b.importanceScore || 50) - (a.importanceScore || 50);
+      if (Math.abs(sDiff) >= 10) return sDiff;
+      return (b.pubTime || 0) - (a.pubTime || 0);
+    });
+
+    const top2 = ranked.slice(0, 2);
+    if (top2.length === 0) return;
+
+    // Remove previously auto-injected live news items, keep core drivers & user-added items
+    const baseFactors = (state.email.keyFactors || []).filter(k => !k.isAutoLiveNews);
+
+    const newLiveFactors = top2.map((art, idx) => {
+      const shortDate = art.dateStr ? art.dateStr.slice(0, 5) : getTodayDateStr();
+      const cleanTitle = art.title.replace(/\s*\(\d{1,2}[\/\-]\d{1,2}\)\s*$/, '').trim();
+      const formattedTitle = `${cleanTitle} (${shortDate})`;
+      const descText = (art.impact || art.summary || '').trim() ||
+        (isEn ? `Latest ${art.publisher} market update on ${pair}.` : `Dernière actualité ${art.publisher} impactant la paire ${pair}.`);
+
+      return {
+        id: `kf-live-${idx}-${art.id || Date.now()}`,
+        title: formattedTitle,
+        url: art.link,
+        desc: descText,
+        enabled: true,
+        isAutoLiveNews: true
+      };
+    });
+
+    // Avoid duplicating an existing manual factor with the same URL or title
+    const uniqueLive = newLiveFactors.filter(nl =>
+      !baseFactors.some(bf => bf.url === nl.url || bf.title.toLowerCase().slice(0, 25) === nl.title.toLowerCase().slice(0, 25))
+    );
+
+    // Put the latest live news at the top of keyFactors, followed by core structural drivers (max 4 total)
+    state.email.keyFactors = [...uniqueLive, ...baseFactors].slice(0, 4);
+  }
+
   // ─── Automated Sanitation: Expired Events Moved to Key Drivers, Strictly Upcoming Kept ───
   function sanitizeUpcomingEvents() {
     const pair = state.email.pair || 'EUR/USD';
     const lang = state.email.lang || 'fr';
-    const isEn = (lang === 'en');
 
     // 1. Identify which events in upcomingEvents have expired
     const expiredList = (state.email.upcomingEvents || []).filter(u => isEventExpired(u.title));
@@ -2709,27 +2867,7 @@ Kevin Saudubray`;
       }
     });
 
-    // 4. Ensure EUR/USD specifically reflects recent major drivers (NFP 06/11, BoE 05/11, Midterms 04/11)
-    if (pair === 'EUR/USD') {
-      const hasNfp = state.email.keyFactors.some(k => /nfp|payrolls|emploi américain/i.test(k.title));
-      if (!hasNfp) {
-        state.email.keyFactors.push(isEn ? {
-          id: 'kf-eurusd-en-nfp',
-          title: 'US Non-Farm Payrolls (NFP) Beat Confirms Resilient Labor Market (06/11)',
-          url: 'https://tradingeconomics.com/united-states/non-farm-payrolls',
-          desc: 'US job additions exceeded expectations last Friday, underlining domestic resilience, dampening rapid Fed cut expectations, and lifting the greenback against the Euro.',
-          enabled: true
-        } : {
-          id: 'kf-eurusd-fr-nfp',
-          title: 'Rapport sur l\'emploi américain (NFP) supérieur aux attentes (06/11)',
-          url: 'https://fr.tradingeconomics.com/united-states/non-farm-payrolls',
-          desc: 'Les créations d\'emplois aux États-Unis publiées vendredi ont confirmé la solidité du marché du travail, tempérant les anticipations de baisse rapide des taux de la Fed et propulsant le Dollar face à l\'Euro.',
-          enabled: true
-        });
-      }
-    }
-
-    // 5. If upcomingEvents has fewer than 3 items, refill with future catalysts from preset
+    // 4. If upcomingEvents has fewer than 2 items, refill with future catalysts from preset
     const preset = getPairPreset(pair, lang);
     if (preset && Array.isArray(preset.upcomingEvents)) {
       const futurePresets = preset.upcomingEvents.filter(u => !isEventExpired(u.title));
@@ -2749,15 +2887,16 @@ Kevin Saudubray`;
     const timeFormatted = `${String(curHour).padStart(2, '0')}:${curMinutes}`;
     const isEn = (state.email.lang === 'en');
 
-    // Execute deep automated sanitation
+    // Sync latest top-importance news in matching language + sanitize upcoming events
+    syncLatestImportantNewsIntoEmail();
     sanitizeUpcomingEvents();
 
     render();
 
     if (window.App && window.App.showToast) {
       const msg = isEn
-        ? `Email updated at ${timeFormatted}: expired catalysts shifted to Key Drivers, next upcoming events synchronized !`
-        : `Email mis à jour à ${timeFormatted} : événements passés basculés en Facteurs clés et prochains catalyseurs synchronisés !`;
+        ? `Email updated at ${timeFormatted}: latest top news injected and upcoming catalysts synchronized!`
+        : `Email mis à jour à ${timeFormatted} : dernières news clés intégrées et catalyseurs à venir synchronisés !`;
       window.App.showToast(msg, 'success');
     }
   }
@@ -2925,6 +3064,7 @@ Kevin Saudubray`;
         state.email.direction = preset.direction;
         state.email.keyFactors = JSON.parse(JSON.stringify(preset.keyFactors));
         state.email.upcomingEvents = JSON.parse(JSON.stringify(preset.upcomingEvents));
+        syncLatestImportantNewsIntoEmail();
         sanitizeUpcomingEvents();
 
         render();
@@ -2953,6 +3093,7 @@ Kevin Saudubray`;
         state.email.direction = preset.direction;
         state.email.keyFactors = JSON.parse(JSON.stringify(preset.keyFactors));
         state.email.upcomingEvents = JSON.parse(JSON.stringify(preset.upcomingEvents));
+        syncLatestImportantNewsIntoEmail();
         sanitizeUpcomingEvents();
         render();
         if (window.App && window.App.showToast) {
@@ -3332,8 +3473,16 @@ Kevin Saudubray`;
     return `<div id="news-feed-root" style="padding: 24px; min-height: calc(100vh - 70px);"></div>`;
   }
 
+  let autoRefreshStarted = false;
+
   function initPage() {
     sanitizeUpcomingEvents();
+    if (!autoRefreshStarted) {
+      autoRefreshStarted = true;
+      setInterval(() => {
+        fetchArticles(false);
+      }, 15 * 60 * 1000);
+    }
     if (state.articles.length === 0) {
       fetchArticles();
     } else {
