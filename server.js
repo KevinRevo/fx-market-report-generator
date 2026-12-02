@@ -25,6 +25,7 @@ const YAHOO_SYMBOLS = [
   { key: 'USD/HUF', symbol: 'USDHUF=X', flag: '🇺🇸/🇭🇺' },
   { key: 'EUR/PLN', symbol: 'EURPLN=X', flag: '🇪🇺/🇵🇱' },
   { key: 'USD/PLN', symbol: 'USDPLN=X', flag: '🇺🇸/🇵🇱' },
+  { key: 'EUR/RON', symbol: 'EURRON=X', flag: '🇪🇺/🇷🇴' },
   { key: 'Brent (USD/bbl)', symbol: 'BZ=F', flag: '🛢️' },
   { key: 'WTI (USD/bbl)', symbol: 'CL=F', flag: '🛢️' },
   { key: 'US 10Y Yield', symbol: '^TNX', flag: '🇺🇸' },
@@ -98,7 +99,7 @@ function formatPrice(key, num) {
   if (key === 'US 10Y Yield') return num.toFixed(3) + '%';
   if (key === 'EUR/USD' || key === 'EUR/CHF' || key === 'CHF/USD') return num.toFixed(4);
   if (key === 'CZK/USD') return num.toFixed(4);
-  if (key === 'EUR/PLN' || key === 'USD/PLN') return num.toFixed(4);
+  if (key === 'EUR/PLN' || key === 'USD/PLN' || key === 'EUR/RON') return num.toFixed(4);
   if (key === 'USD/HUF') return num.toFixed(2);
   if (key === 'Gold (USD/oz)') return Math.round(num).toLocaleString('en-US');
   if (key === 'S&P 500' || key === 'Euro Stoxx 50') return Math.round(num).toLocaleString('en-US');
@@ -465,6 +466,10 @@ function detectPairs(title, desc) {
   if (text.includes('eur/pln') || text.includes('eurpln')) pairs.add('EUR/PLN');
   if (text.includes('usd/pln') || text.includes('usdpln')) pairs.add('USD/PLN');
 
+  if (/\bron\b|eur\/ron|eurron|leu\b|lei\b|\bbnr\b|roumanie|romania|romanian|bucharest|bucarest/.test(text)) {
+    pairs.add('EUR/RON');
+  }
+
   if (text.includes('huf') || text.includes('forint') || text.includes('mnb') || text.includes('hungary') || text.includes('hongrie') || text.includes('usd/huf') || text.includes('usdhuf')) {
     pairs.add('USD/HUF');
   }
@@ -711,7 +716,7 @@ const server = http.createServer(async (req, res) => {
       const keyCount = articles.filter(a => a.isKeyDossier).length;
 
       const pairStats = {};
-      const pairsMonitored = ['EUR/USD', 'EUR/CHF', 'CHF/USD', 'EUR/PLN', 'USD/PLN', 'USD/HUF', 'CZK/USD', 'EUR/GBP'];
+      const pairsMonitored = ['EUR/USD', 'EUR/CHF', 'CHF/USD', 'EUR/PLN', 'USD/PLN', 'USD/HUF', 'CZK/USD', 'EUR/GBP', 'EUR/RON'];
       pairsMonitored.forEach(p => {
         pairStats[p] = articles.filter(a => Array.isArray(a.pairs) && a.pairs.includes(p)).length;
       });
