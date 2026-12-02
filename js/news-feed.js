@@ -59,7 +59,8 @@ window.NewsFeed = (() => {
     { code: 'USD/PLN', label: 'USD/PLN', flag: '🇺🇸/🇵🇱', desc: 'Dollar / Zloty Polonais' },
     { code: 'USD/HUF', label: 'USD/HUF', flag: '🇺🇸/🇭🇺', desc: 'Dollar / Forint Hongrois' },
     { code: 'CZK/USD', label: 'CZK/USD', flag: '🇨🇿/🇺🇸', desc: 'Couronne Tchèque / Dollar' },
-    { code: 'EUR/GBP', label: 'EUR/GBP', flag: '🇪🇺/🇬🇧', desc: 'Euro / Livre Sterling' }
+    { code: 'EUR/GBP', label: 'EUR/GBP', flag: '🇪🇺/🇬🇧', desc: 'Euro / Livre Sterling' },
+    { code: 'EUR/RON', label: 'EUR/RON', flag: '🇪🇺/🇷🇴', desc: 'Euro / Leu Roumain' }
   ];
 
   function getTodayDateStr() {
@@ -1336,6 +1337,96 @@ window.NewsFeed = (() => {
           }
         ]
       }
+    },
+    'EUR/RON': {
+      fr: {
+        period: "le début de l'automne",
+        movePct: '1.15 %',
+        direction: 'défaveur',
+        keyFactors: [
+          {
+            id: 'kf-eurron-1',
+            title: 'Taux directeur de la BNR (Banque Nationale de Roumanie) et portage du Leu',
+            url: 'https://fr.tradingeconomics.com/romania/interest-rate',
+            desc: 'La BNR maintient une politique monétaire prudente avec des taux directeurs élevés pour contenir l\'inflation et préserver la stabilité de l\'EUR/RON autour de 4,97-5,00.',
+            enabled: true
+          },
+          {
+            id: 'kf-eurron-2',
+            title: 'Déficit budgétaire roumain et dynamique de croissance en Europe de l\'Est',
+            url: 'https://fr.tradingeconomics.com/romania/gdp-growth',
+            desc: 'Les arbitrages fiscaux à Bucarest et les décaissements de fonds européens influencent directement les flux de capitaux sur le leu roumain.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ue-eurron-dec-1',
+            title: 'Réunion de politique monétaire de la BCE (10/12)',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.fr.html',
+            desc: 'Impact direct sur l\'écart de rendement entre la Zone Euro et la Roumanie.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurron-dec-2',
+            title: 'Publication de l\'inflation CPI en Roumanie (11/12)',
+            url: 'https://fr.tradingeconomics.com/romania/inflation-cpi',
+            desc: 'Indicateur clé testant la persistance des prix intérieurs avant la prochaine réunion de la BNR.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurron-jan-1',
+            title: 'Décision sur les taux de la Banque Nationale de Roumanie (BNR) (15/01)',
+            url: 'https://fr.tradingeconomics.com/romania/interest-rate',
+            desc: 'Première réunion monétaire de 2027 à Bucarest sur le maintien du différentiel de taux.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        period: 'early autumn',
+        movePct: '1.15 %',
+        direction: 'défaveur',
+        keyFactors: [
+          {
+            id: 'kf-eurron-en-1',
+            title: 'NBR Policy Rate Stance and Romanian Leu Carry Buffer',
+            url: 'https://tradingeconomics.com/romania/interest-rate',
+            desc: 'The National Bank of Romania maintains restrictive policy rates to curb inflation and anchor EUR/RON stability near the 4.97-5.00 corridor.',
+            enabled: true
+          },
+          {
+            id: 'kf-eurron-en-2',
+            title: 'Romania Fiscal Deficit Trajectory and EU Fund Inflows',
+            url: 'https://tradingeconomics.com/romania/gdp-growth',
+            desc: 'Fiscal consolidation measures in Bucharest and European cohesion fund disbursements steer institutional flows on the Leu.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ue-eurron-en-dec-1',
+            title: 'ECB Governing Council Rate Decision (10/12)',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.en.html',
+            desc: 'Direct driver for the Eurozone-Romania interest rate differential.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurron-en-dec-2',
+            title: 'Romania Monthly CPI Inflation Release (11/12)',
+            url: 'https://tradingeconomics.com/romania/inflation-cpi',
+            desc: 'Crucial price release guiding NBR monetary policy expectations heading into 2027.',
+            enabled: true
+          },
+          {
+            id: 'ue-eurron-en-jan-1',
+            title: 'National Bank of Romania (NBR) Rate Decision (15/01)',
+            url: 'https://tradingeconomics.com/romania/interest-rate',
+            desc: 'First 2027 policy meeting in Bucharest reviewing benchmark interest rates and Leu stability.',
+            enabled: true
+          }
+        ]
+      }
     }
   };
 
@@ -1361,9 +1452,10 @@ window.NewsFeed = (() => {
     activeSource: 'all',
     searchQuery: '',
     
-    // Commercial Email State (with language support: 'fr' or 'en')
+    // Commercial Email State (with language support: 'fr' or 'en' and version: 'v1' or 'v2')
     email: {
       lang: 'fr',
+      templateVersion: 'v1',
       clientName: 'XXXX',
       pair: 'EUR/USD',
       period: "la fin du mois d'août",
@@ -1402,6 +1494,7 @@ window.NewsFeed = (() => {
     if (text.includes('huf') || text.includes('forint') || text.includes('hungary')) pairs.add('USD/HUF');
     if (text.includes('czk') || text.includes('koruna') || text.includes('czech')) pairs.add('CZK/USD');
     if (text.includes('gbp') || text.includes('pound') || text.includes('sterling') || text.includes('boe')) { pairs.add('EUR/GBP'); }
+    if (/\bron\b|eur\/ron|leu\b|\bbnr\b|romania|roumanie/.test(text)) { pairs.add('EUR/RON'); }
     if (pairs.size === 0) pairs.add('EUR/USD');
     return Array.from(pairs);
   }
@@ -1770,47 +1863,79 @@ window.NewsFeed = (() => {
     `;
   }
 
-  // ─── Generate Exact Commercial Email (Bilingual FR / EN with "FX Forwards" & Future Dates) ───
+  // ─── Generate Exact Commercial Email (Bilingual FR / EN with "FX Forwards", Future Dates & V1/V2 Variants) ───
   function generateExactEmail(customEmail) {
     const e = customEmail || state.email;
     const isEn = (e.lang === 'en');
+    const isV2 = ((e.templateVersion || 'v1') === 'v2');
     const kf = (e.keyFactors || []).filter(x => x.enabled);
     const ue = (e.upcomingEvents || []).filter(x => x.enabled);
 
-    // Subject lines
-    const subject = isEn 
-      ? `Revolut Business - FX Forwards - Market Update`
-      : `Revolut Business - Couverture de change - Suivi de Marché`;
-
-    // English text components
-    const greeting = isEn ? `Hello ${e.clientName},` : `Bonjour ${e.clientName},`;
-    const introWish = isEn ? `I hope you are doing well.` : `J’espère que vous allez bien.`;
-    
     const moveDirectionText = isEn 
       ? (e.direction === 'défaveur' ? 'against your position' : 'in your favour')
       : (e.direction === 'défaveur' ? 'en votre défaveur' : 'en votre faveur');
 
-    const moveStatement = isEn
-      ? `Since ${e.period}, we have observed a <strong>${e.movePct}</strong> move ${moveDirectionText} on the ${e.pair} currency pair.`
-      : `Depuis ${e.period}, nous avons observé un mouvement de <strong>${e.movePct}</strong> ${moveDirectionText} sur la paire ${e.pair}.`;
+    // Subject lines
+    const subject = isV2
+      ? (isEn
+          ? `${e.pair} Market Update — Key Drivers & FX Forwards`
+          : `Market Update ${e.pair} — Point rapide de marché & Couverture de change`)
+      : (isEn 
+          ? `Revolut Business - FX Forwards - Market Update`
+          : `Revolut Business - Couverture de change - Suivi de Marché`);
 
-    const nextWeeksIntro = isEn
-      ? `Over the coming weeks, several major events are likely to directly impact the exchange rate. Please find more details below:`
-      : `Au cours des prochaines semaines, plusieurs événements majeurs sont susceptibles d'impacter directement le taux de change. Vous trouverez plus de détails ci-dessous :`;
+    const greeting = isV2
+      ? (isEn ? `Hi ${e.clientName},` : `Bonjour ${e.clientName},`)
+      : (isEn ? `Hello ${e.clientName},` : `Bonjour ${e.clientName},`);
 
-    const section1Title = isEn ? `Key Drivers` : `Facteurs clés`;
-    const section2Title = isEn ? `Upcoming Events` : `Événements à venir`;
+    const introWish = isV2
+      ? (isEn ? `Hope your week is going well.` : `J'espère que vous passez une excellente journée.`)
+      : (isEn ? `I hope you are doing well.` : `J’espère que vous allez bien.`);
+
+    const moveStatement = isV2
+      ? (isEn
+          ? `Sharing a quick <strong>${e.pair} Market Update</strong>: since ${e.period}, the pair has moved <strong>${e.movePct}</strong> ${moveDirectionText}, which directly impacts upcoming international cash flows.`
+          : `Voici un point rapide de marché sur l'évolution du <strong>${e.pair}</strong> : depuis ${e.period}, la paire affiche un mouvement de <strong>${e.movePct}</strong> ${moveDirectionText}, avec un impact direct sur vos prochains flux en devises.`)
+      : (isEn
+          ? `Since ${e.period}, we have observed a <strong>${e.movePct}</strong> move ${moveDirectionText} on the ${e.pair} currency pair.`
+          : `Depuis ${e.period}, nous avons observé un mouvement de <strong>${e.movePct}</strong> ${moveDirectionText} sur la paire ${e.pair}.`);
+
+    const nextWeeksIntro = isV2
+      ? (isEn
+          ? `Below is a concise summary of what is moving the market right now and the upcoming catalysts on our radar:`
+          : `Vous trouverez ci-dessous l'essentiel de ce qui anime le marché actuellement ainsi que les prochains rendez-vous à surveiller :`)
+      : (isEn
+          ? `Over the coming weeks, several major events are likely to directly impact the exchange rate. Please find more details below:`
+          : `Au cours des prochaines semaines, plusieurs événements majeurs sont susceptibles d'impacter directement le taux de change. Vous trouverez plus de détails ci-dessous :`);
+
+    const section1Title = isV2
+      ? (isEn ? `What is driving ${e.pair} right now` : `Ce qui anime le marché actuellement`)
+      : (isEn ? `Key Drivers` : `Facteurs clés`);
+
+    const section2Title = isV2
+      ? (isEn ? `Key catalysts on the radar` : `Prochains rendez-vous à surveiller`)
+      : (isEn ? `Upcoming Events` : `Événements à venir`);
 
     // Explicitly using "FX Forwards" in English as requested
-    const closingStatement = isEn
-      ? `I remain at your disposal should you wish to discuss this or look into setting up an FX Forwards line.`
-      : `Je reste à votre disposition si vous souhaitez en discuter ou si vous souhaitez reprendre une ligne de couverture de change.`;
+    const closingStatement = isV2
+      ? (isEn
+          ? `If you would like to secure your upcoming budgets or explore setting up an FX Forwards facility to protect your margins, I would be happy to run through a quick simulation with you.`
+          : `Si vous souhaitez sécuriser vos prochains budgets ou échanger 10 minutes sur la mise en place d'une ligne de couverture de change, je reste bien entendu à votre écoute.`)
+      : (isEn
+          ? `I remain at your disposal should you wish to discuss this or look into setting up an FX Forwards line.`
+          : `Je reste à votre disposition si vous souhaitez en discuter ou si vous souhaitez reprendre une ligne de couverture de change.`);
 
-    const calendarBooking = isEn
-      ? `Feel free to select a time slot that suits you best <a href="${e.agendaUrl}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 500;">directly in my calendar</a>.`
-      : `N'hésitez pas à sélectionner le créneau qui vous convient le mieux <a href="${e.agendaUrl}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 500;">directement dans mon agenda</a>.`;
+    const calendarBooking = isV2
+      ? (isEn
+          ? `You can pick a convenient 10-minute slot <a href="${e.agendaUrl}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 500;">directly in my calendar here</a>.`
+          : `Vous pouvez réserver directement un créneau de 10 minutes <a href="${e.agendaUrl}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 500;">dans mon agenda ici</a>.`)
+      : (isEn
+          ? `Feel free to select a time slot that suits you best <a href="${e.agendaUrl}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 500;">directly in my calendar</a>.`
+          : `N'hésitez pas à sélectionner le créneau qui vous convient le mieux <a href="${e.agendaUrl}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 500;">directement dans mon agenda</a>.`);
 
-    const signoff = isEn ? `Kind regards,` : `Bien cordialement,`;
+    const signoff = isV2
+      ? (isEn ? `Best regards,` : `Excellente journée et à très bientôt,`)
+      : (isEn ? `Kind regards,` : `Bien cordialement,`);
 
     // Exact Clean HTML formatted for Gmail & Outlook
     const htmlBody = `
@@ -1869,13 +1994,21 @@ window.NewsFeed = (() => {
 </div>`;
 
     // Plain text version
-    const plainTextMoveStatement = isEn
-      ? `Since ${e.period}, we have observed a ${e.movePct} move ${moveDirectionText} on the ${e.pair} currency pair.`
-      : `Depuis ${e.period}, nous avons observé un mouvement de ${e.movePct} ${moveDirectionText} sur la paire ${e.pair}.`;
+    const plainTextMoveStatement = isV2
+      ? (isEn
+          ? `Sharing a quick ${e.pair} Market Update: since ${e.period}, the pair has moved ${e.movePct} ${moveDirectionText}, which directly impacts upcoming international cash flows.`
+          : `Voici un point rapide de marché sur l'évolution du ${e.pair} : depuis ${e.period}, la paire affiche un mouvement de ${e.movePct} ${moveDirectionText}, avec un impact direct sur vos prochains flux en devises.`)
+      : (isEn
+          ? `Since ${e.period}, we have observed a ${e.movePct} move ${moveDirectionText} on the ${e.pair} currency pair.`
+          : `Depuis ${e.period}, nous avons observé un mouvement de ${e.movePct} ${moveDirectionText} sur la paire ${e.pair}.`);
 
-    const plainTextCalendar = isEn
-      ? `Feel free to select a time slot that suits you best [directly in my calendar](${e.agendaUrl}).`
-      : `N'hésitez pas à sélectionner le créneau qui vous convient le mieux [directement dans mon agenda](${e.agendaUrl}).`;
+    const plainTextCalendar = isV2
+      ? (isEn
+          ? `You can pick a convenient 10-minute slot [directly in my calendar here](${e.agendaUrl}).`
+          : `Vous pouvez réserver directement un créneau de 10 minutes [dans mon agenda ici](${e.agendaUrl}).`)
+      : (isEn
+          ? `Feel free to select a time slot that suits you best [directly in my calendar](${e.agendaUrl}).`
+          : `N'hésitez pas à sélectionner le créneau qui vous convient le mieux [directement dans mon agenda](${e.agendaUrl}).`);
 
     const plainText = `${greeting}
 
@@ -2270,7 +2403,7 @@ Kevin Saudubray`;
         <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
           
           <!-- Language Switcher Bar (FR vs EN with FX Forwards) -->
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; background:#f8fafc; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; background:#f8fafc; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0;">
             <span style="font-size:11px; font-weight:800; color:#1e293b; text-transform:uppercase; display:flex; align-items:center; gap:5px;">
               <span>🌐</span> ${isEn ? 'Email Language :' : 'Langue de l\'email :'}
             </span>
@@ -2280,6 +2413,21 @@ Kevin Saudubray`;
               </button>
               <button class="email-lang-btn ${isEn ? 'active' : ''}" data-lang="en" style="padding:5px 11px; border-radius:6px; font-size:11px; font-weight:800; cursor:pointer; border:1px solid ${isEn ? '#2563eb' : '#cbd5e1'}; background:${isEn ? '#eff6ff' : '#ffffff'}; color:${isEn ? '#1e40af' : '#475569'}; transition:all 0.15s;">
                 🇬🇧 English (FX Forwards)
+              </button>
+            </div>
+          </div>
+
+          <!-- Market Update Version Switcher (V1 Classique vs V2 Market Update Flash) -->
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; background:#f8fafc; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0;">
+            <span style="font-size:11px; font-weight:800; color:#1e293b; text-transform:uppercase; display:flex; align-items:center; gap:5px;">
+              <span>✉️</span> ${isEn ? 'Style :' : 'Modèle :'}
+            </span>
+            <div style="display:flex; gap:6px;">
+              <button class="email-version-btn ${(e.templateVersion || 'v1') === 'v1' ? 'active' : ''}" data-version="v1" style="padding:5px 10px; border-radius:6px; font-size:11px; font-weight:800; cursor:pointer; border:1px solid ${(e.templateVersion || 'v1') === 'v1' ? '#1e3a8a' : '#cbd5e1'}; background:${(e.templateVersion || 'v1') === 'v1' ? '#dbeafe' : '#ffffff'}; color:${(e.templateVersion || 'v1') === 'v1' ? '#1e3a8a' : '#475569'}; transition:all 0.15s;">
+                📄 ${isEn ? 'V1 Classic' : 'V1 Classique'}
+              </button>
+              <button class="email-version-btn ${e.templateVersion === 'v2' ? 'active' : ''}" data-version="v2" style="padding:5px 10px; border-radius:6px; font-size:11px; font-weight:800; cursor:pointer; border:1px solid ${e.templateVersion === 'v2' ? '#7c3aed' : '#cbd5e1'}; background:${e.templateVersion === 'v2' ? '#f3e8ff' : '#ffffff'}; color:${e.templateVersion === 'v2' ? '#6d28d9' : '#475569'}; transition:all 0.15s;">
+                ⚡ ${isEn ? 'V2 Market Update' : 'V2 Market Update'}
               </button>
             </div>
           </div>
@@ -3072,6 +3220,23 @@ Kevin Saudubray`;
           const msg = targetLang === 'en' 
             ? 'Switched to English version (FX Forwards) !'
             : 'Passé en version Française (Couverture de change) !';
+          window.App.showToast(msg, 'info');
+        }
+      });
+    });
+
+    // Email Version Switcher (V1 Classique vs V2 Market Update Flash)
+    document.querySelectorAll('.email-version-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetVer = btn.dataset.version;
+        if ((state.email.templateVersion || 'v1') === targetVer) return;
+        state.email.templateVersion = targetVer;
+        render();
+        if (window.App && window.App.showToast) {
+          const isEn = (state.email.lang === 'en');
+          const msg = targetVer === 'v2'
+            ? (isEn ? 'Switched to V2 Market Update!' : 'Passé au Modèle 2 : Market Update Flash !')
+            : (isEn ? 'Switched to V1 Classic!' : 'Passé au Modèle 1 : Classique !');
           window.App.showToast(msg, 'info');
         }
       });
