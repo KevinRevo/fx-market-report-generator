@@ -1,7 +1,7 @@
 /**
  * Standalone Automated News Scraper for FX Market Report Generator
  * Fetches real-time RSS feeds across French and English institutional sources,
- * enforces strict date freshness (<= 14 days) and FX/Macro relevance filtering,
+ * enforces strict date freshness (<= 14 days), institutional FX/Macro quality scoring,
  * normalizes dates, pairs, categories, and saves to data/live-press-review.json.
  */
 
@@ -10,25 +10,25 @@ const path = require('path');
 
 const MAX_AGE_DAYS = 14;
 const MAX_AGE_MS = MAX_AGE_DAYS * 24 * 3600 * 1000;
+const MIN_QUALITY_SCORE = 35;
 
 const PRESS_FEEDS = [
   // French Trusted FX & Macro Sources
-  { id: 'investing_fr_fx', name: 'Investing.com (FR)', lang: 'fr', defCat: 'FX & Devises', strictFilter: false, url: 'https://fr.investing.com/rss/news_1.rss' },
-  { id: 'investing_fr_ana', name: 'Investing.com (FR)', lang: 'fr', defCat: 'Macroéconomie', strictFilter: true, url: 'https://fr.investing.com/rss/market_overview.rss' },
-  { id: 'investing_fr_comm', name: 'Investing.com (FR)', lang: 'fr', defCat: 'Énergie & Pétrole', strictFilter: true, url: 'https://fr.investing.com/rss/news_11.rss' },
-  { id: 'investing_fr_eco', name: 'Investing.com (FR)', lang: 'fr', defCat: 'Macroéconomie', strictFilter: true, url: 'https://fr.investing.com/rss/news_14.rss' },
-  { id: 'bfm_eco', name: 'BFM Business', lang: 'fr', defCat: 'Macroéconomie', strictFilter: true, url: 'https://www.bfmtv.com/rss/economie/' },
-  { id: 'lefigaro_eco', name: 'Le Figaro Économie', lang: 'fr', defCat: 'Macroéconomie', strictFilter: true, url: 'https://www.lefigaro.fr/rss/figaro_economie.xml' },
-  { id: 'lemonde_eco', name: 'Le Monde (Éco)', lang: 'fr', defCat: 'Macroéconomie', strictFilter: true, url: 'https://www.lemonde.fr/economie/rss_full.xml' },
+  { id: 'investing_fr_fx', name: 'Investing.com (FR)', lang: 'fr', defCat: 'FX & Devises', strictFilter: false, baseScore: 20, url: 'https://fr.investing.com/rss/news_1.rss' },
+  { id: 'investing_fr_ana', name: 'Investing.com (FR)', lang: 'fr', defCat: 'Macroéconomie', strictFilter: true, baseScore: 15, url: 'https://fr.investing.com/rss/market_overview.rss' },
+  { id: 'investing_fr_comm', name: 'Investing.com (FR)', lang: 'fr', defCat: 'Énergie & Pétrole', strictFilter: true, baseScore: 10, url: 'https://fr.investing.com/rss/news_11.rss' },
+  { id: 'investing_fr_eco', name: 'Investing.com (FR)', lang: 'fr', defCat: 'Macroéconomie', strictFilter: true, baseScore: 10, url: 'https://fr.investing.com/rss/news_14.rss' },
+  { id: 'bfm_eco', name: 'BFM Business', lang: 'fr', defCat: 'Macroéconomie', strictFilter: true, baseScore: 0, url: 'https://www.bfmtv.com/rss/economie/' },
+  { id: 'lefigaro_eco', name: 'Le Figaro Économie', lang: 'fr', defCat: 'Macroéconomie', strictFilter: true, baseScore: 0, url: 'https://www.lefigaro.fr/rss/figaro_economie.xml' },
+  { id: 'lemonde_eco', name: 'Le Monde (Éco)', lang: 'fr', defCat: 'Macroéconomie', strictFilter: true, baseScore: 0, url: 'https://www.lemonde.fr/economie/rss_full.xml' },
 
   // English Trusted FX & Macro Sources
-  { id: 'fxstreet', name: 'FXStreet', lang: 'en', defCat: 'FX & Devises', strictFilter: false, url: 'https://www.fxstreet.com/rss/news' },
-  { id: 'ing', name: 'ING Think', lang: 'en', defCat: 'Banques Centrales', strictFilter: true, url: 'https://think.ing.com/rss' },
-  { id: 'investing_en', name: 'Investing.com', lang: 'en', defCat: 'FX & Devises', strictFilter: false, url: 'https://www.investing.com/rss/news_1.rss' },
-  { id: 'ecb_press', name: 'BCE / ECB', lang: 'en', defCat: 'Banques Centrales', strictFilter: false, url: 'https://www.ecb.europa.eu/rss/press.html' },
-  { id: 'fed_press', name: 'Federal Reserve', lang: 'en', defCat: 'Banques Centrales', strictFilter: false, url: 'https://www.federalreserve.gov/feeds/press_all.xml' },
-  { id: 'theguardian_biz', name: 'The Guardian (Business)', lang: 'en', defCat: 'Macroéconomie', strictFilter: true, url: 'https://www.theguardian.com/business/rss' },
-  { id: 'sky_biz', name: 'Sky News (Business)', lang: 'en', defCat: 'Macroéconomie', strictFilter: true, url: 'https://feeds.skynews.com/feeds/rss/business.xml' }
+  { id: 'fxstreet', name: 'FXStreet', lang: 'en', defCat: 'FX & Devises', strictFilter: false, baseScore: 25, url: 'https://www.fxstreet.com/rss/news' },
+  { id: 'ing', name: 'ING Think', lang: 'en', defCat: 'Banques Centrales', strictFilter: true, baseScore: 25, url: 'https://think.ing.com/rss' },
+  { id: 'investing_en', name: 'Investing.com', lang: 'en', defCat: 'FX & Devises', strictFilter: false, baseScore: 20, url: 'https://www.investing.com/rss/news_1.rss' },
+  { id: 'ecb_press', name: 'BCE / ECB', lang: 'en', defCat: 'Banques Centrales', strictFilter: false, baseScore: 25, url: 'https://www.ecb.europa.eu/rss/press.html' },
+  { id: 'fed_press', name: 'Federal Reserve', lang: 'en', defCat: 'Banques Centrales', strictFilter: false, baseScore: 25, url: 'https://www.federalreserve.gov/feeds/press_all.xml' },
+  { id: 'sky_biz', name: 'Sky News (Business)', lang: 'en', defCat: 'Macroéconomie', strictFilter: true, baseScore: 0, url: 'https://feeds.skynews.com/feeds/rss/business.xml' }
 ];
 
 function cleanHtml(str) {
@@ -44,28 +44,61 @@ function cleanHtml(str) {
             .trim();
 }
 
-function isRelevantFxMacro(title, desc, strictFilter) {
-  const text = ((title || '') + ' ' + (desc || '')).toLowerCase();
+function scoreArticleQualityAndRelevance(title, desc, feed, isToday) {
+  const titleLower = (title || '').toLowerCase();
+  const fullText = (titleLower + ' ' + (desc || '').toLowerCase());
 
-  // Hard blacklist for off-topic consumer/crypto/political fluff
-  const blacklist = /\b(bitcoin|ethereum|solana|dogecoin|xrp|memecoin|altcoin|crypto|nft|shiba|cardano|migrants?|rwanda|présidentielle 2027|football|ligue 1|rugby|tennis|cinema|cinéma|netflix|spotify|assassinat|procès|meurtre|explosion|journaliste|immobilier locatif|assurance-vie|livret a|retraite par|smic|allocation|grève sncf|airbus|boeing|iphone|nvidia|apple|tesla|amazon|google|meta|microsoft|open ?ai|chatgpt|casino|kretinsky)\b/i;
-  const hasExplicitFxOrCentralBank = /\b(eur\/usd|eurusd|eur\/chf|eurchf|eur\/gbp|eurgbp|eur\/pln|eurpln|usd\/pln|usdpln|usd\/huf|usdhuf|czk\/usd|czkusd|chf\/usd|chfusd|gbp\/usd|gbpusd|forex|taux de change|devises?|exchange rate|dxy|dollar index|fed\b|fomc|bce\b|ecb\b|bns\b|snb\b|boe\b|bank of england|banque d'angleterre|nbp\b|mnb\b|cnb\b|powell|lagarde|politique monétaire|monetary policy|taux directeurs?|interest rate)\b/i.test(text);
+  // Hard blacklist: consumer fluff, domestic retail, crypto, metals/agri, politics unrelated to FX/rates
+  const blacklist = /\b(bitcoin|ethereum|solana|dogecoin|xrp|memecoin|altcoin|crypto|nft|shiba|cardano|silver price|argent métal|blé|wheat|euronext|soja|maïs|corn|cuivre|copper|lithium|migrants?|rwanda|présidentielle|candidature|davos|football|ligue 1|rugby|tennis|cinema|cinéma|netflix|spotify|assassinat|procès|meurtre|explosion|journaliste|vacances|hôtels|avions|séjours|péages|autoroutes|noël|cadeaux|enfants|baguette|pain|supermarché|pouvoir d'achat|transport maritime|décarbonation|climat|écologie|immobilier|loyer|assurance-vie|livret a|retraite|smic|allocation|grève|airbus|boeing|iphone|nvidia|apple|tesla|amazon|google|meta|microsoft|open ?ai|chatgpt|casino|kretinsky)\b/i;
+  const hasExplicitPairOrCB = /\b(eur\/usd|eurusd|eur\/chf|eurchf|eur\/gbp|eurgbp|eur\/pln|eurpln|usd\/pln|usdpln|usd\/huf|usdhuf|czk\/usd|czkusd|chf\/usd|chfusd|gbp\/usd|gbpusd|forex|taux de change|devises?|exchange rate|dxy|dollar index|fed\b|fomc|bce\b|ecb\b|bns\b|snb\b|boe\b|bank of england|banque d'angleterre|nbp\b|mnb\b|cnb\b|politique monétaire|monetary policy|taux directeurs?)\b/i.test(titleLower);
 
-  if (blacklist.test(text) && !hasExplicitFxOrCentralBank) {
-    return false;
+  if (blacklist.test(fullText) && !hasExplicitPairOrCB) {
+    return -100;
   }
 
-  if (!strictFilter) return true;
+  let score = feed.baseScore || 0;
 
-  // Strict relevance keywords for general economy/business/research feeds
-  const fxMacroRegex = /\b(euro|dollar|usd|eur|chf|gbp|pln|huf|czk|zloty|forint|koruna|couronne tchèque|franc suisse|livre sterling|sterling|yen|jpy|devise|devises|forex|fx|taux de change|exchange rate|fed|fomc|bce|ecb|bns|snb|boe|nbp|mnb|cnb|banque centrale|central bank|powell|lagarde|taux directeurs?|interest rate|rate cut|rate hike|inflation|cpi|ipch|hicp|pce|pib|gdp|pmi|emploi américain|payrolls|nfp|retail sales|ventes au détail|obligataire|treasury|yield|rendement|spread|déficit|dette souveraine|sovereign debt|brent|wti|pétrole|crude oil|opec|opep|tarifs?|droits de douane|trade war|geopolitic|géopolitique)\b/i;
-  return fxMacroRegex.test(text);
+  // For general economic press (strictFilter === true), require strong FX/CB/Macro signal IN THE TITLE
+  const titleFxMacroRe = /\b(euro|dollar|usd|eur|chf|gbp|pln|huf|czk|zloty|forint|koruna|couronne tchèque|franc suisse|livre sterling|sterling|yen|jpy|devise|devises|forex|fx|taux de change|exchange rate|fed|fomc|bce|ecb|bns|snb|boe|nbp|mnb|cnb|banque centrale|central bank|powell|lagarde|taux directeurs?|interest rate|rate cut|rate hike|rate hold|inflation|cpi|ipch|hicp|pce|pib|gdp|pmi|payrolls|nfp|emploi américain|bunds?|treasury|yield|rendement|dette souveraine|sovereign debt|brent|wti|pétrole|opec|opep|droits de douane|tariffs?)\b/i;
+  if (feed.strictFilter && !titleFxMacroRe.test(titleLower)) {
+    return -50;
+  }
+
+  // Score positive institutional FX / Treasury signals
+  if (/\b(eur\/usd|eurusd|eur\/chf|eurchf|eur\/gbp|eurgbp|eur\/pln|eurpln|usd\/pln|usdpln|usd\/huf|usdhuf|czk\/usd|czkusd|chf\/usd|gbp\/usd|forex|fx|taux de change|exchange rate|dxy)\b/i.test(titleLower)) {
+    score += 45;
+  } else if (/\b(dollar|euro|sterling|franc suisse|swiss franc|zloty|forint|koruna|yen|devise|devises|currency|currencies)\b/i.test(titleLower)) {
+    score += 35;
+  }
+
+  if (/\b(fed|fomc|bce|ecb|bns|snb|boe|bank of england|banque d'angleterre|nbp|mnb|cnb|banque centrale|central bank|powell|lagarde|taux directeurs?|interest rate|rate cut|rate hike|rate hold|monetary policy|politique monétaire)\b/i.test(fullText)) {
+    score += 30;
+  }
+
+  if (/\b(inflation|cpi|ipch|hicp|pce|nfp|payrolls|emploi américain|pmi|gdp|pib|unemployment|chômage|retail sales|ventes au détail|bunds?|treasury|yield|rendement|sovereign debt|dette souveraine)\b/i.test(fullText)) {
+    score += 20;
+  }
+
+  if (/\b(brent|wti|pétrole|crude oil|opec|opep|tariffs?|droits de douane)\b/i.test(titleLower)) {
+    score += 15;
+  }
+
+  // Bonus for named bank research / institutional wire
+  if (/\b(ing|commerzbank|societe generale|uob|mufg|rabobank|goldman|jpmorgan|reuters|bloomberg)\b/i.test(titleLower)) {
+    score += 10;
+  }
+
+  if (isToday) {
+    score += 10;
+  }
+
+  return score;
 }
 
 function detectCategory(title, desc, defCat) {
   const text = (title + ' ' + (desc || '')).toLowerCase();
   if (/\b(oil|pétrole|petrole|brent|wti|crude|opec|opep|gaz|gas|hormuz|énergie|energy)\b/.test(text)) return 'Énergie & Pétrole';
-  if (/\b(fed|bce|ecb|powell|lagarde|taux directeurs?|interest rates?|fomc|bns|snb|boe|bank of england|banque d'angleterre|nbp|mnb|cnb|rate hike|rate cut|monetary policy|politique monétaire|banque centrale|central bank)\b/.test(text)) return 'Banques Centrales';
+  if (/\b(fed|bce|ecb|powell|lagarde|taux directeurs?|interest rates?|fomc|bns|snb|boe|bank of england|banque d'angleterre|nbp|mnb|cnb|rate hike|rate cut|rate hold|monetary policy|politique monétaire|banque centrale|central bank)\b/.test(text)) return 'Banques Centrales';
   if (/\b(war|guerre|iran|israel|ukraine|russie|russia|china|chine|taiwan|sanctions?|trump|conflit|otan|nato|red sea|mer rouge|houthi|geopolitic|géopolitique|tariffs?|droits de douane)\b/.test(text)) return 'Géopolitique';
   if (/\b(dollar|euro|forex|devises?|taux de change|exchange rate|dxy|pound|sterling|yen|franc suisse|zloty|forint|koruna|fx|gbp|chf|jpy|eur\/usd|currencies)\b/.test(text)) return 'FX & Devises';
   return defCat || 'Macroéconomie';
@@ -93,7 +126,7 @@ function detectPairs(title, desc) {
     pairs.add('EUR/GBP');
     pairs.add('GBP/USD');
   }
-  if (/\bbce\b|\becb\b|lagarde|zone euro|eurozone|euro area/.test(text)) {
+  if (/\bbce\b|\becb\b|lagarde|zone euro|eurozone|euro area|bunds?/.test(text)) {
     pairs.add('EUR/USD');
     pairs.add('EUR/CHF');
   }
@@ -127,13 +160,6 @@ function timeAgo(date) {
   return `il y a ${diffDays} j`;
 }
 
-function detectKeyDossier(title, desc, pubTime, now) {
-  const text = ((title || '') + ' ' + (desc || '')).toLowerCase();
-  const isStructuralTopic = /dette souveraine|sovereign debt|divergence|structural|budget|déficit|fomc|bce|ecb|rate cut|rate hike|tariffs|droits de douane|inflation|payrolls|gdp|pib/.test(text);
-  const isOlder = (now - pubTime) > (12 * 3600 * 1000);
-  return isStructuralTopic || isOlder;
-}
-
 async function runScraper() {
   console.log('Starting live news scraping across all sources...');
   const now = Date.now();
@@ -165,8 +191,7 @@ async function runScraper() {
         let desc = cleanHtml(grab(it, 'description'));
         let pubDateStr = grab(it, 'pubDate') || grab(it, 'dc:date') || grab(it, 'published') || grab(it, 'updated');
 
-        if (!title || title.length < 15 || !link || !link.startsWith('http')) return;
-        if (title.startsWith('- ')) return;
+        if (!title || title.length < 15 || !link || !link.startsWith('http') || title.startsWith('- ')) return;
 
         // Parse date strictly — reject undated or >14 days old or >24h future
         if (!pubDateStr) return;
@@ -180,17 +205,17 @@ async function runScraper() {
         if (now - pubTime > MAX_AGE_MS) return;
         if (pubTime - now > 24 * 3600 * 1000) return;
 
-        // Strict FX/Macro relevance filter
-        if (!isRelevantFxMacro(title, desc, feed.strictFilter)) return;
+        const artIso = parisIsoDate(pubTime);
+        const isToday = (artIso === todayIso);
+        const importanceScore = scoreArticleQualityAndRelevance(title, desc, feed, isToday);
+        if (importanceScore < MIN_QUALITY_SCORE) return;
 
         const normTitle = title.toLowerCase().slice(0, 55);
         if (seenTitles.has(normTitle)) return;
         seenTitles.add(normTitle);
 
-        const artIso = parisIsoDate(pubTime);
         const artDateStr = parisFullDateStr(pubTime);
-        const isToday = (artIso === todayIso);
-        const isKey = detectKeyDossier(title, desc, pubTime, now);
+        const isKey = importanceScore >= 65 || (now - pubTime > 12 * 3600 * 1000);
 
         articles.push({
           id: feed.id + '-' + pubTime + '-' + Math.random().toString(36).substr(2, 6),
@@ -204,6 +229,7 @@ async function runScraper() {
           pairs: detectPairs(title, desc),
           isToday,
           isKeyDossier: isKey,
+          importanceScore,
           pubTime,
           isoDate: artIso,
           dateStr: artDateStr,
@@ -215,8 +241,14 @@ async function runScraper() {
     }
   }));
 
-  // Sort newest first
-  articles.sort((a, b) => b.pubTime - a.pubTime);
+  // Sort by today first, then importance + recency
+  articles.sort((a, b) => {
+    if (a.isToday && !b.isToday) return -1;
+    if (!a.isToday && b.isToday) return 1;
+    const scoreDiff = (b.importanceScore || 0) - (a.importanceScore || 0);
+    if (Math.abs(scoreDiff) >= 15) return scoreDiff;
+    return b.pubTime - a.pubTime;
+  });
 
   const frCount = articles.filter(a => a.lang === 'fr').length;
   const enCount = articles.filter(a => a.lang === 'en').length;
@@ -242,7 +274,7 @@ async function runScraper() {
   const outPath = path.join(dataDir, 'live-press-review.json');
   fs.writeFileSync(outPath, JSON.stringify(outData, null, 2), 'utf8');
 
-  console.log(`✓ Scraped ${articles.length} verified recent FX/macro articles (${todayCount} from today ${todayIso}, ${frCount} FR, ${enCount} EN).`);
+  console.log(`✓ Scraped ${articles.length} high-quality FX/macro articles (${todayCount} from today ${todayIso}, ${frCount} FR, ${enCount} EN).`);
   console.log(`✓ Saved output to ${outPath}`);
 }
 
