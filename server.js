@@ -26,6 +26,14 @@ const YAHOO_SYMBOLS = [
   { key: 'EUR/PLN', symbol: 'EURPLN=X', flag: '🇪🇺/🇵🇱' },
   { key: 'USD/PLN', symbol: 'USDPLN=X', flag: '🇺🇸/🇵🇱' },
   { key: 'EUR/RON', symbol: 'EURRON=X', flag: '🇪🇺/🇷🇴' },
+  { key: 'EUR/GBP', symbol: 'EURGBP=X', flag: '🇪🇺/🇬🇧' },
+  { key: 'GBP/USD', symbol: 'GBPUSD=X', flag: '🇬🇧/🇺🇸' },
+  { key: 'EUR/JPY', symbol: 'EURJPY=X', flag: '🇪🇺/🇯🇵' },
+  { key: 'USD/JPY', symbol: 'USDJPY=X', flag: '🇺🇸/🇯🇵' },
+  { key: 'EUR/SEK', symbol: 'EURSEK=X', flag: '🇪🇺/🇸🇪' },
+  { key: 'EUR/NOK', symbol: 'EURNOK=X', flag: '🇪🇺/🇳🇴' },
+  { key: 'EUR/DKK', symbol: 'EURDKK=X', flag: '🇪🇺/🇩🇰' },
+  { key: 'EUR/AED', symbol: 'EURAED=X', flag: '🇪🇺/🇦🇪' },
   { key: 'Brent (USD/bbl)', symbol: 'BZ=F', flag: '🛢️' },
   { key: 'WTI (USD/bbl)', symbol: 'CL=F', flag: '🛢️' },
   { key: 'US 10Y Yield', symbol: '^TNX', flag: '🇺🇸' },
@@ -99,7 +107,8 @@ function formatPrice(key, num) {
   if (key === 'US 10Y Yield') return num.toFixed(3) + '%';
   if (key === 'EUR/USD' || key === 'EUR/CHF' || key === 'CHF/USD') return num.toFixed(4);
   if (key === 'CZK/USD') return num.toFixed(4);
-  if (key === 'EUR/PLN' || key === 'USD/PLN' || key === 'EUR/RON') return num.toFixed(4);
+  if (key === 'EUR/PLN' || key === 'USD/PLN' || key === 'EUR/RON' || key === 'EUR/GBP' || key === 'GBP/USD' || key === 'EUR/SEK' || key === 'EUR/NOK' || key === 'EUR/DKK' || key === 'EUR/AED') return num.toFixed(4);
+  if (key === 'EUR/JPY' || key === 'USD/JPY') return num.toFixed(2);
   if (key === 'USD/HUF') return num.toFixed(2);
   if (key === 'Gold (USD/oz)') return Math.round(num).toLocaleString('en-US');
   if (key === 'S&P 500' || key === 'Euro Stoxx 50') return Math.round(num).toLocaleString('en-US');
@@ -482,6 +491,31 @@ function detectPairs(title, desc) {
     pairs.add('EUR/GBP');
     pairs.add('GBP/USD');
   }
+  if (/\bjpy\b|\byen\b|\bboj\b|bank of japan|banque du japon|tokyo|eur\/jpy|usd\/jpy|gbp\/jpy/.test(text)) {
+    pairs.add('EUR/JPY');
+    pairs.add('USD/JPY');
+    pairs.add('GBP/JPY');
+  }
+  if (/\bsek\b|riksbank|suède|sweden|swedish krona|couronne suédoise|eur\/sek|usd\/sek|gbp\/sek/.test(text)) {
+    pairs.add('EUR/SEK');
+    pairs.add('USD/SEK');
+    pairs.add('GBP/SEK');
+  }
+  if (/\bnok\b|norges bank|norvège|norway|norwegian krone|couronne norvégienne|eur\/nok|usd\/nok|gbp\/nok/.test(text)) {
+    pairs.add('EUR/NOK');
+    pairs.add('USD/NOK');
+    pairs.add('GBP/NOK');
+  }
+  if (/\bdkk\b|danemark|denmark|danish krone|couronne danoise|nationalbanken|eur\/dkk|usd\/dkk|gbp\/dkk/.test(text)) {
+    pairs.add('EUR/DKK');
+    pairs.add('USD/DKK');
+    pairs.add('GBP/DKK');
+  }
+  if (/\baed\b|dirham|émirats|emirates|\buae\b|dubai|dubaï|abu dhabi|cbuae|eur\/aed|usd\/aed|gbp\/aed/.test(text)) {
+    pairs.add('EUR/AED');
+    pairs.add('USD/AED');
+    pairs.add('GBP/AED');
+  }
 
   if (text.includes('bce') || text.includes('ecb') || text.includes('lagarde') || text.includes('zone euro') || text.includes('eurozone') || text.includes('dette souveraine') || text.includes('french') || text.includes('déficit')) {
     pairs.add('EUR/USD');
@@ -716,7 +750,7 @@ const server = http.createServer(async (req, res) => {
       const keyCount = articles.filter(a => a.isKeyDossier).length;
 
       const pairStats = {};
-      const pairsMonitored = ['EUR/USD', 'EUR/CHF', 'CHF/USD', 'EUR/PLN', 'USD/PLN', 'USD/HUF', 'CZK/USD', 'EUR/GBP', 'EUR/RON'];
+      const pairsMonitored = ['EUR/USD', 'EUR/CHF', 'CHF/USD', 'EUR/PLN', 'USD/PLN', 'USD/HUF', 'CZK/USD', 'EUR/GBP', 'GBP/USD', 'EUR/RON', 'EUR/JPY', 'USD/JPY', 'EUR/SEK', 'EUR/NOK', 'EUR/DKK', 'EUR/AED'];
       pairsMonitored.forEach(p => {
         pairStats[p] = articles.filter(a => Array.isArray(a.pairs) && a.pairs.includes(p)).length;
       });
