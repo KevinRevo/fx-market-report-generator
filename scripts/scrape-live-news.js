@@ -127,6 +127,31 @@ function detectPairs(title, desc) {
     pairs.add('EUR/GBP');
     pairs.add('GBP/USD');
   }
+  if (/\bjpy\b|\byen\b|\bboj\b|bank of japan|banque du japon|tokyo|eur\/jpy|usd\/jpy|gbp\/jpy/.test(text)) {
+    pairs.add('EUR/JPY');
+    pairs.add('USD/JPY');
+    pairs.add('GBP/JPY');
+  }
+  if (/\bsek\b|riksbank|suède|sweden|swedish krona|couronne suédoise|eur\/sek|usd\/sek|gbp\/sek/.test(text)) {
+    pairs.add('EUR/SEK');
+    pairs.add('USD/SEK');
+    pairs.add('GBP/SEK');
+  }
+  if (/\bnok\b|norges bank|norvège|norway|norwegian krone|couronne norvégienne|eur\/nok|usd\/nok|gbp\/nok/.test(text)) {
+    pairs.add('EUR/NOK');
+    pairs.add('USD/NOK');
+    pairs.add('GBP/NOK');
+  }
+  if (/\bdkk\b|danemark|denmark|danish krone|couronne danoise|nationalbanken|eur\/dkk|usd\/dkk|gbp\/dkk/.test(text)) {
+    pairs.add('EUR/DKK');
+    pairs.add('USD/DKK');
+    pairs.add('GBP/DKK');
+  }
+  if (/\baed\b|dirham|émirats|emirates|\buae\b|dubai|dubaï|abu dhabi|cbuae|eur\/aed|usd\/aed|gbp\/aed/.test(text)) {
+    pairs.add('EUR/AED');
+    pairs.add('USD/AED');
+    pairs.add('GBP/AED');
+  }
   if (/\bbce\b|\becb\b|lagarde|zone euro|eurozone|euro area|bunds?/.test(text)) {
     pairs.add('EUR/USD');
     pairs.add('EUR/CHF');
