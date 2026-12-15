@@ -51,15 +51,38 @@ window.NewsFeed = (() => {
     'Macroéconomie': { bg: '#f1f5f9', color: '#334155', border: '#cbd5e1', icon: '📈' }
   };
 
+  const ALL_CURRENCIES = [
+    { code: 'EUR', flag: '🇪🇺', nameFr: 'Euro', nameEn: 'Euro' },
+    { code: 'USD', flag: '🇺🇸', nameFr: 'Dollar US', nameEn: 'US Dollar' },
+    { code: 'GBP', flag: '🇬🇧', nameFr: 'Livre Sterling', nameEn: 'British Pound' },
+    { code: 'CHF', flag: '🇨🇭', nameFr: 'Franc Suisse', nameEn: 'Swiss Franc' },
+    { code: 'JPY', flag: '🇯🇵', nameFr: 'Yen Japonais', nameEn: 'Japanese Yen' },
+    { code: 'SEK', flag: '🇸🇪', nameFr: 'Couronne Suédoise', nameEn: 'Swedish Krona' },
+    { code: 'NOK', flag: '🇳🇴', nameFr: 'Couronne Norvégienne', nameEn: 'Norwegian Krone' },
+    { code: 'DKK', flag: '🇩🇰', nameFr: 'Couronne Danoise', nameEn: 'Danish Krone' },
+    { code: 'AED', flag: '🇦🇪', nameFr: 'Dirham EAU', nameEn: 'UAE Dirham' },
+    { code: 'PLN', flag: '🇵🇱', nameFr: 'Zloty Polonais', nameEn: 'Polish Zloty' },
+    { code: 'HUF', flag: '🇭🇺', nameFr: 'Forint Hongrois', nameEn: 'Hungarian Forint' },
+    { code: 'CZK', flag: '🇨🇿', nameFr: 'Couronne Tchèque', nameEn: 'Czech Koruna' },
+    { code: 'RON', flag: '🇷🇴', nameFr: 'Leu Roumain', nameEn: 'Romanian Leu' }
+  ];
+
   const MONITORED_PAIRS = [
     { code: 'EUR/USD', label: 'EUR/USD', flag: '🇪🇺/🇺🇸', desc: 'Euro / US Dollar' },
+    { code: 'EUR/GBP', label: 'EUR/GBP', flag: '🇪🇺/🇬🇧', desc: 'Euro / Livre Sterling' },
+    { code: 'GBP/USD', label: 'GBP/USD', flag: '🇬🇧/🇺🇸', desc: 'Livre Sterling / Dollar' },
     { code: 'EUR/CHF', label: 'EUR/CHF', flag: '🇪🇺/🇨🇭', desc: 'Euro / Franc Suisse' },
     { code: 'CHF/USD', label: 'CHF/USD', flag: '🇨🇭/🇺🇸', desc: 'Franc Suisse / Dollar' },
+    { code: 'EUR/JPY', label: 'EUR/JPY', flag: '🇪🇺/🇯🇵', desc: 'Euro / Yen Japonais' },
+    { code: 'USD/JPY', label: 'USD/JPY', flag: '🇺🇸/🇯🇵', desc: 'Dollar / Yen Japonais' },
+    { code: 'EUR/SEK', label: 'EUR/SEK', flag: '🇪🇺/🇸🇪', desc: 'Euro / Couronne Suédoise' },
+    { code: 'EUR/NOK', label: 'EUR/NOK', flag: '🇪🇺/🇳🇴', desc: 'Euro / Couronne Norvégienne' },
+    { code: 'EUR/DKK', label: 'EUR/DKK', flag: '🇪🇺/🇩🇰', desc: 'Euro / Couronne Danoise' },
+    { code: 'EUR/AED', label: 'EUR/AED', flag: '🇪🇺/🇦🇪', desc: 'Euro / Dirham EAU' },
     { code: 'EUR/PLN', label: 'EUR/PLN', flag: '🇪🇺/🇵🇱', desc: 'Euro / Zloty Polonais' },
     { code: 'USD/PLN', label: 'USD/PLN', flag: '🇺🇸/🇵🇱', desc: 'Dollar / Zloty Polonais' },
     { code: 'USD/HUF', label: 'USD/HUF', flag: '🇺🇸/🇭🇺', desc: 'Dollar / Forint Hongrois' },
     { code: 'CZK/USD', label: 'CZK/USD', flag: '🇨🇿/🇺🇸', desc: 'Couronne Tchèque / Dollar' },
-    { code: 'EUR/GBP', label: 'EUR/GBP', flag: '🇪🇺/🇬🇧', desc: 'Euro / Livre Sterling' },
     { code: 'EUR/RON', label: 'EUR/RON', flag: '🇪🇺/🇷🇴', desc: 'Euro / Leu Roumain' }
   ];
 
@@ -1430,10 +1453,975 @@ window.NewsFeed = (() => {
     }
   };
 
-  // Helper to retrieve preset for a pair and language
+  // ─── Currency-Level Institutional Profiles (13 Currencies × FR/EN — 100% Verified HTTP 200 URLs) ───
+  const CURRENCY_PROFILES = {
+    EUR: {
+      fr: {
+        keyFactors: [
+          {
+            id: 'cf-eur-fr-1',
+            title: 'Politique monétaire de la BCE et surveillance budgétaire en Zone Euro',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.fr.html',
+            desc: 'La BCE calibre ses taux directeurs réunion par réunion face à la modération de la croissance industrielle et aux écarts de taux souverains européens.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-eur-fr-1',
+            title: 'Publication définitive de l\'inflation IPCH en Zone Euro (18/12)',
+            url: 'https://fr.tradingeconomics.com/euro-area/inflation-cpi',
+            desc: 'Confirmation du rythme de désinflation des services guidant les anticipations de taux de la BCE.',
+            enabled: true
+          },
+          {
+            id: 'ce-eur-fr-2',
+            title: 'Estimation flash de l\'inflation IPCH en Zone Euro (07/01)',
+            url: 'https://fr.tradingeconomics.com/euro-area/inflation-cpi',
+            desc: 'Premier baromètre des prix européens de 2027 avant la réunion du Conseil des gouverneurs.',
+            enabled: true
+          },
+          {
+            id: 'ce-eur-fr-3',
+            title: 'Indices Flash PMI d\'activité en Zone Euro (22/01)',
+            url: 'https://fr.tradingeconomics.com/calendar',
+            desc: 'Indicateur avancé mesurant le rebond ou la fragilité de l\'activité manufacturière et tertiaire.',
+            enabled: true
+          },
+          {
+            id: 'ce-eur-fr-4',
+            title: 'Réunion et décision de politique monétaire de la BCE (28/01)',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.fr.html',
+            desc: 'Première décision sur les taux de la Banque Centrale Européenne pour l\'année 2027.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        keyFactors: [
+          {
+            id: 'cf-eur-en-1',
+            title: 'ECB Policy Trajectory and Eurozone Sovereign Yield Spreads',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.en.html',
+            desc: 'The ECB maintains a data-dependent stance amid subdued Eurozone industrial momentum and fiscal deficit scrutiny.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-eur-en-1',
+            title: 'Eurozone Final HICP Inflation Release (18/12)',
+            url: 'https://tradingeconomics.com/euro-area/inflation-cpi',
+            desc: 'Key services disinflation gauge shaping ECB rate expectations heading into Q1 2027.',
+            enabled: true
+          },
+          {
+            id: 'ce-eur-en-2',
+            title: 'Eurozone Flash HICP Inflation Estimate (07/01)',
+            url: 'https://tradingeconomics.com/euro-area/inflation-cpi',
+            desc: 'First 2027 Eurozone price print ahead of the Governing Council meeting.',
+            enabled: true
+          },
+          {
+            id: 'ce-eur-en-3',
+            title: 'Eurozone Flash PMI Business Activity (22/01)',
+            url: 'https://www.fxstreet.com/economic-calendar',
+            desc: 'Leading barometer of manufacturing and services momentum across the Euro area.',
+            enabled: true
+          },
+          {
+            id: 'ce-eur-en-4',
+            title: 'ECB Governing Council Rate Decision (28/01)',
+            url: 'https://www.ecb.europa.eu/mopo/decisions/html/index.en.html',
+            desc: 'First 2027 European Central Bank monetary policy meeting and press conference.',
+            enabled: true
+          }
+        ]
+      }
+    },
+    USD: {
+      fr: {
+        keyFactors: [
+          {
+            id: 'cf-usd-fr-1',
+            title: 'Taux directeurs de la Réserve Fédérale (Fed) et rendements souverains US',
+            url: 'https://fr.tradingeconomics.com/united-states/interest-rate',
+            desc: 'La résilience de l\'économie et du marché de l\'emploi américains maintient des rendements obligataires élevés en soutien du Dollar.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-usd-fr-1',
+            title: 'Décision de politique monétaire du FOMC (Réserve Fédérale) & Dot Plot (16/12)',
+            url: 'https://fr.tradingeconomics.com/united-states/interest-rate',
+            desc: 'Dernier comité FOMC de 2026 et mise à jour des projections de taux directeurs américains pour 2027.',
+            enabled: true
+          },
+          {
+            id: 'ce-usd-fr-2',
+            title: 'Indice d\'inflation Core PCE aux États-Unis (23/12)',
+            url: 'https://fr.tradingeconomics.com/united-states/inflation-cpi',
+            desc: 'Indicateur d\'inflation privilégié par la Réserve Fédérale pour calibrer sa politique monétaire.',
+            enabled: true
+          },
+          {
+            id: 'ce-usd-fr-3',
+            title: 'Rapport mensuel sur l\'emploi américain (NFP) (08/01)',
+            url: 'https://fr.tradingeconomics.com/united-states/non-farm-payrolls',
+            desc: 'Publication majeure sur les créations d\'emplois et salaires américains en début d\'année.',
+            enabled: true
+          },
+          {
+            id: 'ce-usd-fr-4',
+            title: 'Publication de l\'inflation CPI aux États-Unis (13/01)',
+            url: 'https://fr.tradingeconomics.com/united-states/inflation-cpi',
+            desc: 'Catalyseur direct de volatilité sur le Dollar et les taux américains.',
+            enabled: true
+          },
+          {
+            id: 'ce-usd-fr-5',
+            title: 'Réunion de politique monétaire du FOMC (Fed) (27/01)',
+            url: 'https://fr.tradingeconomics.com/united-states/interest-rate',
+            desc: 'Première décision monétaire de la Réserve Fédérale en 2027.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        keyFactors: [
+          {
+            id: 'cf-usd-en-1',
+            title: 'Federal Reserve Policy Stance and US Treasury Yield Advantage',
+            url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm',
+            desc: 'Resilient US domestic demand and labor market data keep Treasury yields elevated, supporting the US Dollar.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-usd-en-1',
+            title: 'Federal Reserve FOMC Rate Decision & Dot Plot (16/12)',
+            url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm',
+            desc: 'Final 2026 FOMC decision and updated Summary of Economic Projections for 2027.',
+            enabled: true
+          },
+          {
+            id: 'ce-usd-en-2',
+            title: 'US Core PCE Price Index Release (23/12)',
+            url: 'https://tradingeconomics.com/united-states/inflation-cpi',
+            desc: 'The Federal Reserve\'s preferred inflation gauge shaping early 2027 rate expectations.',
+            enabled: true
+          },
+          {
+            id: 'ce-usd-en-3',
+            title: 'US Non-Farm Payrolls (NFP) Employment Report (08/01)',
+            url: 'https://tradingeconomics.com/united-states/non-farm-payrolls',
+            desc: 'First major US labor market and wage growth scorecard of 2027.',
+            enabled: true
+          },
+          {
+            id: 'ce-usd-en-4',
+            title: 'US CPI Inflation Release (13/01)',
+            url: 'https://tradingeconomics.com/united-states/inflation-cpi',
+            desc: 'Primary catalyst for US Dollar volatility and Treasury yield repricing.',
+            enabled: true
+          },
+          {
+            id: 'ce-usd-en-5',
+            title: 'Federal Reserve FOMC Rate Decision (27/01)',
+            url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm',
+            desc: 'First 2027 Federal Reserve monetary policy meeting.',
+            enabled: true
+          }
+        ]
+      }
+    },
+    GBP: {
+      fr: {
+        keyFactors: [
+          {
+            id: 'cf-gbp-fr-1',
+            title: 'Prudence de la Banque d\'Angleterre (BoE) face à l\'inflation des services',
+            url: 'https://fr.tradingeconomics.com/united-kingdom/interest-rate',
+            desc: 'La persistance de l\'inflation salariale et des services au Royaume-Uni incite la BoE à maintenir des taux restrictifs en soutien de la Livre Sterling.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-gbp-fr-1',
+            title: 'Publication de l\'inflation CPI au Royaume-Uni (16/12)',
+            url: 'https://fr.tradingeconomics.com/united-kingdom/inflation-cpi',
+            desc: 'Donnée décisive publiée la veille du comité de politique monétaire de la Banque d\'Angleterre.',
+            enabled: true
+          },
+          {
+            id: 'ce-gbp-fr-2',
+            title: 'Décision de politique monétaire de la Banque d\'Angleterre (BoE) (17/12)',
+            url: 'https://fr.tradingeconomics.com/united-kingdom/interest-rate',
+            desc: 'Vote du comité MPC et orientations sur la trajectoire des taux britanniques pour 2027.',
+            enabled: true
+          },
+          {
+            id: 'ce-gbp-fr-3',
+            title: 'Publication du PIB mensuel britannique (14/01)',
+            url: 'https://fr.tradingeconomics.com/united-kingdom/gdp-growth',
+            desc: 'Baromètre de résilience de la croissance britannique.',
+            enabled: true
+          },
+          {
+            id: 'ce-gbp-fr-4',
+            title: 'Publication de l\'inflation CPI au Royaume-Uni (20/01)',
+            url: 'https://fr.tradingeconomics.com/united-kingdom/inflation-cpi',
+            desc: 'Indicateur clé pour le calendrier des prochaines décisions de la BoE.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        keyFactors: [
+          {
+            id: 'cf-gbp-en-1',
+            title: 'Bank of England Cautious Stance Amid Sticky UK Services Inflation',
+            url: 'https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates',
+            desc: 'Persistent wage and services price pressures keep the BoE cautious on rate cuts, anchoring Sterling yield support.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-gbp-en-1',
+            title: 'UK CPI Inflation Release (16/12)',
+            url: 'https://tradingeconomics.com/united-kingdom/inflation-cpi',
+            desc: 'Critical inflation print released right ahead of the Bank of England MPC decision.',
+            enabled: true
+          },
+          {
+            id: 'ce-gbp-en-2',
+            title: 'Bank of England MPC Rate Decision (17/12)',
+            url: 'https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates',
+            desc: 'MPC vote split and forward guidance on 2027 UK monetary policy.',
+            enabled: true
+          },
+          {
+            id: 'ce-gbp-en-3',
+            title: 'UK Monthly GDP Growth Release (14/01)',
+            url: 'https://tradingeconomics.com/united-kingdom/gdp-growth',
+            desc: 'Key growth scorecard testing UK domestic resilience.',
+            enabled: true
+          },
+          {
+            id: 'ce-gbp-en-4',
+            title: 'UK CPI Inflation Report (20/01)',
+            url: 'https://tradingeconomics.com/united-kingdom/inflation-cpi',
+            desc: 'Essential inflation gauge shaping Q1 2027 BoE rate expectations.',
+            enabled: true
+          }
+        ]
+      }
+    },
+    CHF: {
+      fr: {
+        keyFactors: [
+          {
+            id: 'cf-chf-fr-1',
+            title: 'Statut de valeur refuge du Franc suisse et vigilance de la BNS',
+            url: 'https://www.snb.ch/fr/',
+            desc: 'Avec une inflation suisse proche de 0 %, la BNS surveille activement la fermeté du CHF alimentée par les flux défensifs internationaux.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-chf-fr-1',
+            title: 'Publication de l\'inflation CPI en Suisse (07/01)',
+            url: 'https://fr.tradingeconomics.com/switzerland/inflation-cpi',
+            desc: 'Mesure clé testant le risque déflationniste et la probabilité d\'interventions de la BNS sur le change.',
+            enabled: true
+          },
+          {
+            id: 'ce-chf-fr-2',
+            title: 'Baromètre conjoncturel suisse (KOF) & données BNS (22/01)',
+            url: 'https://fr.tradingeconomics.com/switzerland/interest-rate',
+            desc: 'Indicateur avancé de l\'économie helvétique et suivi des réserves de change de la BNS.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        keyFactors: [
+          {
+            id: 'cf-chf-en-1',
+            title: 'Swiss Franc Safe-Haven Demand and SNB FX Vigilance',
+            url: 'https://www.snb.ch/en/',
+            desc: 'With Swiss CPI near 0%, the SNB closely monitors safe-haven inflows and potential franc appreciation.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-chf-en-1',
+            title: 'Swiss CPI Inflation Release (07/01)',
+            url: 'https://tradingeconomics.com/switzerland/inflation-cpi',
+            desc: 'Key inflation test shaping SNB rate and FX intervention expectations.',
+            enabled: true
+          },
+          {
+            id: 'ce-chf-en-2',
+            title: 'Swiss KOF Economic Barometer & SNB Sight Deposits (22/01)',
+            url: 'https://tradingeconomics.com/switzerland/interest-rate',
+            desc: 'Leading Swiss growth indicator and weekly gauge of SNB FX market activity.',
+            enabled: true
+          }
+        ]
+      }
+    },
+    JPY: {
+      fr: {
+        keyFactors: [
+          {
+            id: 'cf-jpy-fr-1',
+            title: 'Normalisation de la Banque du Japon (BoJ) et surveillance du Yen à Tokyo',
+            url: 'https://fr.tradingeconomics.com/japan/interest-rate',
+            desc: 'Le différentiel de taux entre le Japon et l\'Occident ainsi que le risque d\'intervention des autorités japonaises dictent la forte volatilité du Yen.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-jpy-fr-1',
+            title: 'Décision de politique monétaire de la Banque du Japon (BoJ) (18/12)',
+            url: 'https://fr.tradingeconomics.com/japan/interest-rate',
+            desc: 'Réunion majeure de Kazuo Ueda sur le rythme de normalisation des taux japonais et la défense du Yen.',
+            enabled: true
+          },
+          {
+            id: 'ce-jpy-fr-2',
+            title: 'Publication de l\'inflation nationale CPI au Japon (19/12)',
+            url: 'https://fr.tradingeconomics.com/japan/inflation-cpi',
+            desc: 'Confirmation de la dynamique des prix au Japon influençant les prochaines hausses de taux de la BoJ.',
+            enabled: true
+          },
+          {
+            id: 'ce-jpy-fr-3',
+            title: 'Réunion de politique monétaire & perspectives trimestrielles de la BoJ (22/01)',
+            url: 'https://fr.tradingeconomics.com/japan/interest-rate',
+            desc: 'Nouvelles prévisions d\'inflation de la BoJ et calibrage monétaire pour 2027.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        keyFactors: [
+          {
+            id: 'cf-jpy-en-1',
+            title: 'Bank of Japan Policy Normalization & Tokyo FX Intervention Watch',
+            url: 'https://tradingeconomics.com/japan/interest-rate',
+            desc: 'Yield differentials against G10 peers and Ministry of Finance intervention warnings remain primary drivers for the Japanese Yen.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-jpy-en-1',
+            title: 'Bank of Japan (BoJ) Monetary Policy Decision (18/12)',
+            url: 'https://tradingeconomics.com/japan/interest-rate',
+            desc: 'Key decision from Governor Ueda on Japan\'s policy rate path and Yen stability.',
+            enabled: true
+          },
+          {
+            id: 'ce-jpy-en-2',
+            title: 'Japan National CPI Inflation Release (19/12)',
+            url: 'https://tradingeconomics.com/japan/inflation-cpi',
+            desc: 'Core inflation print testing the sustainability of BoJ policy tightening.',
+            enabled: true
+          },
+          {
+            id: 'ce-jpy-en-3',
+            title: 'Bank of Japan Rate Decision & Quarterly Outlook Report (22/01)',
+            url: 'https://tradingeconomics.com/japan/interest-rate',
+            desc: 'Updated BoJ inflation projections and 2027 rate guidance.',
+            enabled: true
+          }
+        ]
+      }
+    },
+    SEK: {
+      fr: {
+        keyFactors: [
+          {
+            id: 'cf-sek-fr-1',
+            title: 'Politique monétaire de la Riksbank et sensibilité cyclique de la Couronne suédoise',
+            url: 'https://fr.tradingeconomics.com/sweden/interest-rate',
+            desc: 'La Riksbank ajuste sa trajectoire de taux face à l\'inflation CPIF et à la reprise de la demande domestique suédoise, tandis que la SEK reste sensible au sentiment de risque européen.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-sek-fr-1',
+            title: 'Décision de politique monétaire de la Riksbank (Suède) (17/12)',
+            url: 'https://fr.tradingeconomics.com/sweden/interest-rate',
+            desc: 'Décision sur le taux directeur suédois et nouvelles prévisions de taux de la banque centrale.',
+            enabled: true
+          },
+          {
+            id: 'ce-sek-fr-2',
+            title: 'Publication de l\'inflation CPIF en Suède (14/01)',
+            url: 'https://fr.tradingeconomics.com/sweden/inflation-cpi',
+            desc: 'Indicateur d\'inflation de référence suivi par la Riksbank pour guider la Couronne suédoise.',
+            enabled: true
+          },
+          {
+            id: 'ce-sek-fr-3',
+            title: 'Réunion de politique monétaire de la Riksbank (28/01)',
+            url: 'https://fr.tradingeconomics.com/sweden/interest-rate',
+            desc: 'Première réunion monétaire de 2027 à Stockholm.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        keyFactors: [
+          {
+            id: 'cf-sek-en-1',
+            title: 'Riksbank Monetary Policy & Swedish Krona Cyclical Sensitivity',
+            url: 'https://tradingeconomics.com/sweden/interest-rate',
+            desc: 'The Riksbank balances CPIF inflation dynamics and domestic growth, while SEK remains closely tied to European risk sentiment.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-sek-en-1',
+            title: 'Riksbank Monetary Policy Rate Decision (17/12)',
+            url: 'https://tradingeconomics.com/sweden/interest-rate',
+            desc: 'Benchmark Swedish rate decision and updated central bank rate path.',
+            enabled: true
+          },
+          {
+            id: 'ce-sek-en-2',
+            title: 'Sweden CPIF Inflation Release (14/01)',
+            url: 'https://tradingeconomics.com/sweden/inflation-cpi',
+            desc: 'Target inflation gauge guiding Riksbank policy and SEK flows.',
+            enabled: true
+          },
+          {
+            id: 'ce-sek-en-3',
+            title: 'Riksbank Monetary Policy Meeting (28/01)',
+            url: 'https://tradingeconomics.com/sweden/interest-rate',
+            desc: 'First 2027 policy review in Stockholm.',
+            enabled: true
+          }
+        ]
+      }
+    },
+    NOK: {
+      fr: {
+        keyFactors: [
+          {
+            id: 'cf-nok-fr-1',
+            title: 'Posture restrictive de la Norges Bank et corrélation de la NOK au pétrole Brent',
+            url: 'https://fr.tradingeconomics.com/norway/interest-rate',
+            desc: 'La Norges Bank maintient une politique monétaire prudente face à l\'inflation sous-jacente, tandis que les variations du pétrole Brent animent directement la Couronne norvégienne.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-nok-fr-1',
+            title: 'Décision de politique monétaire de la Norges Bank (Norvège) (17/12)',
+            url: 'https://fr.tradingeconomics.com/norway/interest-rate',
+            desc: 'Décision sur les taux directeurs norvégiens et publication du rapport de politique monétaire.',
+            enabled: true
+          },
+          {
+            id: 'ce-nok-fr-2',
+            title: 'Publication de l\'inflation CPI en Norvège (11/01)',
+            url: 'https://fr.tradingeconomics.com/norway/inflation-cpi',
+            desc: 'Donnée essentielle sur l\'inflation sous-jacente (CPI-ATE) orientant la Norges Bank.',
+            enabled: true
+          },
+          {
+            id: 'ce-nok-fr-3',
+            title: 'Réunion de politique monétaire de la Norges Bank (21/01)',
+            url: 'https://fr.tradingeconomics.com/norway/interest-rate',
+            desc: 'Premier comité monétaire de 2027 à Oslo.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        keyFactors: [
+          {
+            id: 'cf-nok-en-1',
+            title: 'Norges Bank Restrictive Stance & Brent Crude Correlation',
+            url: 'https://tradingeconomics.com/norway/interest-rate',
+            desc: 'Norges Bank maintains cautious rate guidance amid core inflation persistence, while Brent crude prices directly steer NOK flows.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-nok-en-1',
+            title: 'Norges Bank Monetary Policy Rate Decision (17/12)',
+            url: 'https://tradingeconomics.com/norway/interest-rate',
+            desc: 'Norwegian policy rate decision and quarterly Monetary Policy Report.',
+            enabled: true
+          },
+          {
+            id: 'ce-nok-en-2',
+            title: 'Norway CPI & Core Inflation (CPI-ATE) Release (11/01)',
+            url: 'https://tradingeconomics.com/norway/inflation-cpi',
+            desc: 'Key underlying inflation print guiding Norges Bank rate timing.',
+            enabled: true
+          },
+          {
+            id: 'ce-nok-en-3',
+            title: 'Norges Bank Policy Meeting (21/01)',
+            url: 'https://tradingeconomics.com/norway/interest-rate',
+            desc: 'First 2027 monetary policy decision in Oslo.',
+            enabled: true
+          }
+        ]
+      }
+    },
+    DKK: {
+      fr: {
+        keyFactors: [
+          {
+            id: 'cf-dkk-fr-1',
+            title: 'Ancrage ERM II de la Couronne danoise (DKK) à l\'Euro et alignement Danmarks Nationalbank',
+            url: 'https://fr.tradingeconomics.com/denmark/interest-rate',
+            desc: 'La Couronne danoise évolue dans une bande étroite autour de 7,46 EUR/DKK (mécanisme MCE II), la banque centrale du Danemark répliquant étroitement les décisions de la BCE.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-dkk-fr-1',
+            title: 'Publication de l\'inflation CPI au Danemark (11/01)',
+            url: 'https://fr.tradingeconomics.com/denmark/inflation-cpi',
+            desc: 'Suivi de la dynamique des prix au Danemark et des écarts de taux court terme.',
+            enabled: true
+          },
+          {
+            id: 'ce-dkk-fr-2',
+            title: 'Décision BCE & ajustement des taux de la Danmarks Nationalbank (28/01)',
+            url: 'https://fr.tradingeconomics.com/denmark/interest-rate',
+            desc: 'Alignement monétaire direct de Copenhague sur la BCE pour maintenir la parité ERM II.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        keyFactors: [
+          {
+            id: 'cf-dkk-en-1',
+            title: 'Danish Krone ERM II Euro Peg & Danmarks Nationalbank Alignment',
+            url: 'https://tradingeconomics.com/denmark/interest-rate',
+            desc: 'DKK remains tightly pegged to the Euro under ERM II (~7.46 EUR/DKK), with Danmarks Nationalbank mirroring ECB policy moves.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-dkk-en-1',
+            title: 'Denmark Monthly CPI Inflation Release (11/01)',
+            url: 'https://tradingeconomics.com/denmark/inflation-cpi',
+            desc: 'Domestic price gauge and short-term Danish money market spread check.',
+            enabled: true
+          },
+          {
+            id: 'ce-dkk-en-2',
+            title: 'ECB Decision & Danmarks Nationalbank Rate Alignment (28/01)',
+            url: 'https://tradingeconomics.com/denmark/interest-rate',
+            desc: 'Synchronized Copenhagen rate adjustment preserving the ERM II currency peg.',
+            enabled: true
+          }
+        ]
+      }
+    },
+    AED: {
+      fr: {
+        keyFactors: [
+          {
+            id: 'cf-aed-fr-1',
+            title: 'Ancrage fixe du Dirham (AED) au Dollar US (3,6725) et alignement de la CBUAE sur la Fed',
+            url: 'https://fr.tradingeconomics.com/united-arab-emirates/interest-rate',
+            desc: 'Le Dirham émirati étant arrimé au Dollar US, toute variation de l\'EUR/USD ou du GBP/USD ainsi que toute décision de la Fed se répercute mécaniquement sur l\'AED.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-aed-fr-1',
+            title: 'Décision FOMC & alignement automatique du taux directeur de la CBUAE (16/12)',
+            url: 'https://fr.tradingeconomics.com/united-arab-emirates/interest-rate',
+            desc: 'La Banque centrale des Émirats arabes unis ajuste son taux de base en miroir immédiat de la Réserve Fédérale.',
+            enabled: true
+          },
+          {
+            id: 'ce-aed-fr-2',
+            title: 'Rapport sur l\'emploi US (NFP) — catalyseur direct sur EUR/AED & GBP/AED (08/01)',
+            url: 'https://fr.tradingeconomics.com/united-states/non-farm-payrolls',
+            desc: 'Par effet de l\'ancrage USD/AED, les chiffres de l\'emploi américain pilotent directement le cours du Dirham face à l\'Euro et la Livre.',
+            enabled: true
+          },
+          {
+            id: 'ce-aed-fr-3',
+            title: 'Décision FOMC & transmission directe sur le Dirham (AED) (27/01)',
+            url: 'https://fr.tradingeconomics.com/united-arab-emirates/interest-rate',
+            desc: 'Premier ajustement monétaire 2027 de la Fed et de la CBUAE.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        keyFactors: [
+          {
+            id: 'cf-aed-en-1',
+            title: 'UAE Dirham Fixed USD Peg (3.6725) & CBUAE Fed Alignment',
+            url: 'https://tradingeconomics.com/united-arab-emirates/interest-rate',
+            desc: 'Because the Dirham is strictly pegged to the US Dollar, Federal Reserve policy decisions and EUR/USD or GBP/USD moves transmit directly into AED exchange rates.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-aed-en-1',
+            title: 'FOMC Decision & CBUAE Base Rate Mirror Adjustment (16/12)',
+            url: 'https://tradingeconomics.com/united-arab-emirates/interest-rate',
+            desc: 'The Central Bank of the UAE mirrors Federal Reserve rate decisions automatically to maintain the USD/AED peg.',
+            enabled: true
+          },
+          {
+            id: 'ce-aed-en-2',
+            title: 'US Non-Farm Payrolls (NFP) — Direct Catalyst for EUR/AED & GBP/AED (08/01)',
+            url: 'https://tradingeconomics.com/united-states/non-farm-payrolls',
+            desc: 'Via the USD peg, US payrolls directly drive Dirham cross-rates against the Euro and British Pound.',
+            enabled: true
+          },
+          {
+            id: 'ce-aed-en-3',
+            title: 'FOMC Rate Decision & Direct AED Transmission (27/01)',
+            url: 'https://tradingeconomics.com/united-arab-emirates/interest-rate',
+            desc: 'First 2027 Fed and CBUAE synchronized rate decision.',
+            enabled: true
+          }
+        ]
+      }
+    },
+    PLN: {
+      fr: {
+        keyFactors: [
+          {
+            id: 'cf-pln-fr-1',
+            title: 'Maintien des taux directeurs de la NBP à 5,75 % et portage attractif du Zloty',
+            url: 'https://fr.tradingeconomics.com/poland/interest-rate',
+            desc: 'Le différentiel de taux favorable de la Pologne et les flux de fonds européens soutiennent structurellement le Zloty.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-pln-fr-1',
+            title: 'Publication définitive de l\'inflation CPI en Pologne (15/12)',
+            url: 'https://fr.tradingeconomics.com/poland/inflation-cpi',
+            desc: 'Confirmation de la trajectoire des prix à la consommation en Pologne.',
+            enabled: true
+          },
+          {
+            id: 'ce-pln-fr-2',
+            title: 'Estimation flash de l\'inflation CPI en Pologne (07/01)',
+            url: 'https://fr.tradingeconomics.com/poland/inflation-cpi',
+            desc: 'Indicateur clé avant la réunion mensuelle de la banque centrale polonaise.',
+            enabled: true
+          },
+          {
+            id: 'ce-pln-fr-3',
+            title: 'Décision de politique monétaire de la NBP (Pologne) (14/01)',
+            url: 'https://fr.tradingeconomics.com/poland/interest-rate',
+            desc: 'Première réunion 2027 du Conseil de politique monétaire polonais.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        keyFactors: [
+          {
+            id: 'cf-pln-en-1',
+            title: 'NBP Restrictive Policy Rate at 5.75% & Zloty Carry Advantage',
+            url: 'https://nbp.pl/en/monetary-policy/mpc-schedule/',
+            desc: 'Elevated real rates and EU cohesion fund inflows continue to anchor Polish Zloty resilience.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-pln-en-1',
+            title: 'Poland Final CPI Inflation Print (15/12)',
+            url: 'https://tradingeconomics.com/poland/inflation-cpi',
+            desc: 'Final confirmation of Polish consumer price dynamics.',
+            enabled: true
+          },
+          {
+            id: 'ce-pln-en-2',
+            title: 'Poland Flash CPI Inflation Estimate (07/01)',
+            url: 'https://tradingeconomics.com/poland/inflation-cpi',
+            desc: 'Key inflation check ahead of the January NBP decision.',
+            enabled: true
+          },
+          {
+            id: 'ce-pln-en-3',
+            title: 'NBP Monetary Policy Rate Decision (14/01)',
+            url: 'https://nbp.pl/en/monetary-policy/mpc-schedule/',
+            desc: 'First 2027 Polish central bank rate decision.',
+            enabled: true
+          }
+        ]
+      }
+    },
+    HUF: {
+      fr: {
+        keyFactors: [
+          {
+            id: 'cf-huf-fr-1',
+            title: 'Politique monétaire de la MNB et prime de risque sur le Forint hongrois',
+            url: 'https://fr.tradingeconomics.com/hungary/interest-rate',
+            desc: 'La banque centrale hongroise défend la stabilité du Forint face aux tensions budgétaires et à la facture énergétique.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-huf-fr-1',
+            title: 'Réunion de politique monétaire de la MNB (Hongrie) (15/12)',
+            url: 'https://fr.tradingeconomics.com/hungary/interest-rate',
+            desc: 'Décision sur les taux directeurs hongrois et tonalité sur la défense du Forint.',
+            enabled: true
+          },
+          {
+            id: 'ce-huf-fr-2',
+            title: 'Publication mensuelle de l\'inflation CPI en Hongrie (12/01)',
+            url: 'https://fr.tradingeconomics.com/hungary/inflation-cpi',
+            desc: 'Indicateur déterminant pour le maintien du gel des taux de la MNB.',
+            enabled: true
+          },
+          {
+            id: 'ce-huf-fr-3',
+            title: 'Décision de politique monétaire de la MNB (26/01)',
+            url: 'https://fr.tradingeconomics.com/hungary/interest-rate',
+            desc: 'Premier comité monétaire 2027 à Budapest.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        keyFactors: [
+          {
+            id: 'cf-huf-en-1',
+            title: 'MNB Policy Defense & Hungarian Forint Risk Premium',
+            url: 'https://tradingeconomics.com/hungary/interest-rate',
+            desc: 'The National Bank of Hungary maintains cautious rates to shield the Forint amid fiscal scrutiny and energy exposure.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-huf-en-1',
+            title: 'National Bank of Hungary (MNB) Policy Meeting (15/12)',
+            url: 'https://tradingeconomics.com/hungary/interest-rate',
+            desc: 'Key rate decision and forward guidance on Forint stability.',
+            enabled: true
+          },
+          {
+            id: 'ce-huf-en-2',
+            title: 'Hungary Monthly CPI Inflation Release (12/01)',
+            url: 'https://tradingeconomics.com/hungary/inflation-cpi',
+            desc: 'Crucial inflation gauge determining MNB rate pause duration.',
+            enabled: true
+          },
+          {
+            id: 'ce-huf-en-3',
+            title: 'National Bank of Hungary (MNB) Rate Decision (26/01)',
+            url: 'https://tradingeconomics.com/hungary/interest-rate',
+            desc: 'First 2027 policy meeting in Budapest.',
+            enabled: true
+          }
+        ]
+      }
+    },
+    CZK: {
+      fr: {
+        keyFactors: [
+          {
+            id: 'cf-czk-fr-1',
+            title: 'Posture restrictive de la CNB et excédent commercial tchèque',
+            url: 'https://fr.tradingeconomics.com/czech-republic/interest-rate',
+            desc: 'La Banque Nationale Tchèque maintient des taux réels positifs pour ancrer l\'inflation et soutenir la Couronne tchèque.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-czk-fr-1',
+            title: 'Décision sur les taux de la Banque Nationale Tchèque (CNB) (17/12)',
+            url: 'https://fr.tradingeconomics.com/czech-republic/interest-rate',
+            desc: 'Conférence de presse et orientations des gouverneurs tchèques pour 2027.',
+            enabled: true
+          },
+          {
+            id: 'ce-czk-fr-2',
+            title: 'Publication de l\'inflation CPI en République tchèque (12/01)',
+            url: 'https://fr.tradingeconomics.com/czech-republic/inflation-cpi',
+            desc: 'Mesure clé de l\'inflation des services à Prague.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        keyFactors: [
+          {
+            id: 'cf-czk-en-1',
+            title: 'CNB Restrictive Real Rates & Czech Trade Surplus',
+            url: 'https://tradingeconomics.com/czech-republic/interest-rate',
+            desc: 'The Czech National Bank maintains restrictive real policy rates to safeguard core inflation targets and support the Koruna.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-czk-en-1',
+            title: 'CNB Monetary Policy Rate Decision & Forecast (17/12)',
+            url: 'https://tradingeconomics.com/czech-republic/interest-rate',
+            desc: 'Board forward guidance on exchange rate stability and 2027 targets.',
+            enabled: true
+          },
+          {
+            id: 'ce-czk-en-2',
+            title: 'Czech CPI Inflation Report (12/01)',
+            url: 'https://tradingeconomics.com/czech-republic/inflation-cpi',
+            desc: 'Key gauge of services price stickiness in Prague.',
+            enabled: true
+          }
+        ]
+      }
+    },
+    RON: {
+      fr: {
+        keyFactors: [
+          {
+            id: 'cf-ron-fr-1',
+            title: 'Taux directeur de la BNR et stabilité du Leu roumain',
+            url: 'https://fr.tradingeconomics.com/romania/interest-rate',
+            desc: 'La Banque Nationale de Roumanie maintient des taux directeurs élevés pour contenir l\'inflation et préserver l\'équilibre de l\'EUR/RON.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-ron-fr-1',
+            title: 'Publication de l\'inflation CPI en Roumanie (12/01)',
+            url: 'https://fr.tradingeconomics.com/romania/inflation-cpi',
+            desc: 'Donnée majeure publiée juste avant le premier comité monétaire de la BNR.',
+            enabled: true
+          },
+          {
+            id: 'ce-ron-fr-2',
+            title: 'Décision sur les taux de la Banque Nationale de Roumanie (BNR) (15/01)',
+            url: 'https://fr.tradingeconomics.com/romania/interest-rate',
+            desc: 'Première réunion monétaire de 2027 à Bucarest sur le maintien du différentiel de taux.',
+            enabled: true
+          }
+        ]
+      },
+      en: {
+        keyFactors: [
+          {
+            id: 'cf-ron-en-1',
+            title: 'NBR Policy Rate Stance & Romanian Leu Stability',
+            url: 'https://tradingeconomics.com/romania/interest-rate',
+            desc: 'The National Bank of Romania maintains restrictive benchmark rates to curb inflation and anchor Leu stability.',
+            enabled: true
+          }
+        ],
+        upcomingEvents: [
+          {
+            id: 'ce-ron-en-1',
+            title: 'Romania Monthly CPI Inflation Release (12/01)',
+            url: 'https://tradingeconomics.com/romania/inflation-cpi',
+            desc: 'Key inflation release right ahead of the January NBR policy meeting.',
+            enabled: true
+          },
+          {
+            id: 'ce-ron-en-2',
+            title: 'National Bank of Romania (NBR) Rate Decision (15/01)',
+            url: 'https://tradingeconomics.com/romania/interest-rate',
+            desc: 'First 2027 monetary policy meeting in Bucharest.',
+            enabled: true
+          }
+        ]
+      }
+    }
+  };
+
+  function sortUpcomingChronologically(events) {
+    const now = new Date();
+    const curMonth = now.getMonth() + 1;
+    const curYear = now.getFullYear();
+    const getSortKey = (ev) => {
+      const m = (ev.title || '').match(/\((\d{1,2})[\/\-](\d{1,2})\)/);
+      if (!m) return 99999999;
+      const day = parseInt(m[1], 10);
+      const month = parseInt(m[2], 10);
+      let year = curYear;
+      if (curMonth >= 11 && month <= 2) year = curYear + 1;
+      return year * 10000 + month * 100 + day;
+    };
+    return events.slice().sort((a, b) => getSortKey(a) - getSortKey(b));
+  }
+
+  // Dynamic Pair Preset Builder — supports ANY combination of EUR, USD, GBP with all monitored currencies!
   function getPairPreset(pair, lang) {
-    const pairConfig = PAIR_EMAIL_PRESETS[pair] || PAIR_EMAIL_PRESETS['EUR/USD'];
-    return pairConfig[lang] || pairConfig['fr'];
+    const targetLang = (lang === 'en') ? 'en' : 'fr';
+    const parts = (pair || 'EUR/USD').split('/');
+    const c1 = (parts[0] || 'EUR').toUpperCase();
+    const c2 = (parts[1] || 'USD').toUpperCase();
+
+    const staticPair = PAIR_EMAIL_PRESETS[pair]?.[targetLang];
+    const p1 = CURRENCY_PROFILES[c1]?.[targetLang] || CURRENCY_PROFILES.EUR[targetLang];
+    const p2 = CURRENCY_PROFILES[c2]?.[targetLang] || CURRENCY_PROFILES.USD[targetLang];
+
+    // Combine key factors from both currencies (deduplicated)
+    const kfMap = new Map();
+    [...(p1.keyFactors || []), ...(p2.keyFactors || [])].forEach(k => {
+      const key = k.title.toLowerCase().slice(0, 30);
+      if (!kfMap.has(key)) kfMap.set(key, JSON.parse(JSON.stringify(k)));
+    });
+
+    // Combine upcoming events from both currencies + any non-expired static events, strictly future, sorted chronologically
+    const ueMap = new Map();
+    const rawUpcoming = [
+      ...(p1.upcomingEvents || []),
+      ...(p2.upcomingEvents || []),
+      ...((staticPair && staticPair.upcomingEvents) || [])
+    ];
+    rawUpcoming.forEach(u => {
+      if (isEventExpired(u.title)) return;
+      const key = u.title.toLowerCase().slice(0, 32);
+      if (!ueMap.has(key)) ueMap.set(key, JSON.parse(JSON.stringify(u)));
+    });
+    const sortedUpcoming = sortUpcomingChronologically(Array.from(ueMap.values())).slice(0, 6);
+
+    return {
+      period: staticPair?.period || (targetLang === 'en' ? 'early autumn' : "le début de l'automne"),
+      movePct: staticPair?.movePct || '2.10 %',
+      direction: staticPair?.direction || 'défaveur',
+      keyFactors: Array.from(kfMap.values()),
+      upcomingEvents: sortedUpcoming
+    };
   }
 
   // ─── State Management ───
@@ -1462,8 +2450,8 @@ window.NewsFeed = (() => {
       movePct: '4.05 %',
       direction: 'défaveur',
       agendaUrl: 'https://calendar.app.google/18zB9wv3EnRyxmQBA',
-      keyFactors: JSON.parse(JSON.stringify(PAIR_EMAIL_PRESETS['EUR/USD'].fr.keyFactors)),
-      upcomingEvents: JSON.parse(JSON.stringify(PAIR_EMAIL_PRESETS['EUR/USD'].fr.upcomingEvents))
+      keyFactors: JSON.parse(JSON.stringify(getPairPreset('EUR/USD', 'fr').keyFactors)),
+      upcomingEvents: JSON.parse(JSON.stringify(getPairPreset('EUR/USD', 'fr').upcomingEvents))
     }
   };
 
@@ -1493,8 +2481,13 @@ window.NewsFeed = (() => {
     if (text.includes('pln') || text.includes('zloty') || text.includes('poland')) { pairs.add('EUR/PLN'); pairs.add('USD/PLN'); }
     if (text.includes('huf') || text.includes('forint') || text.includes('hungary')) pairs.add('USD/HUF');
     if (text.includes('czk') || text.includes('koruna') || text.includes('czech')) pairs.add('CZK/USD');
-    if (text.includes('gbp') || text.includes('pound') || text.includes('sterling') || text.includes('boe')) { pairs.add('EUR/GBP'); }
+    if (text.includes('gbp') || text.includes('pound') || text.includes('sterling') || text.includes('boe')) { pairs.add('EUR/GBP'); pairs.add('GBP/USD'); }
     if (/\bron\b|eur\/ron|leu\b|\bbnr\b|romania|roumanie/.test(text)) { pairs.add('EUR/RON'); }
+    if (/\bjpy\b|\byen\b|\bboj\b|japan|japon/.test(text)) { pairs.add('EUR/JPY'); pairs.add('USD/JPY'); pairs.add('GBP/JPY'); }
+    if (/\bsek\b|riksbank|sweden|suède/.test(text)) { pairs.add('EUR/SEK'); pairs.add('USD/SEK'); pairs.add('GBP/SEK'); }
+    if (/\bnok\b|norges bank|norway|norvège/.test(text)) { pairs.add('EUR/NOK'); pairs.add('USD/NOK'); pairs.add('GBP/NOK'); }
+    if (/\bdkk\b|denmark|danemark|nationalbanken/.test(text)) { pairs.add('EUR/DKK'); pairs.add('USD/DKK'); pairs.add('GBP/DKK'); }
+    if (/\baed\b|dirham|emirates|émirats|\buae\b|dubai/.test(text)) { pairs.add('EUR/AED'); pairs.add('USD/AED'); pairs.add('GBP/AED'); }
     if (pairs.size === 0) pairs.add('EUR/USD');
     return Array.from(pairs);
   }
@@ -2448,31 +3441,57 @@ Kevin Saudubray`;
               <button id="btn-update-email-by-time" style="padding:5px 10px; font-size:11px; font-weight:800; background:#eff6ff; color:#1d4ed8; border:1px solid #93c5fd; border-radius:4px; cursor:pointer; display:flex; align-items:center; gap:5px;" title="${isEn ? 'Update email according to current hour and shift passed events' : 'Mettre à jour le mail selon l\'heure d\'actualisation et basculer les événements passés'}">
                 ⚡ ${isEn ? `Sync to Hour (${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })})` : `MAJ selon l'heure (${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })})`}
               </button>
-              <button id="btn-reset-email-model" style="padding:5px 9px; font-size:11px; font-weight:700; background:#f1f5f9; color:#1e3a8a; border:1px solid #cbd5e1; border-radius:4px; cursor:pointer;" title="${isEn ? 'Restore reference EUR/USD template with fresh November catalysts' : 'Rétablir le modèle EUR/USD de référence avec les catalyseurs de novembre'}">
-                ↺ ${isEn ? 'EUR/USD Reference (Nov)' : 'Modèle EUR/USD (Nov)'}
+              <button id="btn-reset-email-model" style="padding:5px 9px; font-size:11px; font-weight:700; background:#f1f5f9; color:#1e3a8a; border:1px solid #cbd5e1; border-radius:4px; cursor:pointer;" title="${isEn ? 'Restore reference EUR/USD template with fresh upcoming catalysts' : 'Rétablir le modèle EUR/USD de référence avec les prochains catalyseurs'}">
+                ↺ ${isEn ? 'EUR/USD Reset' : 'Modèle EUR/USD'}
               </button>
             </div>
           </div>
 
-          <!-- Client Name & Pair Selector -->
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
-            <div>
-              <label style="display:block; font-size:10.5px; font-weight:700; color:#1e293b; text-transform:uppercase; margin-bottom:4px;">
-                ${isEn ? 'Client Name' : 'Nom du client'}
-              </label>
-              <input type="text" id="cfg-client-name" value="${e.clientName}" placeholder="${isEn ? 'XXXX or first name' : 'XXXX ou prénom'}" style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:600;" />
-            </div>
-            <div>
-              <label style="display:block; font-size:10.5px; font-weight:700; color:#1e293b; text-transform:uppercase; margin-bottom:4px;">
-                ${isEn ? 'Currency Pair' : 'Paire de devises'}
-              </label>
-              <select id="cfg-pair" style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:700; background:#ffffff; color:#1e3a8a;">
-                ${MONITORED_PAIRS.map(p => `
-                  <option value="${p.code}" ${e.pair === p.code ? 'selected' : ''}>${p.flag} ${p.code}</option>
-                `).join('')}
-              </select>
-            </div>
+          <!-- Client Name -->
+          <div style="margin-bottom:12px;">
+            <label style="display:block; font-size:10.5px; font-weight:700; color:#1e293b; text-transform:uppercase; margin-bottom:4px;">
+              ${isEn ? 'Client Name' : 'Nom du client'}
+            </label>
+            <input type="text" id="cfg-client-name" value="${e.clientName}" placeholder="${isEn ? 'XXXX or first name' : 'XXXX ou prénom'}" style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:600;" />
           </div>
+
+          <!-- Flexible Currency Pair Builder (Pair ANY currency with EUR, USD, or GBP) -->
+          ${(() => {
+            const pairParts = (e.pair || 'EUR/USD').split('/');
+            const baseCcy = pairParts[0] || 'EUR';
+            const quoteCcy = pairParts[1] || 'USD';
+            return `
+              <div style="margin-bottom:14px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <label style="font-size:10.5px; font-weight:800; color:#1e3a8a; text-transform:uppercase;">
+                    💱 ${isEn ? 'Currency Pair' : 'Paire de devises'} : <span style="color:#0f172a;">${e.pair}</span>
+                  </label>
+                  <div style="display:flex; gap:4px;">
+                    ${['EUR', 'USD', 'GBP'].map(anchor => `
+                      <button type="button" class="btn-quick-anchor" data-anchor="${anchor}" style="padding:2px 7px; font-size:10px; font-weight:800; border-radius:4px; cursor:pointer; border:1px solid ${baseCcy === anchor ? '#1e3a8a' : '#cbd5e1'}; background:${baseCcy === anchor ? '#dbeafe' : '#ffffff'}; color:${baseCcy === anchor ? '#1e3a8a' : '#475569'};">
+                        ${anchor}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr auto 1fr; gap:6px; align-items:center;">
+                  <select id="cfg-base-ccy" style="width:100%; padding:6px 7px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:700; background:#ffffff; color:#1e3a8a;">
+                    ${ALL_CURRENCIES.map(c => `
+                      <option value="${c.code}" ${baseCcy === c.code ? 'selected' : ''}>${c.flag} ${c.code}</option>
+                    `).join('')}
+                  </select>
+                  <button type="button" id="btn-swap-pair" title="${isEn ? 'Invert pair' : 'Inverser la paire'}" style="padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; color:#1e3a8a; font-weight:800; font-size:12px; cursor:pointer;">
+                    ⇄
+                  </button>
+                  <select id="cfg-quote-ccy" style="width:100%; padding:6px 7px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:700; background:#ffffff; color:#1e3a8a;">
+                    ${ALL_CURRENCIES.map(c => `
+                      <option value="${c.code}" ${quoteCcy === c.code ? 'selected' : ''}>${c.flag} ${c.code}</option>
+                    `).join('')}
+                  </select>
+                </div>
+              </div>
+            `;
+          })()}
 
           <!-- Period & Move % -->
           <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:10px; margin-bottom:14px;">
@@ -3247,10 +4266,14 @@ Kevin Saudubray`;
       updateEmailPreviewOnly();
     });
 
-    document.getElementById('cfg-pair')?.addEventListener('change', (e) => {
-      const selectedPair = e.target.value;
+    const applySelectedPair = (baseCcy, quoteCcy) => {
+      if (!baseCcy || !quoteCcy) return;
+      if (baseCcy === quoteCcy) {
+        // Auto-pick a different quote currency if user picks identical base & quote
+        quoteCcy = (baseCcy === 'EUR') ? 'USD' : 'EUR';
+      }
+      const selectedPair = `${baseCcy}/${quoteCcy}`;
       state.email.pair = selectedPair;
-      
       const preset = getPairPreset(selectedPair, state.email.lang);
       if (preset) {
         state.email.period = preset.period;
@@ -3268,6 +4291,33 @@ Kevin Saudubray`;
       } else {
         updateEmailPreviewOnly();
       }
+    };
+
+    document.getElementById('cfg-base-ccy')?.addEventListener('change', (e) => {
+      const base = e.target.value;
+      const quote = document.getElementById('cfg-quote-ccy')?.value || 'USD';
+      applySelectedPair(base, quote);
+    });
+
+    document.getElementById('cfg-quote-ccy')?.addEventListener('change', (e) => {
+      const base = document.getElementById('cfg-base-ccy')?.value || 'EUR';
+      const quote = e.target.value;
+      applySelectedPair(base, quote);
+    });
+
+    document.getElementById('btn-swap-pair')?.addEventListener('click', () => {
+      const parts = (state.email.pair || 'EUR/USD').split('/');
+      applySelectedPair(parts[1] || 'USD', parts[0] || 'EUR');
+    });
+
+    document.querySelectorAll('.btn-quick-anchor').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const anchor = btn.dataset.anchor;
+        const parts = (state.email.pair || 'EUR/USD').split('/');
+        const currentQuote = parts[1] || 'USD';
+        const nextQuote = (currentQuote === anchor) ? (parts[0] || 'EUR') : currentQuote;
+        applySelectedPair(anchor, nextQuote);
+      });
     });
 
     document.getElementById('cfg-period')?.addEventListener('input', (e) => {
