@@ -2424,6 +2424,22 @@ window.NewsFeed = (() => {
     };
   }
 
+  // ─── LocalStorage Helpers for Hidden Articles & Muted Sources (Point 8) ───
+  const HIDDEN_ARTICLES_KEY = 'ks_fx_hidden_articles_v1';
+  const MUTED_SOURCES_KEY = 'ks_fx_muted_sources_v1';
+
+  function loadStoredArray(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+
+  function saveStoredArray(key, arr) {
+    try { localStorage.setItem(key, JSON.stringify(arr)); } catch (_) {}
+  }
+
   // ─── State Management ───
   let state = {
     activeSubTab: 'email-template',
@@ -2438,9 +2454,13 @@ window.NewsFeed = (() => {
     activeLang: 'all',
     activeCategory: 'all',
     activeSource: 'all',
+    centralBanksOnly: false,
     searchQuery: '',
+    hiddenArticleIds: loadStoredArray(HIDDEN_ARTICLES_KEY),
+    mutedSources: loadStoredArray(MUTED_SOURCES_KEY),
+    weekBannerExpanded: true,
     
-    // Commercial Email State (with language support: 'fr' or 'en' and version: 'v1' or 'v2')
+    // Commercial Email State (FR/EN, V1/V2/V3/V4, Impact Calculator, Auto Move %)
     email: {
       lang: 'fr',
       templateVersion: 'v1',
@@ -2449,11 +2469,172 @@ window.NewsFeed = (() => {
       period: "la fin du mois d'août",
       movePct: '4.05 %',
       direction: 'défaveur',
+      volumeAmount: '',
+      volumeCurrency: 'EUR',
+      pairStats: null,
+      loadingHistory: false,
       agendaUrl: 'https://calendar.app.google/18zB9wv3EnRyxmQBA',
       keyFactors: JSON.parse(JSON.stringify(getPairPreset('EUR/USD', 'fr').keyFactors)),
       upcomingEvents: JSON.parse(JSON.stringify(getPairPreset('EUR/USD', 'fr').upcomingEvents))
     }
   };
+
+  // ─── Point 1: Impact Calculator Helper ───
+  function computeVolumeImpact(volumeAmount, movePctStr) {
+    const cleanVol = parseFloat(String(volumeAmount || '').replace(/\s+/g, '').replace(/,/g, '.').replace(/[^0-9.]/g, ''));
+    const cleanPct = parseFloat(String(movePctStr || '').replace(/,/g, '.').replace(/[^0-9.]/g, ''));
+    if (!cleanVol || isNaN(cleanVol) || cleanVol <= 0 || !cleanPct || isNaN(cleanPct) || cleanPct <= 0) return null;
+    const impact = Math.round(cleanVol * (cleanPct / 100));
+    return { volume: Math.round(cleanVol), pct: cleanPct, impact };
+  }
+
+  // ─── Point 2: Auto-Calculate Pair % Move from Historical ECB/Frankfurter Rates ───
+  async function computeAutoPairMove(pair, rangeKey, customDateStr) {
+    const parts = (pair || 'EUR/USD').split('/');
+    const base = (parts[0] || 'EUR').toUpperCase();
+    const quote = (parts[1] || 'USD').toUpperCase();
+    const isEn = (state.email.lang === 'en');
+
+    const now = new Date();
+    const endIso = now.toLocaleDateString('sv-SE');
+    let startDate = new Date(now);
+    let periodLabelFr = '';
+    let periodLabelEn = '';
+
+    if (rangeKey === '1w') {
+      startDate.setDate(startDate.getDate() - 7);
+      periodLabelFr = '1 semaine';
+      periodLabelEn = 'last week';
+    } else if (rangeKey === '1m') {
+      startDate.setMonth(startDate.getMonth() - 1);
+      periodLabelFr = '1 mois';
+      periodLabelEn = 'last month';
+    } else if (rangeKey === '3m') {
+      startDate.setMonth(startDate.getMonth() - 3);
+      periodLabelFr = '3 mois';
+      periodLabelEn = '3 months ago';
+    } else if (rangeKey === 'ytd') {
+      startDate = new Date(now.getFullYear(), 0, 2);
+      periodLabelFr = 'le début de l\'année';
+      periodLabelEn = 'the start of the year';
+    } else if (customDateStr) {
+      startDate = new Date(customDateStr + 'T12:00:00');
+      const dFr = startDate.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      periodLabelFr = `le ${dFr}`;
+      periodLabelEn = dFr;
+    }
+
+    const startIso = startDate.toLocaleDateString('sv-SE');
+    state.email.loadingHistory = true;
+    render();
+
+    try {
+      // Handle AED via exact USD/AED fixed peg (3.6725)
+      const USD_AED_PEG = 3.6725;
+      let ratesSeries = [];
+
+      if ((base === 'USD' && quote === 'AED') || (base === 'AED' && quote === 'USD')) {
+        const val = base === 'USD' ? USD_AED_PEG : (1 / USD_AED_PEG);
+        ratesSeries = [val, val];
+      } else {
+        const apiFrom = (base === 'AED') ? 'USD' : base;
+        const apiTo = (quote === 'AED') ? 'USD' : quote;
+        const res = await fetch(`https://api.frankfurter.app/${startIso}..${endIso}?from=${apiFrom}&to=${apiTo}`, {
+          signal: AbortSignal.timeout(6000)
+        });
+        if (!res.ok) throw new Error('Historical API HTTP ' + res.status);
+        const data = await res.json();
+        const dates = Object.keys(data.rates || {}).sort();
+        ratesSeries = dates.map(dt => {
+          let r = data.rates[dt][apiTo];
+          if (base === 'AED') r = r / USD_AED_PEG;
+          if (quote === 'AED') r = r * USD_AED_PEG;
+          return r;
+        }).filter(v => typeof v === 'number' && !isNaN(v));
+      }
+
+      if (ratesSeries.length < 2) throw new Error('Pas assez de cotations historiques');
+
+      const startRate = ratesSeries[0];
+      const spotRate = ratesSeries[ratesSeries.length - 1];
+      const highRate = Math.max(...ratesSeries);
+      const lowRate = Math.min(...ratesSeries);
+      const rawPct = ((spotRate - startRate) / startRate) * 100;
+      const absPct = Math.abs(rawPct).toFixed(2);
+      const dec = (quote === 'JPY' || quote === 'HUF') ? 2 : 4;
+
+      state.email.movePct = `${absPct} %`;
+      state.email.period = isEn ? periodLabelEn : periodLabelFr;
+      state.email.pairStats = {
+        spot: spotRate.toFixed(dec),
+        startRate: startRate.toFixed(dec),
+        high: highRate.toFixed(dec),
+        low: lowRate.toFixed(dec),
+        signedPct: `${rawPct >= 0 ? '+' : ''}${rawPct.toFixed(2)}%`,
+        rangeKey: rangeKey || customDateStr
+      };
+
+      if (window.App && window.App.showToast) {
+        window.App.showToast(
+          isEn
+            ? `${pair} synced: ${absPct}% move (${startRate.toFixed(dec)} → ${spotRate.toFixed(dec)})`
+            : `${pair} calculé : ${absPct} % de variation (${startRate.toFixed(dec)} → ${spotRate.toFixed(dec)})`,
+          'success'
+        );
+      }
+    } catch (err) {
+      if (window.App && window.App.showToast) {
+        window.App.showToast(`Impossible de récupérer l'historique ${pair} (${err.message})`, 'warning');
+      }
+    } finally {
+      state.email.loadingHistory = false;
+      render();
+    }
+  }
+
+  // ─── Point 5: Critical Week Upcoming Events Banner (Next 7 Days across all 13 currencies) ───
+  function getCriticalWeekEvents(lang) {
+    const targetLang = (lang === 'en') ? 'en' : 'fr';
+    const now = new Date();
+    const curYear = now.getFullYear();
+    const curMonth = now.getMonth() + 1;
+    const todayStart = new Date(curYear, curMonth - 1, now.getDate()).getTime();
+    const in7Days = todayStart + 8 * 24 * 3600 * 1000;
+
+    const results = [];
+    const seen = new Set();
+
+    Object.keys(CURRENCY_PROFILES).forEach(ccy => {
+      const profile = CURRENCY_PROFILES[ccy]?.[targetLang];
+      if (!profile || !Array.isArray(profile.upcomingEvents)) return;
+      profile.upcomingEvents.forEach(ev => {
+        if (isEventExpired(ev.title)) return;
+        const m = ev.title.match(/\((\d{1,2})[\/\-](\d{1,2})\)/);
+        if (!m) return;
+        const day = parseInt(m[1], 10);
+        const month = parseInt(m[2], 10);
+        let year = curYear;
+        if (curMonth >= 11 && month <= 2) year = curYear + 1;
+        const evTime = new Date(year, month - 1, day).getTime();
+        if (evTime >= todayStart && evTime <= in7Days) {
+          const normKey = ev.title.toLowerCase().slice(0, 35);
+          if (seen.has(normKey)) return;
+          seen.add(normKey);
+          const defaultPair = (ccy === 'EUR') ? 'EUR/USD' : `EUR/${ccy}`;
+          results.push({
+            ccy,
+            pair: defaultPair,
+            dateBadge: `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}`,
+            title: ev.title.replace(/\s*\(\d{1,2}[\/\-]\d{1,2}\)/, '').trim(),
+            url: ev.url,
+            sortTime: evTime
+          });
+        }
+      });
+    });
+
+    return results.sort((a, b) => a.sortTime - b.sortTime).slice(0, 6);
+  }
 
   // ─── Format Relative Time Dynamically ───
   function formatMinutesAgo(min) {
@@ -2732,6 +2913,22 @@ window.NewsFeed = (() => {
   function getFilteredArticles() {
     let list = state.articles.slice();
 
+    // Point 8: exclude hidden articles & muted sources
+    if (Array.isArray(state.hiddenArticleIds) && state.hiddenArticleIds.length > 0) {
+      const hiddenSet = new Set(state.hiddenArticleIds);
+      list = list.filter(a => !hiddenSet.has(a.id) && !hiddenSet.has(a.link));
+    }
+    if (Array.isArray(state.mutedSources) && state.mutedSources.length > 0) {
+      const mutedSet = new Set(state.mutedSources);
+      list = list.filter(a => !mutedSet.has(a.publisher));
+    }
+
+    // Point 8: Central Banks Only quick filter
+    if (state.centralBanksOnly) {
+      const cbRe = /\b(fed|fomc|bce|ecb|boe|bank of england|banque d'angleterre|bns|snb|boj|bank of japan|banque du japon|riksbank|norges bank|nationalbanken|nbp|mnb|cnb|bnr|cbuae|powell|lagarde|ueda|banque centrale|central bank|taux directeurs?|rate cut|rate hike|rate hold|monetary policy|politique monétaire)\b/i;
+      list = list.filter(a => a.category === 'Banques Centrales' || cbRe.test((a.title || '') + ' ' + (a.summary || '')));
+    }
+
     if (state.activePair && state.activePair !== 'all') {
       list = list.filter(a => Array.isArray(a.pairs) && a.pairs.includes(state.activePair));
     }
@@ -2847,6 +3044,12 @@ window.NewsFeed = (() => {
             <button class="btn-copy-news" data-link="${article.link}" data-title="${encodeURIComponent(article.title)}" style="padding:4px 8px; border-radius:4px; font-size:10.5px; font-weight:600; background:#f8fafc; border:1px solid #cbd5e1; color:#334155; cursor:pointer;">
               📋 Copier
             </button>
+            <button class="btn-hide-article" data-id="${article.id}" data-link="${encodeURIComponent(article.link || '')}" style="padding:4px 7px; border-radius:4px; font-size:10.5px; font-weight:700; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; cursor:pointer;" title="Masquer cet article">
+              ✕
+            </button>
+            <button class="btn-mute-source" data-publisher="${encodeURIComponent(article.publisher || '')}" style="padding:4px 7px; border-radius:4px; font-size:10.5px; font-weight:700; background:#f8fafc; border:1px solid #cbd5e1; color:#64748b; cursor:pointer;" title="Masquer la source ${article.publisher}">
+              🔇
+            </button>
             <a href="${article.link}" target="_blank" rel="noopener noreferrer" style="padding:4px 9px; border-radius:4px; font-size:10.5px; font-weight:700; background:#1e3a8a; color:#ffffff; text-decoration:none;">
               Lire ↗
             </a>
@@ -2856,11 +3059,14 @@ window.NewsFeed = (() => {
     `;
   }
 
-  // ─── Generate Exact Commercial Email (Bilingual FR / EN with "FX Forwards", Future Dates & V1/V2 Variants) ───
+  // ─── Generate Exact Commercial Email (Bilingual FR / EN, FX Forwards, V1/V2/V3/V4 + Impact Calculator) ───
   function generateExactEmail(customEmail) {
     const e = customEmail || state.email;
     const isEn = (e.lang === 'en');
-    const isV2 = ((e.templateVersion || 'v1') === 'v2');
+    const ver = e.templateVersion || 'v1';
+    const isV2 = (ver === 'v2');
+    const isV3 = (ver === 'v3');
+    const isV4 = (ver === 'v4');
     const kf = (e.keyFactors || []).filter(x => x.enabled);
     const ue = (e.upcomingEvents || []).filter(x => x.enabled);
 
@@ -2868,7 +3074,126 @@ window.NewsFeed = (() => {
       ? (e.direction === 'défaveur' ? 'against your position' : 'in your favour')
       : (e.direction === 'défaveur' ? 'en votre défaveur' : 'en votre faveur');
 
-    // Subject lines
+    // Point 1: Optional Client Impact Calculation Line (100% factual)
+    const impactData = computeVolumeImpact(e.volumeAmount, e.movePct);
+    const volCcy = e.volumeCurrency || (e.pair || 'EUR/USD').split('/')[0] || 'EUR';
+    const impactHtml = impactData
+      ? `<p style="margin: 0 0 14px 0; padding: 8px 12px; background: #f8fafc; border-left: 3px solid #1e3a8a; color: #1e293b;">${
+          isEn
+            ? `For reference, on an annual exposure of <strong>${impactData.volume.toLocaleString('en-US')} ${volCcy}</strong>, this <strong>${e.movePct}</strong> move represents an indicative cash-flow impact of approximately <strong>${impactData.impact.toLocaleString('en-US')} ${volCcy}</strong>.`
+            : `À titre indicatif, sur un volume annuel de <strong>${impactData.volume.toLocaleString('fr-FR')} ${volCcy}</strong>, cette variation de <strong>${e.movePct}</strong> représente un écart de trésorerie d'environ <strong>${impactData.impact.toLocaleString('fr-FR')} ${volCcy}</strong> sur vos flux.`
+        }</p>`
+      : '';
+    const impactPlain = impactData
+      ? (isEn
+          ? `\nFor reference, on an annual exposure of ${impactData.volume.toLocaleString('en-US')} ${volCcy}, this ${e.movePct} move represents an indicative cash-flow impact of approximately ${impactData.impact.toLocaleString('en-US')} ${volCcy}.\n`
+          : `\nÀ titre indicatif, sur un volume annuel de ${impactData.volume.toLocaleString('fr-FR')} ${volCcy}, cette variation de ${e.movePct} représente un écart de trésorerie d'environ ${impactData.impact.toLocaleString('fr-FR')} ${volCcy} sur vos flux.\n`)
+      : '';
+
+    // ─── V3: Relance ultra-courte (30 sec de lecture) ───
+    if (isV3) {
+      const nextEv = ue[0] || null;
+      const subject = isEn
+        ? `Quick follow-up — ${e.pair} (${e.movePct}) & FX Forwards`
+        : `Suite à mon message — ${e.pair} (${e.movePct}) & Couverture de change`;
+      const greeting = isEn ? `Hi ${e.clientName},` : `Bonjour ${e.clientName},`;
+      const line1 = isEn
+        ? `Following up briefly on <strong>${e.pair}</strong>, which has moved <strong>${e.movePct}</strong> ${moveDirectionText} since ${e.period}.`
+        : `Je me permets une courte relance au sujet de l'<strong>${e.pair}</strong>, qui affiche un mouvement de <strong>${e.movePct}</strong> ${moveDirectionText} depuis ${e.period}.`;
+      const line2 = nextEv
+        ? (isEn
+            ? `With <a href="${nextEv.url}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 500;">${nextEv.title}</a> coming up next, it may be a timely moment to review an FX Forwards line to protect your margins.`
+            : `À l'approche de <a href="${nextEv.url}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 500;">${nextEv.title}</a>, cela peut être le bon moment pour faire un point rapide sur votre couverture de change.`)
+        : (isEn
+            ? `Would you be open to a brief 10-minute chat to review an FX Forwards line for your upcoming flows?`
+            : `Seriez-vous disponible pour un rapide échange de 10 minutes afin de sécuriser vos prochains flux ?`);
+      const line3 = isEn
+        ? `You can grab a slot directly <a href="${e.agendaUrl}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 500;">in my calendar here</a>.`
+        : `Vous pouvez choisir un créneau directement <a href="${e.agendaUrl}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 500;">dans mon agenda ici</a>.`;
+      const signoff = isEn ? `Best regards,` : `Bien cordialement,`;
+
+      const htmlBody = `
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 13.5px; line-height: 1.55; color: #111827; max-width: 680px; margin: 0 auto; background: #ffffff;">
+  <p style="margin: 0 0 14px 0;">${greeting}</p>
+  <p style="margin: 0 0 14px 0;">${line1}</p>
+  ${impactHtml}
+  <p style="margin: 0 0 14px 0;">${line2}</p>
+  <p style="margin: 0 0 18px 0;">${line3}</p>
+  <p style="margin: 0 0 4px 0;">${signoff}</p>
+  <p style="margin: 0; font-weight: 600; color: #374151;">Kevin Saudubray</p>
+</div>`;
+
+      const plainText = `${greeting}
+
+${isEn ? `Following up briefly on ${e.pair}, which has moved ${e.movePct} ${moveDirectionText} since ${e.period}.` : `Je me permets une courte relance au sujet de l'${e.pair}, qui affiche un mouvement de ${e.movePct} ${moveDirectionText} depuis ${e.period}.`}${impactPlain}
+${nextEv ? (isEn ? `With [${nextEv.title}](${nextEv.url}) coming up next, it may be a timely moment to review an FX Forwards line to protect your margins.` : `À l'approche de [${nextEv.title}](${nextEv.url}), cela peut être le bon moment pour faire un point rapide sur votre couverture de change.`) : (isEn ? `Would you be open to a brief 10-minute chat to review an FX Forwards line for your upcoming flows?` : `Seriez-vous disponible pour un rapide échange de 10 minutes afin de sécuriser vos prochains flux ?`)}
+
+${isEn ? `You can grab a slot directly [in my calendar here](${e.agendaUrl}).` : `Vous pouvez choisir un créneau directement [dans mon agenda ici](${e.agendaUrl}).`}
+
+${signoff}
+Kevin Saudubray`;
+
+      return { subject, htmlBody, plainText, isEn };
+    }
+
+    // ─── V4: Post-Annonce à Chaud (Réactif juste après une décision / publication majeure) ───
+    if (isV4) {
+      const topDriver = kf[0] || null;
+      const topUpcoming = ue.slice(0, 2);
+      const subject = isEn
+        ? `Flash Market Reaction — ${e.pair} & FX Forwards`
+        : `Point à chaud — Réaction du ${e.pair} & Couverture de change`;
+      const greeting = isEn ? `Hello ${e.clientName},` : `Bonjour ${e.clientName},`;
+      const intro = isEn
+        ? `Following today's latest market developments on <strong>${e.pair}</strong> (<strong>${e.movePct}</strong> ${moveDirectionText} since ${e.period}), I wanted to share a quick real-time update on what just moved the rate:`
+        : `Suite aux dernières annonces sur l'<strong>${e.pair}</strong> (<strong>${e.movePct}</strong> ${moveDirectionText} depuis ${e.period}), je souhaitais vous partager un point à chaud sur ce qui fait réagir le marché :`;
+      const driverHtml = topDriver
+        ? `<div style="margin: 0 0 16px 0; padding: 10px 14px; background: #fff7ed; border-left: 3px solid #ea580c; border-radius: 4px;">
+             <div style="font-weight: bold; margin-bottom: 4px; color: #9a3412;">${isEn ? 'Key Market Catalyst' : 'Fait marquant à chaud'}</div>
+             <a href="${topDriver.url}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 600;">${topDriver.title}</a> : ${topDriver.desc}
+           </div>`
+        : '';
+      const nextTitle = isEn ? `Next catalysts to watch closely` : `Prochains catalyseurs à surveiller de près`;
+      const closing = isEn
+        ? `In this post-announcement volatility window, locking in your upcoming budgets via FX Forwards helps protect your operating margins. Feel free to book 10 minutes <a href="${e.agendaUrl}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 500;">directly in my calendar</a>.`
+        : `Dans cette phase de volatilité post-annonce, sécuriser vos prochaines échéances via une couverture de change permet de protéger vos marges. N'hésitez pas à réserver 10 minutes <a href="${e.agendaUrl}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 500;">directement dans mon agenda</a>.`;
+      const signoff = isEn ? `Kind regards,` : `Bien cordialement,`;
+
+      const htmlBody = `
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 13.5px; line-height: 1.55; color: #111827; max-width: 680px; margin: 0 auto; background: #ffffff;">
+  <p style="margin: 0 0 14px 0;">${greeting}</p>
+  <p style="margin: 0 0 14px 0;">${intro}</p>
+  ${impactHtml}
+  ${driverHtml}
+  ${topUpcoming.length > 0 ? `
+    <p style="margin: 14px 0 8px 0; font-weight: bold; font-size: 13.5px; color: #111827;">${nextTitle}</p>
+    <ul style="margin: 0 0 16px 0; padding-left: 20px; line-height: 1.55;">
+      ${topUpcoming.map(u => `
+        <li style="margin-bottom: 8px;">
+          <a href="${u.url}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: none; font-weight: 500;">${u.title}</a> : ${u.desc}
+        </li>
+      `).join('')}
+    </ul>
+  ` : ''}
+  <p style="margin: 0 0 18px 0;">${closing}</p>
+  <p style="margin: 0 0 4px 0;">${signoff}</p>
+  <p style="margin: 0; font-weight: 600; color: #374151;">Kevin Saudubray</p>
+</div>`;
+
+      const plainText = `${greeting}
+
+${isEn ? `Following today's latest market developments on ${e.pair} (${e.movePct} ${moveDirectionText} since ${e.period}), I wanted to share a quick real-time update on what just moved the rate:` : `Suite aux dernières annonces sur l'${e.pair} (${e.movePct} ${moveDirectionText} depuis ${e.period}), je souhaitais vous partager un point à chaud sur ce qui fait réagir le marché :`}${impactPlain}
+${topDriver ? `• [${topDriver.title}](${topDriver.url}) : ${topDriver.desc}\n` : ''}
+${topUpcoming.length > 0 ? `${nextTitle}\n${topUpcoming.map(u => `• [${u.title}](${u.url}) : ${u.desc}`).join('\n')}\n` : ''}
+${isEn ? `In this post-announcement volatility window, locking in your upcoming budgets via FX Forwards helps protect your operating margins. Feel free to book 10 minutes [directly in my calendar](${e.agendaUrl}).` : `Dans cette phase de volatilité post-annonce, sécuriser vos prochaines échéances via une couverture de change permet de protéger vos marges. N'hésitez pas à réserver 10 minutes [directement dans mon agenda](${e.agendaUrl}).`}
+
+${signoff}
+Kevin Saudubray`;
+
+      return { subject, htmlBody, plainText, isEn };
+    }
+
+    // ─── V1 (Classique) & V2 (Market Update) ───
     const subject = isV2
       ? (isEn
           ? `${e.pair} Market Update — Key Drivers & FX Forwards`
@@ -2941,7 +3266,7 @@ window.NewsFeed = (() => {
   <p style="margin: 0 0 14px 0;">
     ${moveStatement}
   </p>
-  
+  ${impactHtml}
   <p style="margin: 0 0 14px 0;">
     ${nextWeeksIntro}
   </p>
@@ -3008,7 +3333,7 @@ window.NewsFeed = (() => {
 ${introWish}
 
 ${plainTextMoveStatement}
-
+${impactPlain}
 ${nextWeeksIntro}
 
 ${section1Title}
@@ -3410,17 +3735,23 @@ Kevin Saudubray`;
             </div>
           </div>
 
-          <!-- Market Update Version Switcher (V1 Classique vs V2 Market Update Flash) -->
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; background:#f8fafc; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0;">
-            <span style="font-size:11px; font-weight:800; color:#1e293b; text-transform:uppercase; display:flex; align-items:center; gap:5px;">
-              <span>✉️</span> ${isEn ? 'Style :' : 'Modèle :'}
-            </span>
-            <div style="display:flex; gap:6px;">
-              <button class="email-version-btn ${(e.templateVersion || 'v1') === 'v1' ? 'active' : ''}" data-version="v1" style="padding:5px 10px; border-radius:6px; font-size:11px; font-weight:800; cursor:pointer; border:1px solid ${(e.templateVersion || 'v1') === 'v1' ? '#1e3a8a' : '#cbd5e1'}; background:${(e.templateVersion || 'v1') === 'v1' ? '#dbeafe' : '#ffffff'}; color:${(e.templateVersion || 'v1') === 'v1' ? '#1e3a8a' : '#475569'}; transition:all 0.15s;">
-                📄 ${isEn ? 'V1 Classic' : 'V1 Classique'}
+          <!-- Email Template Style Switcher (V1 Classique, V2 Market Update, V3 Relance 30s, V4 À Chaud) -->
+          <div style="margin-bottom:16px; background:#f8fafc; padding:8px 10px; border-radius:8px; border:1px solid #e2e8f0;">
+            <div style="font-size:10.5px; font-weight:800; color:#1e293b; text-transform:uppercase; margin-bottom:6px; display:flex; align-items:center; gap:5px;">
+              <span>✉️</span> ${isEn ? 'Email Style :' : 'Modèle d\'email :'}
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:5px;">
+              <button class="email-version-btn ${(e.templateVersion || 'v1') === 'v1' ? 'active' : ''}" data-version="v1" style="padding:5px 4px; border-radius:6px; font-size:10.5px; font-weight:800; cursor:pointer; border:1px solid ${(e.templateVersion || 'v1') === 'v1' ? '#1e3a8a' : '#cbd5e1'}; background:${(e.templateVersion || 'v1') === 'v1' ? '#dbeafe' : '#ffffff'}; color:${(e.templateVersion || 'v1') === 'v1' ? '#1e3a8a' : '#475569'};">
+                📄 V1
               </button>
-              <button class="email-version-btn ${e.templateVersion === 'v2' ? 'active' : ''}" data-version="v2" style="padding:5px 10px; border-radius:6px; font-size:11px; font-weight:800; cursor:pointer; border:1px solid ${e.templateVersion === 'v2' ? '#7c3aed' : '#cbd5e1'}; background:${e.templateVersion === 'v2' ? '#f3e8ff' : '#ffffff'}; color:${e.templateVersion === 'v2' ? '#6d28d9' : '#475569'}; transition:all 0.15s;">
-                ⚡ ${isEn ? 'V2 Market Update' : 'V2 Market Update'}
+              <button class="email-version-btn ${e.templateVersion === 'v2' ? 'active' : ''}" data-version="v2" style="padding:5px 4px; border-radius:6px; font-size:10.5px; font-weight:800; cursor:pointer; border:1px solid ${e.templateVersion === 'v2' ? '#7c3aed' : '#cbd5e1'}; background:${e.templateVersion === 'v2' ? '#f3e8ff' : '#ffffff'}; color:${e.templateVersion === 'v2' ? '#6d28d9' : '#475569'};">
+                ⚡ V2 Flash
+              </button>
+              <button class="email-version-btn ${e.templateVersion === 'v3' ? 'active' : ''}" data-version="v3" style="padding:5px 4px; border-radius:6px; font-size:10.5px; font-weight:800; cursor:pointer; border:1px solid ${e.templateVersion === 'v3' ? '#0f766e' : '#cbd5e1'}; background:${e.templateVersion === 'v3' ? '#ccfbf1' : '#ffffff'}; color:${e.templateVersion === 'v3' ? '#115e59' : '#475569'};">
+                🎯 V3 30s
+              </button>
+              <button class="email-version-btn ${e.templateVersion === 'v4' ? 'active' : ''}" data-version="v4" style="padding:5px 4px; border-radius:6px; font-size:10.5px; font-weight:800; cursor:pointer; border:1px solid ${e.templateVersion === 'v4' ? '#c2410c' : '#cbd5e1'}; background:${e.templateVersion === 'v4' ? '#ffedd5' : '#ffffff'}; color:${e.templateVersion === 'v4' ? '#9a3412' : '#475569'};">
+                🔥 V4 Chaud
               </button>
             </div>
           </div>
@@ -3494,7 +3825,7 @@ Kevin Saudubray`;
           })()}
 
           <!-- Period & Move % -->
-          <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:10px; margin-bottom:14px;">
+          <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:10px; margin-bottom:8px;">
             <div>
               <label style="display:block; font-size:10.5px; font-weight:700; color:#1e293b; text-transform:uppercase; margin-bottom:4px;">
                 ${isEn ? 'Reference Period' : 'Période de référence'}
@@ -3508,6 +3839,66 @@ Kevin Saudubray`;
               <input type="text" id="cfg-move-pct" value="${e.movePct}" placeholder="4.05 %" style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:700; color:${e.direction === 'défaveur' ? '#dc2626' : '#16a34a'};" />
             </div>
           </div>
+
+          <!-- Point 2: Auto-Calculate % Move Bar (1S / 1M / 3M / YTD / Custom Date) -->
+          <div style="margin-bottom:14px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:7px; padding:8px 10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span style="font-size:10px; font-weight:800; color:#1e3a8a; text-transform:uppercase;">
+                📈 ${isEn ? 'Auto-Calc % :' : 'Calcul auto % :'}
+              </span>
+              <div style="display:flex; gap:4px; align-items:center;">
+                ${[
+                  { k: '1w', l: isEn ? '1W' : '1S' },
+                  { k: '1m', l: '1M' },
+                  { k: '3m', l: '3M' },
+                  { k: 'ytd', l: 'YTD' }
+                ].map(p => `
+                  <button type="button" class="btn-auto-move" data-range="${p.k}" style="padding:3px 7px; font-size:10px; font-weight:800; border-radius:4px; cursor:pointer; border:1px solid #93c5fd; background:${e.pairStats?.rangeKey === p.k ? '#1d4ed8' : '#ffffff'}; color:${e.pairStats?.rangeKey === p.k ? '#ffffff' : '#1e40af'};">
+                    ${p.l}
+                  </button>
+                `).join('')}
+                <input type="date" id="cfg-custom-start-date" title="${isEn ? 'Pick exact start date' : 'Choisir une date précise'}" style="padding:2px 4px; font-size:10px; border:1px solid #93c5fd; border-radius:4px; background:#ffffff; color:#1e3a8a; width:108px;" />
+              </div>
+            </div>
+            ${e.loadingHistory ? `
+              <div style="margin-top:5px; font-size:10.5px; color:#1d4ed8; font-weight:600;">⏳ ${isEn ? 'Fetching ECB historical rates...' : 'Calcul en cours via cours BCE...'}</div>
+            ` : (e.pairStats ? `
+              <div style="margin-top:5px; font-size:10.5px; color:#1e3a8a; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                <span><strong>Spot :</strong> ${e.pairStats.spot} (${e.pairStats.signedPct})</span>
+                <span><strong>Haut :</strong> ${e.pairStats.high} • <strong>Bas :</strong> ${e.pairStats.low}</span>
+              </div>
+            ` : '')}
+          </div>
+
+          <!-- Point 1: Client Impact Calculator (Optional Annual Volume) -->
+          ${(() => {
+            const imp = computeVolumeImpact(e.volumeAmount, e.movePct);
+            const curVolCcy = e.volumeCurrency || (e.pair || 'EUR/USD').split('/')[0] || 'EUR';
+            return `
+              <div style="margin-bottom:14px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:7px; padding:8px 10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                  <label style="font-size:10px; font-weight:800; color:#166534; text-transform:uppercase;">
+                    💶 ${isEn ? 'Client Impact (Optional Volume)' : 'Impact Client (Volume annuel optionnel)'}
+                  </label>
+                  ${imp ? `<span style="font-size:10.5px; font-weight:800; color:#15803d; background:#dcfce7; padding:1px 6px; border-radius:4px;">≈ ${imp.impact.toLocaleString(isEn ? 'en-US' : 'fr-FR')} ${curVolCcy}</span>` : ''}
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 72px; gap:6px; margin-bottom:5px;">
+                  <input type="text" id="cfg-volume-amount" value="${e.volumeAmount || ''}" placeholder="${isEn ? 'e.g. 1000000 (leave empty to hide)' : 'ex: 1000000 (vide = masqué)'}" style="width:100%; padding:5px 7px; border:1px solid #86efac; border-radius:5px; font-size:11.5px; font-weight:600; background:#ffffff;" />
+                  <select id="cfg-volume-ccy" style="width:100%; padding:5px 4px; border:1px solid #86efac; border-radius:5px; font-size:11px; font-weight:700; background:#ffffff; color:#166534;">
+                    ${['EUR', 'USD', 'GBP'].map(c => `<option value="${c}" ${curVolCcy === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
+                  ${['500000', '1000000', '2000000', '5000000'].map(v => `
+                    <button type="button" class="btn-quick-vol" data-vol="${v}" style="padding:2px 6px; font-size:9.5px; font-weight:700; border-radius:4px; cursor:pointer; border:1px solid #86efac; background:#ffffff; color:#166534;">
+                      ${v === '500000' ? '500k' : (parseInt(v, 10) / 1000000) + 'M'}
+                    </button>
+                  `).join('')}
+                  ${e.volumeAmount ? `<button type="button" class="btn-quick-vol" data-vol="" style="padding:2px 6px; font-size:9.5px; font-weight:700; border-radius:4px; cursor:pointer; border:1px solid #fecaca; background:#fef2f2; color:#b91c1c;">✕ ${isEn ? 'Clear' : 'Effacer'}</button>` : ''}
+                </div>
+              </div>
+            `;
+          })()}
 
           <!-- Direction Toggle -->
           <div style="margin-bottom:14px;">
@@ -3753,11 +4144,46 @@ Kevin Saudubray`;
             <button id="btn-refresh-news" style="padding:9px 18px; background:#2563eb; color:#ffffff; border:none; border-radius:6px; font-weight:700; font-size:12px; cursor:pointer; display:flex; align-items:center; gap:7px; box-shadow:0 2px 4px rgba(0,0,0,0.15);" onmouseover="this.style.background='#1d4ed8'" onmouseout="this.style.background='#2563eb'">
               <span>${state.loading ? '⏳' : '🔄'}</span> ${state.loading ? 'Synchronisation sur la journée...' : 'Actualiser sur la journée'}
             </button>
-            <span style="font-size:10px; color:#94a3b8;">
-              ${state.lastUpdated ? 'Dernière actualisation : Aujourd\'hui à ' + state.lastUpdated.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : 'Initialisation...'}
+            <span style="font-size:10.5px; color:#86efac; background:rgba(21, 128, 61, 0.25); border:1px solid rgba(134, 239, 172, 0.35); padding:2px 9px; border-radius:12px; font-weight:700;">
+              🟢 ${state.lastUpdated ? 'Fraîcheur vérifiée : ' + getTodayDateStr() + ' à ' + state.lastUpdated.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : 'Synchronisation...'}
             </span>
           </div>
         </div>
+
+        <!-- Point 5: Critical Week Upcoming Events Banner (Next 7 Days) -->
+        ${(() => {
+          const weekEvs = getCriticalWeekEvents(state.email.lang);
+          if (!weekEvs || weekEvs.length === 0) return '';
+          return `
+            <div style="background:linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%); border:1px solid #fcd34d; border-radius:10px; padding:10px 16px; margin-bottom:16px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:${state.weekBannerExpanded ? '8px' : '0'};">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:13px;">🔥</span>
+                  <span style="font-size:11.5px; font-weight:800; color:#92400e; text-transform:uppercase; letter-spacing:0.3px;">
+                    Semaine Critique — ${weekEvs.length} catalyseurs majeurs sur les 7 prochains jours
+                  </span>
+                </div>
+                <button type="button" id="btn-toggle-week-banner" style="padding:2px 8px; font-size:10.5px; font-weight:700; background:#ffffff; border:1px solid #f59e0b; color:#92400e; border-radius:4px; cursor:pointer;">
+                  ${state.weekBannerExpanded ? 'Réduire ▲' : 'Afficher ▼'}
+                </button>
+              </div>
+              ${state.weekBannerExpanded ? `
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  ${weekEvs.map(ev => `
+                    <div style="background:#ffffff; border:1px solid #fde68a; border-radius:7px; padding:6px 10px; display:flex; align-items:center; gap:8px; font-size:11px; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+                      <span style="font-weight:800; color:#b45309; background:#fef3c7; padding:2px 6px; border-radius:4px;">${ev.dateBadge}</span>
+                      <span style="font-weight:800; color:#1e3a8a;">${ev.ccy}</span>
+                      <span style="color:#334155; font-weight:600; max-width:240px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${ev.title}">${ev.title}</span>
+                      <button type="button" class="btn-week-prep-mail" data-pair="${ev.pair}" style="padding:3px 7px; font-size:10px; font-weight:800; background:#1e3a8a; color:#ffffff; border:none; border-radius:4px; cursor:pointer; white-space:nowrap;">
+                        ✉️ Mail ${ev.pair}
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        })()}
 
         <!-- Sub-Navigation: Email Template vs Feed -->
         <div style="display:flex; gap:10px; margin-bottom:18px; border-bottom:2px solid #e2e8f0; padding-bottom:8px;">
@@ -3831,6 +4257,14 @@ Kevin Saudubray`;
                 <button class="view-btn ${state.activeLang === 'en' ? 'active' : ''}" data-view="en" data-lang="en" style="padding:6px 12px; border-radius:6px; font-size:11.5px; font-weight:700; border:1px solid ${state.activeLang === 'en' ? '#2563eb' : '#cbd5e1'}; background:${state.activeLang === 'en' ? '#2563eb' : '#ffffff'}; color:${state.activeLang === 'en' ? '#ffffff' : '#334155'}; cursor:pointer;">
                   🇬🇧 Anglais (${totalEn})
                 </button>
+                <button id="btn-toggle-cb-only" style="padding:6px 12px; border-radius:6px; font-size:11.5px; font-weight:800; border:1px solid ${state.centralBanksOnly ? '#b45309' : '#fcd34d'}; background:${state.centralBanksOnly ? '#d97706' : '#fffbeb'}; color:${state.centralBanksOnly ? '#ffffff' : '#92400e'}; cursor:pointer;">
+                  🏦 Banques Centrales uniquement
+                </button>
+                ${(state.hiddenArticleIds.length + state.mutedSources.length) > 0 ? `
+                  <button id="btn-reset-hidden-items" style="padding:6px 10px; border-radius:6px; font-size:11px; font-weight:700; border:1px solid #fecaca; background:#fef2f2; color:#b91c1c; cursor:pointer;">
+                    ↺ Réafficher masqués (${state.hiddenArticleIds.length + state.mutedSources.length})
+                  </button>
+                ` : ''}
               </div>
 
               <!-- Search -->
@@ -4244,7 +4678,7 @@ Kevin Saudubray`;
       });
     });
 
-    // Email Version Switcher (V1 Classique vs V2 Market Update Flash)
+    // Email Version Switcher (V1 Classique, V2 Flash, V3 Relance 30s, V4 Post-Annonce à Chaud)
     document.querySelectorAll('.email-version-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const targetVer = btn.dataset.version;
@@ -4253,10 +4687,70 @@ Kevin Saudubray`;
         render();
         if (window.App && window.App.showToast) {
           const isEn = (state.email.lang === 'en');
-          const msg = targetVer === 'v2'
-            ? (isEn ? 'Switched to V2 Market Update!' : 'Passé au Modèle 2 : Market Update Flash !')
-            : (isEn ? 'Switched to V1 Classic!' : 'Passé au Modèle 1 : Classique !');
-          window.App.showToast(msg, 'info');
+          const labels = {
+            v1: isEn ? 'V1 Classic' : 'Modèle 1 : Classique',
+            v2: isEn ? 'V2 Market Update Flash' : 'Modèle 2 : Market Update Flash',
+            v3: isEn ? 'V3 30s Follow-up' : 'Modèle 3 : Relance courte (30s)',
+            v4: isEn ? 'V4 Post-Event Flash' : 'Modèle 4 : Post-Annonce à Chaud'
+          };
+          window.App.showToast(isEn ? `Switched to ${labels[targetVer]}!` : `Passé au ${labels[targetVer]} !`, 'info');
+        }
+      });
+    });
+
+    // Point 5: Critical Week Banner Toggle & 1-Click Prepare Email
+    document.getElementById('btn-toggle-week-banner')?.addEventListener('click', () => {
+      state.weekBannerExpanded = !state.weekBannerExpanded;
+      render();
+    });
+    document.querySelectorAll('.btn-week-prep-mail').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetPair = btn.dataset.pair || 'EUR/USD';
+        const parts = targetPair.split('/');
+        state.activeSubTab = 'email-template';
+        applySelectedPair(parts[0] || 'EUR', parts[1] || 'USD');
+      });
+    });
+
+    // Point 8: Central Banks Only toggle, Hide Article, Mute Source, Reset Hidden
+    document.getElementById('btn-toggle-cb-only')?.addEventListener('click', () => {
+      state.centralBanksOnly = !state.centralBanksOnly;
+      render();
+    });
+    document.getElementById('btn-reset-hidden-items')?.addEventListener('click', () => {
+      state.hiddenArticleIds = [];
+      state.mutedSources = [];
+      saveStoredArray(HIDDEN_ARTICLES_KEY, []);
+      saveStoredArray(MUTED_SOURCES_KEY, []);
+      render();
+      if (window.App && window.App.showToast) {
+        window.App.showToast('Tous les articles et sources masqués ont été réaffichés.', 'info');
+      }
+    });
+    document.querySelectorAll('.btn-hide-article').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const link = decodeURIComponent(btn.dataset.link || '');
+        if (id && !state.hiddenArticleIds.includes(id)) state.hiddenArticleIds.push(id);
+        if (link && !state.hiddenArticleIds.includes(link)) state.hiddenArticleIds.push(link);
+        saveStoredArray(HIDDEN_ARTICLES_KEY, state.hiddenArticleIds);
+        render();
+        if (window.App && window.App.showToast) {
+          window.App.showToast('Article masqué de votre veille.', 'info');
+        }
+      });
+    });
+    document.querySelectorAll('.btn-mute-source').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pub = decodeURIComponent(btn.dataset.publisher || '');
+        if (!pub) return;
+        if (!state.mutedSources.includes(pub)) {
+          state.mutedSources.push(pub);
+          saveStoredArray(MUTED_SOURCES_KEY, state.mutedSources);
+        }
+        render();
+        if (window.App && window.App.showToast) {
+          window.App.showToast(`Source "${pub}" masquée (réaffichable à tout moment).`, 'info');
         }
       });
     });
@@ -4274,6 +4768,8 @@ Kevin Saudubray`;
       }
       const selectedPair = `${baseCcy}/${quoteCcy}`;
       state.email.pair = selectedPair;
+      state.email.pairStats = null;
+      if (['EUR', 'USD', 'GBP'].includes(baseCcy)) state.email.volumeCurrency = baseCcy;
       const preset = getPairPreset(selectedPair, state.email.lang);
       if (preset) {
         state.email.period = preset.period;
@@ -4328,6 +4824,34 @@ Kevin Saudubray`;
     document.getElementById('cfg-move-pct')?.addEventListener('input', (e) => {
       state.email.movePct = e.target.value;
       updateEmailPreviewOnly();
+    });
+
+    // Point 2: Auto-Calculate % Move (1S / 1M / 3M / YTD / Exact Date)
+    document.querySelectorAll('.btn-auto-move').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rangeKey = btn.dataset.range;
+        computeAutoPairMove(state.email.pair, rangeKey, null);
+      });
+    });
+    document.getElementById('cfg-custom-start-date')?.addEventListener('change', (e) => {
+      const dt = e.target.value;
+      if (dt) computeAutoPairMove(state.email.pair, null, dt);
+    });
+
+    // Point 1: Client Impact Calculator (Optional Annual Volume)
+    document.getElementById('cfg-volume-amount')?.addEventListener('input', (e) => {
+      state.email.volumeAmount = e.target.value;
+      updateEmailPreviewOnly();
+    });
+    document.getElementById('cfg-volume-ccy')?.addEventListener('change', (e) => {
+      state.email.volumeCurrency = e.target.value;
+      render();
+    });
+    document.querySelectorAll('.btn-quick-vol').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.email.volumeAmount = btn.dataset.vol || '';
+        render();
+      });
     });
 
     document.querySelectorAll('.dir-toggle-btn').forEach(btn => {
