@@ -118,7 +118,7 @@ function formatPrice(key, num) {
 
 async function fetchHistoricalECB(dateStr) {
   try {
-    const url = `https://api.frankfurter.app/${dateStr || 'latest'}?from=EUR`;
+    const url = `https://api.frankfurter.dev/v1/${dateStr || 'latest'}?base=EUR`;
     const res = await fetch(url);
     if (!res.ok) throw new Error('ECB API returned ' + res.status);
     const data = await res.json();
@@ -692,6 +692,45 @@ const server = http.createServer(async (req, res) => {
       'Access-Control-Allow-Origin': '*'
     });
     res.end(JSON.stringify({ success: !!data, data }));
+    return;
+  }
+
+  // API Route: Historical Pair Range (for Auto-Calc % Move)
+  if (pathname === '/api/pair-history') {
+    const base = (urlObj.searchParams.get('base') || 'EUR').toUpperCase();
+    const quote = (urlObj.searchParams.get('quote') || 'USD').toUpperCase();
+    const start = urlObj.searchParams.get('start');
+    const end = urlObj.searchParams.get('end');
+    try {
+      const USD_AED_PEG = 3.6725;
+      let series = [];
+      if ((base === 'USD' && quote === 'AED') || (base === 'AED' && quote === 'USD')) {
+        const val = base === 'USD' ? USD_AED_PEG : (1 / USD_AED_PEG);
+        series = [val, val];
+      } else {
+        const apiFrom = (base === 'AED') ? 'USD' : base;
+        const apiTo = (quote === 'AED') ? 'USD' : quote;
+        const url = `https://api.frankfurter.dev/v1/${start}..${end}?base=${apiFrom}&symbols=${apiTo}`;
+        const r = await fetch(url, { signal: AbortSignal.timeout(7000) });
+        if (!r.ok) throw new Error('Frankfurter HTTP ' + r.status);
+        const json = await r.json();
+        const dates = Object.keys(json.rates || {}).sort();
+        series = dates.map(dt => {
+          let v = json.rates[dt][apiTo];
+          if (base === 'AED') v = v / USD_AED_PEG;
+          if (quote === 'AED') v = v * USD_AED_PEG;
+          return v;
+        }).filter(v => typeof v === 'number' && !isNaN(v));
+      }
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Access-Control-Allow-Origin': '*'
+      });
+      res.end(JSON.stringify({ success: series.length >= 2, series }));
+    } catch (e) {
+      res.writeHead(500, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+      res.end(JSON.stringify({ success: false, error: e.message }));
+    }
     return;
   }
 
