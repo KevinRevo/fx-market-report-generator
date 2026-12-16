@@ -1,82 +1,15 @@
 {
   "success": true,
-  "total": 55,
+  "total": 30,
   "stats": {
     "fr": 13,
-    "en": 42,
-    "today": 34,
-    "keyDossiers": 42
+    "en": 17,
+    "today": 10,
+    "keyDossiers": 27
   },
   "articles": [
     {
-      "id": "investing_en-1797418555000-1c7nom",
-      "title": "Dollar holds 21-month peak on Fed hike bets; Sterling slips on soft UK CPI",
-      "summary": "",
-      "link": "https://www.investing.com/news/forex-news/asia-fx-weakens-as-dollar-holds-at-21mth-peak-on-rate-hike-bets-5088908",
-      "publisher": "Investing.com",
-      "sourceId": "investing_en",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/GBP",
-        "GBP/USD",
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 115,
-      "pubTime": 1797418555000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 2 h"
-    },
-    {
-      "id": "fxstreet-1797415012000-meapsv",
-      "title": "Euro: Hawkish ECB could trigger recovery against US Dollar - ABN AMRO",
-      "summary": "ABN AMRO's Georgette Boele argues that widening US-German yield differentials have weighed on the Euro (EUR) against the US Dollar (USD).",
-      "link": "https://www.fxstreet.com/news/euro-hawkish-ecb-could-trigger-recovery-against-us-dollar-abn-amro-202612160956",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "EUR/CHF",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 120,
-      "pubTime": 1797415012000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 3 h"
-    },
-    {
-      "id": "fxstreet-1797414508000-cprz4t",
-      "title": "Euro dives to fresh 21-month lows following soft Eurozone Flash PMI data",
-      "summary": "The Euro (EUR) extended losses against the US Dollar (USD) on Wednesday, weighed down by soft Eurozone business activity figures, which cast doubt on the scope of the European Central Bank’s (ECB) ...",
-      "link": "https://www.fxstreet.com/news/euro-dives-to-fresh-21-month-lows-following-soft-eurozone-flash-pmi-data-202612160948",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "EUR/CHF",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 120,
-      "pubTime": 1797414508000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 3 h"
-    },
-    {
-      "id": "ing-1797407100000-w3zc1y",
+      "id": "ing-1797407100000-g1cwb7",
       "title": "FX Daily: Currency weakness to enter policy equation",
       "summary": "For the Riksbank today, and the ECB tomorrow, domestic currency weakness could be a key argument to look through inflation undershoots and stay hawkish. Meanwhile, the dollar is recovering after a ...",
       "link": "https://think.ing.com/articles/fx-daily-currency-weakness-to-enter-policy-equation/",
@@ -98,38 +31,17 @@
       "pubTime": 1797407100000,
       "isoDate": "2026-12-16",
       "dateStr": "16/12/2026",
-      "timeAgo": "il y a 5 h"
+      "timeAgo": "il y a 9 h"
     },
     {
-      "id": "investing_en-1797413325000-u8qw90",
-      "title": "Euro yields steady before ECB hike as AI rout counters U.S. inflation sting",
+      "id": "investing_en-1797428669000-p42g98",
+      "title": "Dollar holds gains after flat U.S. retail sales; sterling slips on soft UK CPI",
       "summary": "",
-      "link": "https://www.investing.com/news/forex-news/euro-yields-steady-before-ecb-hike-as-ai-rout-counters-us-inflation-sting-5089301",
+      "link": "https://www.investing.com/news/forex-news/asia-fx-weakens-as-dollar-holds-at-21mth-peak-on-rate-hike-bets-5088908",
       "publisher": "Investing.com",
       "sourceId": "investing_en",
       "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "EUR/CHF"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 115,
-      "pubTime": 1797413325000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 3 h"
-    },
-    {
-      "id": "investing_fr_fx-1797397965000-dk2pww",
-      "title": "Le dollar atteint un sommet de 21 mois sur les paris de hausse de la Fed ; la livre sterling chute sur une inflation britannique faible",
-      "summary": "",
-      "link": "https://fr.investing.com/news/forex-news/les-devises-asiatiques-saffaiblissent-face-au-dollar-a-son-plus-haut-depuis-21-mois-3737723",
-      "publisher": "Investing.com (FR)",
-      "sourceId": "investing_fr_fx",
-      "lang": "fr",
-      "category": "Banques Centrales",
+      "category": "FX & Devises",
       "pairs": [
         "EUR/GBP",
         "GBP/USD",
@@ -138,209 +50,14 @@
       ],
       "isToday": true,
       "isKeyDossier": true,
-      "importanceScore": 115,
-      "pubTime": 1797397965000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 8 h"
-    },
-    {
-      "id": "fxstreet-1797423390000-ihlprf",
-      "title": "British Pound lags Euro as weak UK economic data fuels BoE policy uncertainty",
-      "summary": "EUR/GBP trades on the front foot on Wednesday as traders digest the latest economic data from the UK and the Eurozone and look ahead to interest rate decisions from the Bank of England (BoE) and th...",
-      "link": "https://www.fxstreet.com/news/british-pound-lags-euro-as-weak-uk-economic-data-fuels-boe-policy-uncertainty-202612161216",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/GBP",
-        "GBP/USD",
-        "EUR/USD",
-        "EUR/CHF"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 100,
-      "pubTime": 1797423390000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 1 h"
-    },
-    {
-      "id": "fxstreet-1797421458000-z34fve",
-      "title": "Japanese Yen weakens further as US Dollar extends rally, US PMI in focus",
-      "summary": "The Japanese Yen (JPY) falls further against the US Dollar (USD) on Wednesday, with the USD/JPY pair extending the rally to near 162.21 in the European trade.",
-      "link": "https://www.fxstreet.com/news/japanese-yen-weakens-further-as-us-dollar-extends-rally-us-pmi-in-focus-202612161144",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/JPY",
-        "USD/JPY",
-        "GBP/JPY",
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 90,
-      "pubTime": 1797421458000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 1 h"
-    },
-    {
-      "id": "fxstreet-1797418848000-4zg2ku",
-      "title": "Gold slips over 1% as US Dollar hits fresh 21-month high",
-      "summary": "Gold (XAU/USD) is back under pressure on Wednesday after a brief recovery on Tuesday. A hawkish Federal Reserve (Fed) monetary policy outlook continues to limit buying interest in the precious meta...",
-      "link": "https://www.fxstreet.com/news/gold-slips-over-1-as-us-dollar-hits-fresh-21-month-high-202612161100",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 100,
-      "pubTime": 1797418848000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 2 h"
-    },
-    {
-      "id": "fxstreet-1797413272000-z2ipxg",
-      "title": "1.4500 on sight: Canadian Dollar hits fresh 21-month lows amid lower Oil prices, hawkish Fed",
-      "summary": "The Canadian Dollar (CAD) resumed its broader bearish trend against the US Dollar (USD) on Wednesday, weighed down by the monetary policy divergence between the US Federal Reserve (Fed) and the Ban...",
-      "link": "https://www.fxstreet.com/news/14500-on-sight-canadian-dollar-hits-fresh-21-month-lows-amid-lower-oil-prices-hawkish-fed-202612160927",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "Énergie & Pétrole",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 100,
-      "pubTime": 1797413272000,
+      "importanceScore": 85,
+      "pubTime": 1797428669000,
       "isoDate": "2026-12-16",
       "dateStr": "16/12/2026",
       "timeAgo": "il y a 3 h"
     },
     {
-      "id": "fxstreet-1797421888000-qg0ch3",
-      "title": "British Pound: Dovish BoE outcome could deepen losses - Rabobank",
-      "summary": "Rabobank’s Senior FX Strategist Jane Foley expects the Bank of England (BoE) to leave interest rates unchanged this week as softer UK economic data undermine tightening expectations.",
-      "link": "https://www.fxstreet.com/news/british-pound-dovish-boe-outcome-could-deepen-losses-rabobank-202612161151",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/GBP",
-        "GBP/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 75,
-      "pubTime": 1797421888000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 1 h"
-    },
-    {
-      "id": "fxstreet-1797420587000-pwxsff",
-      "title": "US Dollar: Seen staying strong through Q1 2027 - Societe Generale",
-      "summary": "Societe Generale’s Kit Juckes expects the US Dollar (USD) to remain strong through the first quarter of 2027 before weakening modestly.",
-      "link": "https://www.fxstreet.com/news/us-dollar-seen-staying-strong-through-q1-2027-societe-generale-202612161129",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 80,
-      "pubTime": 1797420587000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 1 h"
-    },
-    {
-      "id": "fxstreet-1797417900000-pygxcn",
-      "title": "US S&P Global PMI expected to signal continuing growth in December",
-      "summary": "The United States (US) S&P Global preliminary Purchasing Managers Indexes (PMIs) for December will be released on Wednesday at 14:45 GMT, offering fresh insight into the health of the world's large...",
-      "link": "https://www.fxstreet.com/news/us-sp-global-pmi-expected-to-signal-continuing-growth-in-december-202612161045",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 85,
-      "pubTime": 1797417900000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 2 h"
-    },
-    {
-      "id": "fxstreet-1797415511000-7kotma",
-      "title": "British Pound: BoE hike call holds but pause risk rises - Nomura",
-      "summary": "Nomura’s Global Markets Research team of Josie Anderson, George Buckley and Andrzej Szczepaniak note that softer UK November inflation data have not changed their call for a Bank of England rate hike.",
-      "link": "https://www.fxstreet.com/news/british-pound-boe-hike-call-holds-but-pause-risk-rises-nomura-202612161005",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/GBP",
-        "GBP/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 85,
-      "pubTime": 1797415511000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 3 h"
-    },
-    {
-      "id": "fxstreet-1797412707000-8lj9t5",
-      "title": "Euro declines against Canadian Dollar after weaker PMI data from Eurozone, Germany",
-      "summary": "EUR/CAD pares its recent gains registered in the previous day, trading around 1.5500 during European hours on Wednesday. The currency cross remains weaker as the Euro (EUR) continues to struggle fo...",
-      "link": "https://www.fxstreet.com/news/euro-declines-against-canadian-dollar-after-weaker-pmi-data-from-eurozone-germany-202612160918",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD",
-        "EUR/CHF",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 90,
-      "pubTime": 1797412707000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 4 h"
-    },
-    {
-      "id": "ing-1797408600000-v172f8",
+      "id": "ing-1797408600000-gu8vfg",
       "title": "Benign UK inflation data suggests December hike will be the last",
       "summary": "UNITED KINGDOM: There's still little evidence of second-round effects from the Iran war feeding through into UK inflation. We expect this month's rate hike to be the last",
       "link": "https://think.ing.com/snaps/benign-uk-inflation-data-suggests-december-hike-will-be-the-last/",
@@ -357,11 +74,34 @@
       "pubTime": 1797408600000,
       "isoDate": "2026-12-16",
       "dateStr": "16/12/2026",
-      "timeAgo": "il y a 5 h"
+      "timeAgo": "il y a 8 h"
     },
     {
-      "id": "investing_fr_comm-1797393587000-w8dm18",
-      "title": "Les prix de l’or reculent face à un dollar plus fort et aux anticipations de hausse des taux de la Fed",
+      "id": "investing_fr_fx-1797397965000-60b0ur",
+      "title": "Le dollar se maintient après des ventes au détail stables ; la livre sterling chute sur une inflation britannique faible",
+      "summary": "",
+      "link": "https://fr.investing.com/news/forex-news/les-devises-asiatiques-saffaiblissent-face-au-dollar-a-son-plus-haut-depuis-21-mois-3737723",
+      "publisher": "Investing.com (FR)",
+      "sourceId": "investing_fr_fx",
+      "lang": "fr",
+      "category": "FX & Devises",
+      "pairs": [
+        "EUR/GBP",
+        "GBP/USD",
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": true,
+      "isKeyDossier": true,
+      "importanceScore": 85,
+      "pubTime": 1797397965000,
+      "isoDate": "2026-12-16",
+      "dateStr": "16/12/2026",
+      "timeAgo": "il y a 11 h"
+    },
+    {
+      "id": "investing_fr_comm-1797393587000-nzutxf",
+      "title": "Les prix de l’or chutent face au dollar fort et aux hausses de taux de la Fed",
       "summary": "",
       "link": "https://fr.investing.com/news/commodities-news/lor-recule-face-a-un-dollar-fort-et-aux-anticipations-de-hausse-de-la-fed-3737699",
       "publisher": "Investing.com (FR)",
@@ -378,31 +118,51 @@
       "pubTime": 1797393587000,
       "isoDate": "2026-12-16",
       "dateStr": "16/12/2026",
-      "timeAgo": "il y a 9 h"
+      "timeAgo": "il y a 12 h"
     },
     {
-      "id": "fxstreet-1797411071000-bp2tma",
-      "title": "Indian Rupee: Trade tailwinds support gains against US Dollar - OCBC",
-      "summary": "OCBC FX Strategist Christopher Wong remains constructive on the Indian Rupee (INR) against the US Dollar (USD), citing progress in US–India trade negotiations, softer oil prices, favourable portfol...",
-      "link": "https://www.fxstreet.com/news/indian-rupee-trade-tailwinds-support-gains-against-us-dollar-ocbc-202612160851",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
+      "id": "ing-1797437520000-uy21sk",
+      "title": "What Australia’s gold sale tells us about central bank demand",
+      "summary": "Australia's gold sale is not, on its own, a bearish signal. But it is a reminder that even central banks can become sellers when rising gold prices change the balance of their reserves",
+      "link": "https://think.ing.com/articles/what-australias-gold-sale-tells-us-about-central-bank-demand/",
+      "publisher": "ING Think",
+      "sourceId": "ing",
       "lang": "en",
-      "category": "Énergie & Pétrole",
+      "category": "Banques Centrales",
+      "pairs": [
+        "EUR/USD"
+      ],
+      "isToday": true,
+      "isKeyDossier": true,
+      "importanceScore": 65,
+      "pubTime": 1797437520000,
+      "isoDate": "2026-12-16",
+      "dateStr": "16/12/2026",
+      "timeAgo": "il y a 40 min"
+    },
+    {
+      "id": "investing_fr_eco-1797433760000-fr3dt9",
+      "title": "La Fed : Bowman soutient la dernière hausse des taux, sans s’engager sur des baisses futures",
+      "summary": "",
+      "link": "https://fr.investing.com/news/economy-news/la-fed--bowman-soutient-la-derniere-hausse-des-taux-sans-sengager-sur-des-baisses-futures-3738926",
+      "publisher": "Investing.com (FR)",
+      "sourceId": "investing_fr_eco",
+      "lang": "fr",
+      "category": "Banques Centrales",
       "pairs": [
         "EUR/USD",
         "CHF/USD"
       ],
       "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 70,
-      "pubTime": 1797411071000,
+      "isKeyDossier": false,
+      "importanceScore": 50,
+      "pubTime": 1797433760000,
       "isoDate": "2026-12-16",
       "dateStr": "16/12/2026",
-      "timeAgo": "il y a 4 h"
+      "timeAgo": "il y a 1 h"
     },
     {
-      "id": "investing_fr_ana-1797423720000-bhd1cf",
+      "id": "investing_fr_ana-1797423720000-96pp5z",
       "title": "Le marché serait-il en train d’alerter la Fed sur le risque d’une hausse excessive des taux ?",
       "summary": "",
       "link": "https://fr.investing.com/analysis/le-marche-seraitil-en-train-dalerter-la-fed-sur-le-risque-dune-hausse-excessive-des-taux--200458811",
@@ -420,197 +180,10 @@
       "pubTime": 1797423720000,
       "isoDate": "2026-12-16",
       "dateStr": "16/12/2026",
-      "timeAgo": "il y a 59 min"
-    },
-    {
-      "id": "fxstreet-1797423001000-4j10gc",
-      "title": "European Central Bank: Hike risks contrast with late-2027 cut bets - Nordea",
-      "summary": "Nordea’s Anders Svendsen notes that markets are increasingly pricing in European Central Bank (ECB) rate cuts towards the end of 2027 despite near-term tightening risks.",
-      "link": "https://www.fxstreet.com/news/european-central-bank-hike-risks-contrast-with-late-2027-cut-bets-nordea-202612161210",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "EUR/CHF"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 65,
-      "pubTime": 1797423001000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 1 h"
-    },
-    {
-      "id": "fxstreet-1797412467000-orx7n0",
-      "title": "0.6400: AUD/USD makes fresh 17-month low as Australian Dollar underperforms",
-      "summary": "The Australian Dollar (AUD) slides to a fresh 17-month low at 0.6400 against the US Dollar (USD) during the European trading session on Wednesday. The Aussie pair faces intense selling pressure as ...",
-      "link": "https://www.fxstreet.com/news/06400-aud-usd-makes-fresh-17-month-low-as-australian-dollar-underperforms-202612160914",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 70,
-      "pubTime": 1797412467000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
       "timeAgo": "il y a 4 h"
     },
     {
-      "id": "fxstreet-1797422036000-wevlwu",
-      "title": "WTI Oil ticks up amid lower US stocks but remains capped below $77.00",
-      "summary": "Oil prices show a frail recovery on Wednesday, buoyed by an unexpected drawdown in US Crude inventories and ongoing attacks on vessels attempting to cross the key Strait of Hormuz.",
-      "link": "https://www.fxstreet.com/news/wti-oil-ticks-up-amid-lower-us-stocks-but-remains-capped-below-7700-202612161153",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "Énergie & Pétrole",
-      "pairs": [
-        "EUR/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": false,
-      "importanceScore": 50,
-      "pubTime": 1797422036000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 1 h"
-    },
-    {
-      "id": "fxstreet-1797413543000-00wuxc",
-      "title": "United Kingdom flash S&P Global Services PMI drops sharply to 50.5 in December",
-      "summary": "The United Kingdom (UK) S&P Global Composite Purchasing Managers' Index (PMI) arrives sharply lower at 50.5 in December due to slowdown in both manufacturing and the service sector activity. The da...",
-      "link": "https://www.fxstreet.com/news/united-kingdom-flash-sp-global-services-pmi-drops-sharply-to-505-in-december-202612160932",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": false,
-      "importanceScore": 55,
-      "pubTime": 1797413543000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 3 h"
-    },
-    {
-      "id": "investing_fr_fx-1797413325000-37smqu",
-      "title": "Les rendements européens stables avant la hausse de la BCE",
-      "summary": "",
-      "link": "https://fr.investing.com/news/forex-news/les-rendements-europeens-stables-avant-la-hausse-de-la-bce-3738013",
-      "publisher": "Investing.com (FR)",
-      "sourceId": "investing_fr_fx",
-      "lang": "fr",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "EUR/CHF"
-      ],
-      "isToday": true,
-      "isKeyDossier": false,
-      "importanceScore": 60,
-      "pubTime": 1797413325000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 3 h"
-    },
-    {
-      "id": "fxstreet-1797409959000-n7gz86",
-      "title": "Germany’s flash Manufacturing PMI arrives sharply lower at 52.1 in December",
-      "summary": "Preliminary German HCOB Composite PMI expands at a moderate pace in Decemebr. The data arrives at 53.1, significantly lower than 55.3 estimates and November's final reading of 55.9. A slowdown was ...",
-      "link": "https://www.fxstreet.com/news/germanys-flash-manufacturing-pmi-arrives-sharply-lower-at-521-in-december-202612160832",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": false,
-      "importanceScore": 55,
-      "pubTime": 1797409959000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 4 h"
-    },
-    {
-      "id": "fxstreet-1797418799000-lb10zw",
-      "title": "Pound tests fresh 20-month lows after soft business activity data",
-      "summary": "The British Pound (GBP) has reversed a frail recovery attempt against the US Dollar (USD) in Wednesday’s London session, following disappointing UK business activity data.",
-      "link": "https://www.fxstreet.com/news/pound-tests-fresh-20-month-lows-after-soft-business-activity-data-202612161059",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/GBP",
-        "GBP/USD",
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": false,
-      "importanceScore": 35,
-      "pubTime": 1797418799000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 2 h"
-    },
-    {
-      "id": "fxstreet-1797413623000-opb4t8",
-      "title": "Turkish Lira: Volatility eases but depreciation to continue - ING",
-      "summary": "ING analysts Muhammet Mercan, Frantisek Taborsky and James Wilson note that FX implied volatility in USD/TRY spiked sharply in late November before retracing about half its move as investors saw at...",
-      "link": "https://www.fxstreet.com/news/turkish-lira-volatility-eases-but-depreciation-to-continue-ing-202612160933",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": false,
-      "importanceScore": 45,
-      "pubTime": 1797413623000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 3 h"
-    },
-    {
-      "id": "fxstreet-1797411781000-8n340l",
-      "title": "Eurozone HCOB Manufacturing PMI comes lower at 52.1 vs. 52.9 estimates",
-      "summary": "HCOB flash Composite Purchasing Managers' Index (PMI) in the Eurozone unexpectedly drops to 51.3 in December. The data was expected to arrive at 52.0, higher from November’s final reading of 51.9.",
-      "link": "https://www.fxstreet.com/news/eurozone-hcob-manufacturing-pmi-comes-lower-at-521-vs-529-estimates-202612160903",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD",
-        "EUR/CHF"
-      ],
-      "isToday": true,
-      "isKeyDossier": false,
-      "importanceScore": 55,
-      "pubTime": 1797411781000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 4 h"
-    },
-    {
-      "id": "ing-1797405600000-ip0gpi",
+      "id": "ing-1797405600000-0xa0uh",
       "title": "Rates Spark: Inflation first but growth a close second",
       "summary": "PMIs as a growth indicator have helped guide longer EUR rates over the past few years, and they have the potential to trigger a more dovish turn in rates in future. A eurozone slowdown, on the back...",
       "link": "https://think.ing.com/articles/rates-spark-inflation-first-but-growth-a-close-second/",
@@ -628,93 +201,10 @@
       "pubTime": 1797405600000,
       "isoDate": "2026-12-16",
       "dateStr": "16/12/2026",
-      "timeAgo": "il y a 6 h"
-    },
-    {
-      "id": "fxstreet-1797394631000-sb7hja",
-      "title": "Gold seems vulnerable as USD rally remains uninterrupted amid Fed bets, Iran risks",
-      "summary": "Gold (XAU/USD) extends the steady intraday descent through the first half of Wednesday’s European session and seems vulnerable to break below the $3,750 pivot amid a bearish fundamental backdrop.",
-      "link": "https://www.fxstreet.com/news/gold-drifts-lower-as-fed-hike-bets-and-geopolitical-risks-revive-usd-demand-202612160417",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 65,
-      "pubTime": 1797394631000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
       "timeAgo": "il y a 9 h"
     },
     {
-      "id": "fxstreet-1797412385000-zboky3",
-      "title": "British Pound: Hedging flows and rich valuations limit appeal - BNY",
-      "summary": "BNY’s Geoff Yu sees limited appeal in the British Pound (GBP) despite potential demand for UK government bonds.",
-      "link": "https://www.fxstreet.com/news/british-pound-hedging-flows-and-rich-valuations-limit-appeal-bny-202612160913",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/GBP",
-        "GBP/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": false,
-      "importanceScore": 35,
-      "pubTime": 1797412385000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 4 h"
-    },
-    {
-      "id": "fxstreet-1797410041000-ky5jkv",
-      "title": "Dow Jones futures climb as tech stocks rebound, Oracle surges",
-      "summary": "Dow Jones futures advance 0.35% to trade around 48,300 during the European hours on Wednesday. Meanwhile, S&P 500 futures rise 0.60% to near 7,000, and Nasdaq 100 futures gain 1% to trade around 26...",
-      "link": "https://www.fxstreet.com/news/dow-jones-futures-climb-as-tech-stocks-rebound-oracle-surges-202612160834",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": false,
-      "importanceScore": 35,
-      "pubTime": 1797410041000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 4 h"
-    },
-    {
-      "id": "fxstreet-1797397971000-vo4y48",
-      "title": "Indian Rupee gains due to US-India deal, strong PMIs",
-      "summary": "The Indian Rupee (INR) is up against the US Dollar (USD) on Wednesday but is close to its recent highs, with the USD/INR pair trading close to its nine-month low of 91.88.",
-      "link": "https://www.fxstreet.com/news/indian-rupee-remains-broadly-firm-amid-consistent-equity-inflows-us-india-deal-202612160512",
-      "publisher": "FXStreet",
-      "sourceId": "fxstreet",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": false,
-      "importanceScore": 35,
-      "pubTime": 1797397971000,
-      "isoDate": "2026-12-16",
-      "dateStr": "16/12/2026",
-      "timeAgo": "il y a 8 h"
-    },
-    {
-      "id": "investing_fr_comm-1797386789000-69gmol",
+      "id": "investing_fr_comm-1797386789000-3tnsw2",
       "title": "Le pétrole progresse malgré les signes de reprise des flux dans le Golfe Persique",
       "summary": "",
       "link": "https://fr.investing.com/news/commodities-news/le-petrole-reste-proche-de-ses-plus-bas-en-4-mois-les-stocks-americains-en-ligne-de-mire-3737668",
@@ -726,15 +216,15 @@
         "EUR/USD"
       ],
       "isToday": true,
-      "isKeyDossier": false,
+      "isKeyDossier": true,
       "importanceScore": 35,
       "pubTime": 1797386789000,
       "isoDate": "2026-12-16",
       "dateStr": "16/12/2026",
-      "timeAgo": "il y a 11 h"
+      "timeAgo": "il y a 14 h"
     },
     {
-      "id": "ecb_press-1797266400000-6nt5oz",
+      "id": "ecb_press-1797266400000-kjxpkd",
       "title": "ECB selects design for new euro banknotes",
       "summary": "",
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
@@ -752,10 +242,10 @@
       "pubTime": 1797266400000,
       "isoDate": "2026-12-14",
       "dateStr": "14/12/2026",
-      "timeAgo": "il y a 1 j"
+      "timeAgo": "il y a 2 j"
     },
     {
-      "id": "ecb_press-1796372100000-3gwvfo",
+      "id": "ecb_press-1796372100000-i85ctb",
       "title": "Boris Vujčić: The AI opportunity for the euro area and the ECB",
       "summary": "",
       "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
@@ -776,7 +266,7 @@
       "timeAgo": "il y a 12 j"
     },
     {
-      "id": "investing_en-1797367500000-igo81l",
+      "id": "investing_en-1797367500000-b4whcv",
       "title": "Dollar halts relentless rally after mixed U.S. producer inflation report",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/asia-fx-weakens-as-yuan-falls-on-soft-data-dollar-hits-21mth-high-5086371",
@@ -794,10 +284,10 @@
       "pubTime": 1797367500000,
       "isoDate": "2026-12-15",
       "dateStr": "15/12/2026",
-      "timeAgo": "il y a 16 h"
+      "timeAgo": "il y a 20 h"
     },
     {
-      "id": "investing_fr_eco-1797362304000-exs5f0",
+      "id": "investing_fr_eco-1797362304000-alccsn",
       "title": "La Fed : les droits de douane ont pesé sur l’inflation américaine",
       "summary": "",
       "link": "https://fr.investing.com/news/economy-news/les-droits-de-douane-ont-pese-sur-linflation-americaine-selon-williams-3737385",
@@ -815,10 +305,10 @@
       "pubTime": 1797362304000,
       "isoDate": "2026-12-15",
       "dateStr": "15/12/2026",
-      "timeAgo": "il y a 18 h"
+      "timeAgo": "il y a 21 h"
     },
     {
-      "id": "investing_en-1797360821000-iqkt0h",
+      "id": "investing_en-1797360821000-tayybe",
       "title": "Canadian dollar ticks up as greenback dips on mixed U.S. producer inflation data",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/canadian-dollar-ticks-up-as-greenback-dips-on-mixed-us-producer-inflation-data-5088074",
@@ -836,10 +326,10 @@
       "pubTime": 1797360821000,
       "isoDate": "2026-12-15",
       "dateStr": "15/12/2026",
-      "timeAgo": "il y a 18 h"
+      "timeAgo": "il y a 21 h"
     },
     {
-      "id": "investing_fr_fx-1797331527000-fxw6ee",
+      "id": "investing_fr_fx-1797331527000-udnlmr",
       "title": "Goldman Sachs maintient sa prévision EUR/USD à 1,08 et n’anticipe pas de rebond",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/goldman-sachs-maintient-sa-prevision-eurusd-a-108-et-nanticipe-pas-de-rebond-93CH-3736442",
@@ -859,7 +349,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_en-1797331488000-4o6aw5",
+      "id": "investing_en-1797331488000-6099pv",
       "title": "Goldman Sachs holds EUR/USD forecast at 1.08, sees no reversal ahead",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/goldman-sachs-holds-eurusd-forecast-at-108-sees-no-reversal-ahead-93CH-5086913",
@@ -879,7 +369,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_fx-1797309623000-j8m5b6",
+      "id": "investing_fr_fx-1797309623000-ptgl5x",
       "title": "Le dollar marque une pause après des données mitigées sur l’inflation producteur américaine",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/devises-asiatiques-en-baisse-le-yuan-chute-sur-des-donnees-decevantes--dollar-a-un-sommet-de-21-mois-3736030",
@@ -900,27 +390,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "ecb_press-1796223600000-tyye39",
-      "title": "Philip R. Lane: The euro yield curve: 2026 versus 2019",
-      "summary": "",
-      "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html",
-      "publisher": "BCE / ECB",
-      "sourceId": "ecb_press",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD"
-      ],
-      "isToday": false,
-      "isKeyDossier": true,
-      "importanceScore": 80,
-      "pubTime": 1796223600000,
-      "isoDate": "2026-12-02",
-      "dateStr": "02/12/2026",
-      "timeAgo": "il y a 13 j"
-    },
-    {
-      "id": "investing_fr_fx-1797360821000-jqcij4",
+      "id": "investing_fr_fx-1797360821000-ydppqo",
       "title": "Le dollar canadien progresse légèrement alors que le billet vert recule",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/le-dollar-canadien-progresse-legerement-alors-que-le-billet-vert-recule-3737373",
@@ -938,10 +408,10 @@
       "pubTime": 1797360821000,
       "isoDate": "2026-12-15",
       "dateStr": "15/12/2026",
-      "timeAgo": "il y a 18 h"
+      "timeAgo": "il y a 21 h"
     },
     {
-      "id": "investing_fr_eco-1797358636000-2ch3lo",
+      "id": "investing_fr_eco-1797358636000-wjcjrk",
       "title": "La Fed appelle à de nouvelles hausses de taux pour maîtriser l’inflation",
       "summary": "",
       "link": "https://fr.investing.com/news/economy-news/la-fed-appelle-a-de-nouvelles-hausses-de-taux-pour-maitriser-linflation-3737354",
@@ -959,10 +429,10 @@
       "pubTime": 1797358636000,
       "isoDate": "2026-12-15",
       "dateStr": "15/12/2026",
-      "timeAgo": "il y a 19 h"
+      "timeAgo": "il y a 22 h"
     },
     {
-      "id": "investing_fr_fx-1797330019000-iic3wg",
+      "id": "investing_fr_fx-1797330019000-u4p44m",
       "title": "Citi prévoit une nouvelle hausse du yen face au dollar australien",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/citi-prevoit-une-nouvelle-hausse-du-yen-face-au-dollar-australien-93CH-3736415",
@@ -986,7 +456,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_en-1797329988000-vhddw6",
+      "id": "investing_en-1797329988000-tcx0xn",
       "title": "Citi sees further yen strength against the Australian dollar",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/citi-sees-further-yen-strength-against-the-australian-dollar-93CH-5086896",
@@ -1010,70 +480,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_comm-1797309757000-wlaj9r",
-      "title": "L’or grimpe de plus de 1% alors que le dollar faiblit après un rapport IPP américain mitigé",
-      "summary": "",
-      "link": "https://fr.investing.com/news/commodities-news/lor-progresse-alors-que-la-baisse-du-petrole-attenue-les-craintes-dinflation-3736033",
-      "publisher": "Investing.com (FR)",
-      "sourceId": "investing_fr_comm",
-      "lang": "fr",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": false,
-      "isKeyDossier": true,
-      "importanceScore": 45,
-      "pubTime": 1797309757000,
-      "isoDate": "2026-12-15",
-      "dateStr": "15/12/2026",
-      "timeAgo": "il y a 1 j"
-    },
-    {
-      "id": "investing_en-1797283110000-rt7g4z",
-      "title": "Dollar climbs to kick off key week marked by Europe, UK, and Japan rate decisions",
-      "summary": "",
-      "link": "https://www.investing.com/news/forex-news/asia-fx-muted-as-dollar-holds-near-21mth-high-ahead-of-cbankpacked-week-5084273",
-      "publisher": "Investing.com",
-      "sourceId": "investing_en",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": false,
-      "isKeyDossier": true,
-      "importanceScore": 55,
-      "pubTime": 1797283110000,
-      "isoDate": "2026-12-14",
-      "dateStr": "14/12/2026",
-      "timeAgo": "il y a 1 j"
-    },
-    {
-      "id": "investing_fr_fx-1797276753000-qejfyw",
-      "title": "Le dollar canadien recule après la plus forte baisse mensuelle de l’IPC depuis décembre 2022",
-      "summary": "",
-      "link": "https://fr.investing.com/news/forex-news/le-dollar-canadien-recule-apres-la-plus-forte-baisse-mensuelle-de-lipc-depuis-decembre-2022-3735663",
-      "publisher": "Investing.com (FR)",
-      "sourceId": "investing_fr_fx",
-      "lang": "fr",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": false,
-      "isKeyDossier": true,
-      "importanceScore": 55,
-      "pubTime": 1797276753000,
-      "isoDate": "2026-12-14",
-      "dateStr": "14/12/2026",
-      "timeAgo": "il y a 1 j"
-    },
-    {
-      "id": "ecb_press-1797260400000-1q3cy5",
+      "id": "ecb_press-1797260400000-kbfir9",
       "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
       "summary": "",
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
@@ -1091,10 +498,10 @@
       "pubTime": 1797260400000,
       "isoDate": "2026-12-14",
       "dateStr": "14/12/2026",
-      "timeAgo": "il y a 1 j"
+      "timeAgo": "il y a 2 j"
     },
     {
-      "id": "fed_press-1796842800000-5jrw15",
+      "id": "fed_press-1796842800000-i5ws81",
       "title": "Federal Reserve issues FOMC statement",
       "summary": "Federal Reserve issues FOMC statement",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
@@ -1115,7 +522,7 @@
       "timeAgo": "il y a 6 j"
     },
     {
-      "id": "fed_press-1796842800000-524pkp",
+      "id": "fed_press-1796842800000-w74c2r",
       "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
       "summary": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
@@ -1136,7 +543,7 @@
       "timeAgo": "il y a 6 j"
     },
     {
-      "id": "investing_en-1797342290000-xxz7zr",
+      "id": "investing_en-1797342290000-xxmkde",
       "title": "Treasury yields edge up as hot core producer prices offset softer annual inflation",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/german-bunds-pause-after-longest-rally-since-2015-ahead-of-ecb-5086825",
@@ -1154,10 +561,73 @@
       "pubTime": 1797342290000,
       "isoDate": "2026-12-15",
       "dateStr": "15/12/2026",
-      "timeAgo": "il y a 23 h"
+      "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_en-1797276753000-dota20",
+      "id": "investing_fr_comm-1797309757000-fm8z89",
+      "title": "L’or grimpe de plus de 1% alors que le dollar faiblit après un rapport IPP américain mitigé",
+      "summary": "",
+      "link": "https://fr.investing.com/news/commodities-news/lor-progresse-alors-que-la-baisse-du-petrole-attenue-les-craintes-dinflation-3736033",
+      "publisher": "Investing.com (FR)",
+      "sourceId": "investing_fr_comm",
+      "lang": "fr",
+      "category": "FX & Devises",
+      "pairs": [
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": true,
+      "importanceScore": 45,
+      "pubTime": 1797309757000,
+      "isoDate": "2026-12-15",
+      "dateStr": "15/12/2026",
+      "timeAgo": "il y a 1 j"
+    },
+    {
+      "id": "investing_en-1797283110000-s12dmm",
+      "title": "Dollar climbs to kick off key week marked by Europe, UK, and Japan rate decisions",
+      "summary": "",
+      "link": "https://www.investing.com/news/forex-news/asia-fx-muted-as-dollar-holds-near-21mth-high-ahead-of-cbankpacked-week-5084273",
+      "publisher": "Investing.com",
+      "sourceId": "investing_en",
+      "lang": "en",
+      "category": "FX & Devises",
+      "pairs": [
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": true,
+      "importanceScore": 55,
+      "pubTime": 1797283110000,
+      "isoDate": "2026-12-14",
+      "dateStr": "14/12/2026",
+      "timeAgo": "il y a 1 j"
+    },
+    {
+      "id": "investing_fr_fx-1797276753000-7kuoi2",
+      "title": "Le dollar canadien recule après la plus forte baisse mensuelle de l’IPC depuis décembre 2022",
+      "summary": "",
+      "link": "https://fr.investing.com/news/forex-news/le-dollar-canadien-recule-apres-la-plus-forte-baisse-mensuelle-de-lipc-depuis-decembre-2022-3735663",
+      "publisher": "Investing.com (FR)",
+      "sourceId": "investing_fr_fx",
+      "lang": "fr",
+      "category": "FX & Devises",
+      "pairs": [
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": true,
+      "importanceScore": 55,
+      "pubTime": 1797276753000,
+      "isoDate": "2026-12-14",
+      "dateStr": "14/12/2026",
+      "timeAgo": "il y a 1 j"
+    },
+    {
+      "id": "investing_en-1797276753000-oajnw8",
       "title": "Loonie slips after Canadian headline CPI posts largest monthly fall since Dec 2022",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/loonie-slips-after-canadian-headline-cpi-posts-largest-monthly-fall-since-dec-2022-5085777",
@@ -1177,5 +647,5 @@
       "timeAgo": "il y a 1 j"
     }
   ],
-  "timestamp": "2026-12-16T13:21:37.238Z"
+  "timestamp": "2026-12-16T16:52:26.075Z"
 }
