@@ -2539,18 +2539,56 @@ window.NewsFeed = (() => {
       } else {
         const apiFrom = (base === 'AED') ? 'USD' : base;
         const apiTo = (quote === 'AED') ? 'USD' : quote;
-        const res = await fetch(`https://api.frankfurter.app/${startIso}..${endIso}?from=${apiFrom}&to=${apiTo}`, {
-          signal: AbortSignal.timeout(6000)
-        });
-        if (!res.ok) throw new Error('Historical API HTTP ' + res.status);
-        const data = await res.json();
-        const dates = Object.keys(data.rates || {}).sort();
-        ratesSeries = dates.map(dt => {
-          let r = data.rates[dt][apiTo];
-          if (base === 'AED') r = r / USD_AED_PEG;
-          if (quote === 'AED') r = r * USD_AED_PEG;
-          return r;
-        }).filter(v => typeof v === 'number' && !isNaN(v));
+
+        // Tier 1: Local Node server proxy (if available)
+        try {
+          const rLocal = await fetch(`/api/pair-history?base=${base}&quote=${quote}&start=${startIso}&end=${endIso}`, {
+            signal: AbortSignal.timeout(4000)
+          });
+          if (rLocal.ok) {
+            const jLocal = await rLocal.json();
+            if (jLocal.success && Array.isArray(jLocal.series) && jLocal.series.length >= 2) {
+              ratesSeries = jLocal.series;
+            }
+          }
+        } catch (_) {}
+
+        // Tier 2: Direct Frankfurter v1 API (CORS *, no 301 redirect!)
+        if (ratesSeries.length < 2) {
+          try {
+            const res = await fetch(`https://api.frankfurter.dev/v1/${startIso}..${endIso}?base=${apiFrom}&symbols=${apiTo}`, {
+              signal: AbortSignal.timeout(7000)
+            });
+            if (res.ok) {
+              const data = await res.json();
+              const dates = Object.keys(data.rates || {}).sort();
+              ratesSeries = dates.map(dt => {
+                let r = data.rates[dt][apiTo];
+                if (base === 'AED') r = r / USD_AED_PEG;
+                if (quote === 'AED') r = r * USD_AED_PEG;
+                return r;
+              }).filter(v => typeof v === 'number' && !isNaN(v));
+            }
+          } catch (_) {}
+        }
+
+        // Tier 3: Global jsDelivr Currency CDN fallback (CORS *, supports all 13 currencies natively)
+        if (ratesSeries.length < 2) {
+          const bLow = base.toLowerCase();
+          const qLow = quote.toLowerCase();
+          const [rStart, rEnd] = await Promise.all([
+            fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${startIso}/v1/currencies/${bLow}.json`, { signal: AbortSignal.timeout(6000) }),
+            fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${bLow}.json`, { signal: AbortSignal.timeout(6000) })
+          ]);
+          if (rStart.ok && rEnd.ok) {
+            const [dStart, dEnd] = await Promise.all([rStart.json(), rEnd.json()]);
+            const vStart = dStart?.[bLow]?.[qLow];
+            const vEnd = dEnd?.[bLow]?.[qLow];
+            if (typeof vStart === 'number' && typeof vEnd === 'number') {
+              ratesSeries = [vStart, vEnd];
+            }
+          }
+        }
       }
 
       if (ratesSeries.length < 2) throw new Error('Pas assez de cotations historiques');
