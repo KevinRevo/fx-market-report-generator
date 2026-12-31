@@ -2,188 +2,17 @@
   "success": true,
   "total": 33,
   "stats": {
-    "fr": 14,
-    "en": 19,
-    "today": 11,
+    "fr": 13,
+    "en": 20,
+    "today": 2,
     "keyDossiers": 29
   },
   "articles": [
     {
-      "id": "investing_en-1798658357000-za3ka8",
-      "title": "Dollar holds near 22-month high as Fed minutes show more rate hikes likely",
+      "id": "investing_fr_comm-1798682756000-vqmkvt",
+      "title": "L’or se dirige vers sa 4e perte mensuelle sur fond de Fed restrictive",
       "summary": "",
-      "link": "https://www.investing.com/news/forex-news/asian-fx-yen-nears-intervention-levels-as-dollar-heads-for-decadebest-year-5107083",
-      "publisher": "Investing.com",
-      "sourceId": "investing_en",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 95,
-      "pubTime": 1798658357000,
-      "isoDate": "2026-12-30",
-      "dateStr": "30/12/2026",
-      "timeAgo": "il y a 1 h"
-    },
-    {
-      "id": "investing_en-1798626729000-xfzcyi",
-      "title": "Sterling today: Pound hits 52-week low as dollar rallies on Fed hike bets",
-      "summary": "",
-      "link": "https://www.investing.com/news/forex-news/sterling-today-pound-hits-52week-low-as-dollar-rallies-on-fed-hike-bets-5107186",
-      "publisher": "Investing.com",
-      "sourceId": "investing_en",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/GBP",
-        "GBP/USD",
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 95,
-      "pubTime": 1798626729000,
-      "isoDate": "2026-12-30",
-      "dateStr": "30/12/2026",
-      "timeAgo": "il y a 10 h"
-    },
-    {
-      "id": "investing_fr_fx-1798605020000-uf4mtc",
-      "title": "Le dollar proche d’un sommet de 22 mois après les minutes de la Fed",
-      "summary": "",
-      "link": "https://fr.investing.com/news/forex-news/devises-asiatiques--le-yen-frole-les-niveaux-dintervention-3747599",
-      "publisher": "Investing.com (FR)",
-      "sourceId": "investing_fr_fx",
-      "lang": "fr",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 95,
-      "pubTime": 1798605020000,
-      "isoDate": "2026-12-30",
-      "dateStr": "30/12/2026",
-      "timeAgo": "il y a 16 h"
-    },
-    {
-      "id": "investing_en-1798640439000-9xg6if",
-      "title": "Treasury yields rise for second day as investors brace for Fed minutes",
-      "summary": "",
-      "link": "https://www.investing.com/news/forex-news/euro-yields-hover-near-1month-highs-capping-inflationscarred-2026-5107181",
-      "publisher": "Investing.com",
-      "sourceId": "investing_en",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 80,
-      "pubTime": 1798640439000,
-      "isoDate": "2026-12-30",
-      "dateStr": "30/12/2026",
-      "timeAgo": "il y a 6 h"
-    },
-    {
-      "id": "investing_fr_fx-1798626729000-6r5yx0",
-      "title": "La livre sterling chute à son plus bas en 52 semaines face au dollar",
-      "summary": "",
-      "link": "https://fr.investing.com/news/forex-news/la-livre-sterling-chute-a-son-plus-bas-en-52-semaines-face-au-dollar-3747725",
-      "publisher": "Investing.com (FR)",
-      "sourceId": "investing_fr_fx",
-      "lang": "fr",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/GBP",
-        "GBP/USD",
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 65,
-      "pubTime": 1798626729000,
-      "isoDate": "2026-12-30",
-      "dateStr": "30/12/2026",
-      "timeAgo": "il y a 10 h"
-    },
-    {
-      "id": "investing_fr_eco-1798657556000-nj1cwy",
-      "title": "Presque tous les membres du FOMC anticipent de nouvelles hausses de taux",
-      "summary": "",
-      "link": "https://fr.investing.com/news/economy-news/presque-tous-les-membres-du-comite-de-politique-monetaire-de-la-fed-anticipent-de-nouvelles-hausses-de-taux-3748064",
-      "publisher": "Investing.com (FR)",
-      "sourceId": "investing_fr_eco",
-      "lang": "fr",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": false,
-      "importanceScore": 50,
-      "pubTime": 1798657556000,
-      "isoDate": "2026-12-30",
-      "dateStr": "30/12/2026",
-      "timeAgo": "il y a 1 h"
-    },
-    {
-      "id": "investing_fr_eco-1798629451000-wqrfe1",
-      "title": "L’inflation au Portugal ralentit à 3,0% en décembre",
-      "summary": "",
-      "link": "https://fr.investing.com/news/economy-news/linflation-au-portugal-ralentit-a-30-en-decembre-3747745",
-      "publisher": "Investing.com (FR)",
-      "sourceId": "investing_fr_eco",
-      "lang": "fr",
-      "category": "Macroéconomie",
-      "pairs": [
-        "EUR/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": false,
-      "importanceScore": 40,
-      "pubTime": 1798629451000,
-      "isoDate": "2026-12-30",
-      "dateStr": "30/12/2026",
-      "timeAgo": "il y a 9 h"
-    },
-    {
-      "id": "investing_fr_eco-1798621479000-o3rosl",
-      "title": "Minutes de la Fed, financement de l’IA et cyberattaques - ce qui anime les marchés",
-      "summary": "",
-      "link": "https://fr.investing.com/news/economy-news/minutes-de-la-fed-financement-de-lia-et-cyberattaques--ce-qui-anime-les-marches-3747686",
-      "publisher": "Investing.com (FR)",
-      "sourceId": "investing_fr_eco",
-      "lang": "fr",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": true,
-      "isKeyDossier": false,
-      "importanceScore": 50,
-      "pubTime": 1798621479000,
-      "isoDate": "2026-12-30",
-      "dateStr": "30/12/2026",
-      "timeAgo": "il y a 11 h"
-    },
-    {
-      "id": "investing_fr_comm-1798593700000-x1lpiy",
-      "title": "L’or reste en baisse après que les minutes de la Fed laissent entrevoir de nouvelles hausses",
-      "summary": "",
-      "link": "https://fr.investing.com/news/commodities-news/lor-sous-pression-avant-la-publication-des-minutes-de-la-fed-3747567",
+      "link": "https://fr.investing.com/news/commodities-news/lor-se-dirige-vers-sa-4e-perte-mensuelle-sur-fond-de-fed-restrictive-3748280",
       "publisher": "Investing.com (FR)",
       "sourceId": "investing_fr_comm",
       "lang": "fr",
@@ -193,38 +22,18 @@
         "CHF/USD"
       ],
       "isToday": true,
-      "isKeyDossier": true,
-      "importanceScore": 50,
-      "pubTime": 1798593700000,
-      "isoDate": "2026-12-30",
-      "dateStr": "30/12/2026",
-      "timeAgo": "il y a 19 h"
-    },
-    {
-      "id": "investing_fr_eco-1798646299000-iacc7j",
-      "title": "EIA : les stocks de pétrole brut américains augmentent, les réserves d’essence reculent",
-      "summary": "",
-      "link": "https://fr.investing.com/news/economy-news/eia--les-stocks-de-petrole-brut-americains-augmentent-les-reserves-dessence-reculent-3747976",
-      "publisher": "Investing.com (FR)",
-      "sourceId": "investing_fr_eco",
-      "lang": "fr",
-      "category": "Énergie & Pétrole",
-      "pairs": [
-        "EUR/USD"
-      ],
-      "isToday": true,
       "isKeyDossier": false,
-      "importanceScore": 35,
-      "pubTime": 1798646299000,
-      "isoDate": "2026-12-30",
-      "dateStr": "30/12/2026",
-      "timeAgo": "il y a 4 h"
+      "importanceScore": 50,
+      "pubTime": 1798682756000,
+      "isoDate": "2026-12-31",
+      "dateStr": "31/12/2026",
+      "timeAgo": "il y a 12 min"
     },
     {
-      "id": "investing_fr_comm-1798592373000-d98dx5",
-      "title": "Le pétrole poursuit sa baisse sous la pression des stocks américains",
+      "id": "investing_fr_comm-1798679089000-768jbx",
+      "title": "Le Brent et le WTI en route pour leur meilleure année depuis 2021",
       "summary": "",
-      "link": "https://fr.investing.com/news/commodities-news/le-petrole-recule-malgre-les-tensions-autour-dhormuz-et-de-liran-3747560",
+      "link": "https://fr.investing.com/news/commodities-news/le-petrole-mitige-alors-que-les-stocks-americains-compensent-les-attaques-dans-le-detroit-dormuz-3748271",
       "publisher": "Investing.com (FR)",
       "sourceId": "investing_fr_comm",
       "lang": "fr",
@@ -233,15 +42,15 @@
         "EUR/USD"
       ],
       "isToday": true,
-      "isKeyDossier": true,
+      "isKeyDossier": false,
       "importanceScore": 35,
-      "pubTime": 1798592373000,
-      "isoDate": "2026-12-30",
-      "dateStr": "30/12/2026",
-      "timeAgo": "il y a 19 h"
+      "pubTime": 1798679089000,
+      "isoDate": "2026-12-31",
+      "dateStr": "31/12/2026",
+      "timeAgo": "il y a 1 h"
     },
     {
-      "id": "ing-1797580800000-iuk2bx",
+      "id": "ing-1797580800000-i4myw8",
       "title": "FX Daily: Hawkish BoJ hike gives yen a chance",
       "summary": "The Bank of Japan has just delivered another hawkish rate hike, lifting the policy rate to 1.50%. Further tightening is promised. The BoJ is doing its best to protect the yen in what is otherwise a...",
       "link": "https://think.ing.com/articles/fx-daily-hawkish-boj-hike-gives-yen-a-chance/",
@@ -265,7 +74,93 @@
       "timeAgo": "il y a 12 j"
     },
     {
-      "id": "investing_en-1798572998000-wwoo4e",
+      "id": "investing_en-1798666955000-zya09r",
+      "title": "Loonie weakens slightly amid climb in the U.S. dollar after hawkish Fed minutes",
+      "summary": "",
+      "link": "https://www.investing.com/news/forex-news/loonie-weakens-slightly-amid-climb-in-the-us-dollar-after-hawkish-fed-minutes-5108007",
+      "publisher": "Investing.com",
+      "sourceId": "investing_en",
+      "lang": "en",
+      "category": "Banques Centrales",
+      "pairs": [
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": true,
+      "importanceScore": 85,
+      "pubTime": 1798666955000,
+      "isoDate": "2026-12-30",
+      "dateStr": "30/12/2026",
+      "timeAgo": "il y a 4 h"
+    },
+    {
+      "id": "investing_en-1798658357000-jcjt7p",
+      "title": "Dollar holds near 22-month high as Fed minutes show more rate hikes likely",
+      "summary": "",
+      "link": "https://www.investing.com/news/forex-news/asian-fx-yen-nears-intervention-levels-as-dollar-heads-for-decadebest-year-5107083",
+      "publisher": "Investing.com",
+      "sourceId": "investing_en",
+      "lang": "en",
+      "category": "Banques Centrales",
+      "pairs": [
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": true,
+      "importanceScore": 85,
+      "pubTime": 1798658357000,
+      "isoDate": "2026-12-30",
+      "dateStr": "30/12/2026",
+      "timeAgo": "il y a 6 h"
+    },
+    {
+      "id": "investing_en-1798626729000-ttkdem",
+      "title": "Sterling today: Pound hits 52-week low as dollar rallies on Fed hike bets",
+      "summary": "",
+      "link": "https://www.investing.com/news/forex-news/sterling-today-pound-hits-52week-low-as-dollar-rallies-on-fed-hike-bets-5107186",
+      "publisher": "Investing.com",
+      "sourceId": "investing_en",
+      "lang": "en",
+      "category": "Banques Centrales",
+      "pairs": [
+        "EUR/GBP",
+        "GBP/USD",
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": true,
+      "importanceScore": 85,
+      "pubTime": 1798626729000,
+      "isoDate": "2026-12-30",
+      "dateStr": "30/12/2026",
+      "timeAgo": "il y a 15 h"
+    },
+    {
+      "id": "investing_fr_fx-1798605020000-3q66xg",
+      "title": "Le dollar proche d’un sommet de 22 mois après les minutes de la Fed",
+      "summary": "",
+      "link": "https://fr.investing.com/news/forex-news/devises-asiatiques--le-yen-frole-les-niveaux-dintervention-3747599",
+      "publisher": "Investing.com (FR)",
+      "sourceId": "investing_fr_fx",
+      "lang": "fr",
+      "category": "Banques Centrales",
+      "pairs": [
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": true,
+      "importanceScore": 85,
+      "pubTime": 1798605020000,
+      "isoDate": "2026-12-30",
+      "dateStr": "30/12/2026",
+      "timeAgo": "il y a 21 h"
+    },
+    {
+      "id": "investing_en-1798572998000-viigcu",
       "title": "Dollar reaches 22-month high as Fed minutes loom",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/dollar-stands-strong-as-strikes-on-cuba-lift-safehaven-demand-yen-lingers-5105642",
@@ -286,7 +181,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_fx-1798540450000-58vunp",
+      "id": "investing_fr_fx-1798540450000-502ppj",
       "title": "La livre sterling progresse légèrement, freinée par la Fed et les tensions géopolitiques",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/la-livre-sterling-progresse-legerement-freinee-par-la-fed-et-les-tensions-geopolitiques-3747098",
@@ -309,7 +204,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_en-1798540450000-ku4151",
+      "id": "investing_en-1798540450000-o0hy90",
       "title": "Sterling today: Pound inches up as Fed outlook and global tensions cap gains",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/sterling-today-pound-inches-up-as-fed-outlook-and-global-tensions-cap-gains-5105836",
@@ -332,13 +227,13 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_comm-1798421938000-bgp19n",
-      "title": "Les prix de l’or reculent sous la pression du dollar et des anticipations de hausse des taux de la Fed",
+      "id": "investing_en-1798640439000-w85zrh",
+      "title": "Treasury yields rise for second day as investors brace for Fed minutes",
       "summary": "",
-      "link": "https://fr.investing.com/news/commodities-news/lor-recule-sous-la-pression-des-anticipations-de-hausse-des-taux-et-du-dollar-3746315",
-      "publisher": "Investing.com (FR)",
-      "sourceId": "investing_fr_comm",
-      "lang": "fr",
+      "link": "https://www.investing.com/news/forex-news/euro-yields-hover-near-1month-highs-capping-inflationscarred-2026-5107181",
+      "publisher": "Investing.com",
+      "sourceId": "investing_en",
+      "lang": "en",
       "category": "Banques Centrales",
       "pairs": [
         "EUR/USD",
@@ -346,14 +241,14 @@
       ],
       "isToday": false,
       "isKeyDossier": true,
-      "importanceScore": 75,
-      "pubTime": 1798421938000,
-      "isoDate": "2026-12-28",
-      "dateStr": "28/12/2026",
-      "timeAgo": "il y a 2 j"
+      "importanceScore": 70,
+      "pubTime": 1798640439000,
+      "isoDate": "2026-12-30",
+      "dateStr": "30/12/2026",
+      "timeAgo": "il y a 11 h"
     },
     {
-      "id": "ing-1797522180000-8aqy9j",
+      "id": "ing-1797522180000-7w6e9a",
       "title": "Czech National Bank review: Core inflation is the key to rate stability",
       "summary": "CENTRAL AND EASTERN EUROPE: The CNB unanimously kept its base rate unchanged at 4%, in line with market expectations. The environment remains pro-inflationary, with core inflation the key variable ...",
       "link": "https://think.ing.com/articles/cnb-review-core-inflation-is-the-key-to-rate-stability/",
@@ -373,7 +268,51 @@
       "timeAgo": "il y a 13 j"
     },
     {
-      "id": "investing_en-1798582271000-67cqdz",
+      "id": "investing_fr_fx-1798666955000-cx63jj",
+      "title": "Le dollar canadien recule légèrement face à la hausse du billet vert",
+      "summary": "",
+      "link": "https://fr.investing.com/news/forex-news/le-dollar-canadien-recule-legerement-face-a-la-hausse-du-billet-vert-3748157",
+      "publisher": "Investing.com (FR)",
+      "sourceId": "investing_fr_fx",
+      "lang": "fr",
+      "category": "FX & Devises",
+      "pairs": [
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": false,
+      "importanceScore": 55,
+      "pubTime": 1798666955000,
+      "isoDate": "2026-12-30",
+      "dateStr": "30/12/2026",
+      "timeAgo": "il y a 4 h"
+    },
+    {
+      "id": "investing_fr_fx-1798626729000-aejtxi",
+      "title": "La livre sterling chute à son plus bas en 52 semaines face au dollar",
+      "summary": "",
+      "link": "https://fr.investing.com/news/forex-news/la-livre-sterling-chute-a-son-plus-bas-en-52-semaines-face-au-dollar-3747725",
+      "publisher": "Investing.com (FR)",
+      "sourceId": "investing_fr_fx",
+      "lang": "fr",
+      "category": "FX & Devises",
+      "pairs": [
+        "EUR/GBP",
+        "GBP/USD",
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": true,
+      "importanceScore": 55,
+      "pubTime": 1798626729000,
+      "isoDate": "2026-12-30",
+      "dateStr": "30/12/2026",
+      "timeAgo": "il y a 15 h"
+    },
+    {
+      "id": "investing_en-1798582271000-8qe25y",
       "title": "Dollar holds firm as Cuba strike and chip dispute rattle markets",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/asia-fx-yen-nears-intervention-threshold-as-cuba-strikes-bolster-dollar-demand-5105733",
@@ -391,10 +330,52 @@
       "pubTime": 1798582271000,
       "isoDate": "2026-12-29",
       "dateStr": "29/12/2026",
-      "timeAgo": "il y a 22 h"
+      "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_ana-1798546800000-3jewqm",
+      "id": "ecb_press-1797602400000-xcnklp",
+      "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+      "summary": "",
+      "link": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+      "publisher": "BCE / ECB",
+      "sourceId": "ecb_press",
+      "lang": "en",
+      "category": "Banques Centrales",
+      "pairs": [
+        "EUR/USD",
+        "EUR/CHF"
+      ],
+      "isToday": false,
+      "isKeyDossier": true,
+      "importanceScore": 55,
+      "pubTime": 1797602400000,
+      "isoDate": "2026-12-18",
+      "dateStr": "18/12/2026",
+      "timeAgo": "il y a 12 j"
+    },
+    {
+      "id": "fed_press-1797539400000-ax77uz",
+      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "summary": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+      "publisher": "Federal Reserve",
+      "sourceId": "fed_press",
+      "lang": "en",
+      "category": "FX & Devises",
+      "pairs": [
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": true,
+      "importanceScore": 60,
+      "pubTime": 1797539400000,
+      "isoDate": "2026-12-17",
+      "dateStr": "17/12/2026",
+      "timeAgo": "il y a 13 j"
+    },
+    {
+      "id": "investing_fr_ana-1798546800000-9dwro8",
       "title": "La Fed relève ses taux alors que le marché du travail s’affaiblit",
       "summary": "",
       "link": "https://fr.investing.com/analysis/la-fed-releve-ses-taux-alors-que-le-marche-du-travail-saffaiblit-200458893",
@@ -415,28 +396,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_comm-1798508975000-3a7riz",
-      "title": "Les prix de l’or chutent sous la pression du dollar et des hausses de taux",
-      "summary": "",
-      "link": "https://fr.investing.com/news/commodities-news/lor-progresse-malgre-les-risques-geopolitiques-mais-les-paris-sur-la-fed-limitent-les-gains-3746964",
-      "publisher": "Investing.com (FR)",
-      "sourceId": "investing_fr_comm",
-      "lang": "fr",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/USD",
-        "CHF/USD"
-      ],
-      "isToday": false,
-      "isKeyDossier": true,
-      "importanceScore": 45,
-      "pubTime": 1798508975000,
-      "isoDate": "2026-12-29",
-      "dateStr": "29/12/2026",
-      "timeAgo": "il y a 1 j"
-    },
-    {
-      "id": "investing_en-1798496241000-e2uuo3",
+      "id": "investing_en-1798496241000-y98ynh",
       "title": "Dollar rises as chip curbs and US strike on Cuba hit risk appetite",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/asia-fx-yen-hits-5month-low-as-boj-flags-inflation-risks-from-currency-weakness-5104237",
@@ -454,10 +414,10 @@
       "pubTime": 1798496241000,
       "isoDate": "2026-12-28",
       "dateStr": "28/12/2026",
-      "timeAgo": "il y a 1 j"
+      "timeAgo": "il y a 2 j"
     },
     {
-      "id": "investing_fr_fx-1798426691000-tt02vh",
+      "id": "investing_fr_fx-1798426691000-gd4o7h",
       "title": "Le dollar monte après les restrictions sur les puces et une frappe militaire à Cuba",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/le-yen-atteint-un-plus-bas-de-5-mois-alors-que-la-boj-sinquiete-de-linflation-3746320",
@@ -478,7 +438,7 @@
       "timeAgo": "il y a 2 j"
     },
     {
-      "id": "investing_fr_fx-1798424482000-p7zrw7",
+      "id": "investing_fr_fx-1798424482000-is97o0",
       "title": "Le yen touche brièvement un plus bas de 5 mois après les signaux de la BOJ",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/le-yen-touche-brievement-un-plus-bas-de-5-mois-apres-les-signaux-de-la-boj-3746318",
@@ -500,7 +460,7 @@
       "timeAgo": "il y a 2 j"
     },
     {
-      "id": "investing_en-1798424482000-s4w9tn",
+      "id": "investing_en-1798424482000-b1vb72",
       "title": "Yen briefly hits 5-month low after BOJ policy signals",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/yen-briefly-hits-5month-low-after-boj-policy-signals-5104233",
@@ -522,29 +482,7 @@
       "timeAgo": "il y a 2 j"
     },
     {
-      "id": "investing_en-1798270432000-pc6erw",
-      "title": "Citi’s 2027 USD/JPY forecast: Key rate drivers and currency targets",
-      "summary": "",
-      "link": "https://www.investing.com/news/forex-news/citis-2027-usdjpy-forecast-key-rate-drivers-and-currency-targets-5104134",
-      "publisher": "Investing.com",
-      "sourceId": "investing_en",
-      "lang": "en",
-      "category": "FX & Devises",
-      "pairs": [
-        "EUR/JPY",
-        "USD/JPY",
-        "GBP/JPY"
-      ],
-      "isToday": false,
-      "isKeyDossier": true,
-      "importanceScore": 55,
-      "pubTime": 1798270432000,
-      "isoDate": "2026-12-26",
-      "dateStr": "26/12/2026",
-      "timeAgo": "il y a 4 j"
-    },
-    {
-      "id": "ecb_press-1797850800000-t0gnuz",
+      "id": "ecb_press-1797850800000-kdoe9u",
       "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
       "summary": "",
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
@@ -565,7 +503,7 @@
       "timeAgo": "il y a 9 j"
     },
     {
-      "id": "ecb_press-1797811200000-ozrskx",
+      "id": "ecb_press-1797811200000-nfph5y",
       "title": "Philip R. Lane: The December 2026 monetary policy decision",
       "summary": "",
       "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
@@ -582,31 +520,10 @@
       "pubTime": 1797811200000,
       "isoDate": "2026-12-21",
       "dateStr": "21/12/2026",
-      "timeAgo": "il y a 9 j"
+      "timeAgo": "il y a 10 j"
     },
     {
-      "id": "ecb_press-1797602400000-iwb3mc",
-      "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
-      "summary": "",
-      "link": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
-      "publisher": "BCE / ECB",
-      "sourceId": "ecb_press",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "EUR/CHF"
-      ],
-      "isToday": false,
-      "isKeyDossier": true,
-      "importanceScore": 55,
-      "pubTime": 1797602400000,
-      "isoDate": "2026-12-18",
-      "dateStr": "18/12/2026",
-      "timeAgo": "il y a 12 j"
-    },
-    {
-      "id": "ecb_press-1797584400000-bssrf2",
+      "id": "ecb_press-1797584400000-21la82",
       "title": "ECB wage tracker at 2.7% in 2027",
       "summary": "",
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
@@ -627,7 +544,7 @@
       "timeAgo": "il y a 12 j"
     },
     {
-      "id": "ing-1797519000000-o8t4tn",
+      "id": "ing-1797519000000-8pehev",
       "title": "ECB press conference sends hawkish signals",
       "summary": "Taken at face value, today's ECB meeting points to further rate hikes in 2027. For now, though, we're willing to bet against the bank",
       "link": "https://think.ing.com/articles/ecb-press-conference-sends-hawkish-signals/",
@@ -648,7 +565,7 @@
       "timeAgo": "il y a 13 j"
     },
     {
-      "id": "ecb_press-1797516000000-j7rw9c",
+      "id": "ecb_press-1797516000000-z96nf8",
       "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
       "summary": "",
       "link": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
@@ -669,7 +586,7 @@
       "timeAgo": "il y a 13 j"
     },
     {
-      "id": "ecb_press-1797513300000-d7lv43",
+      "id": "ecb_press-1797513300000-xj4w4i",
       "title": "Monetary policy decisions",
       "summary": "",
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
@@ -689,7 +606,70 @@
       "timeAgo": "il y a 13 j"
     },
     {
-      "id": "investing_en-1798553639000-3hv7k2",
+      "id": "investing_fr_eco-1798657556000-5byu63",
+      "title": "Presque tous les membres du FOMC anticipent de nouvelles hausses de taux",
+      "summary": "",
+      "link": "https://fr.investing.com/news/economy-news/presque-tous-les-membres-du-comite-de-politique-monetaire-de-la-fed-anticipent-de-nouvelles-hausses-de-taux-3748064",
+      "publisher": "Investing.com (FR)",
+      "sourceId": "investing_fr_eco",
+      "lang": "fr",
+      "category": "Banques Centrales",
+      "pairs": [
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": false,
+      "importanceScore": 40,
+      "pubTime": 1798657556000,
+      "isoDate": "2026-12-30",
+      "dateStr": "30/12/2026",
+      "timeAgo": "il y a 7 h"
+    },
+    {
+      "id": "investing_fr_eco-1798621479000-lioahn",
+      "title": "Minutes de la Fed, financement de l’IA et cyberattaques - ce qui anime les marchés",
+      "summary": "",
+      "link": "https://fr.investing.com/news/economy-news/minutes-de-la-fed-financement-de-lia-et-cyberattaques--ce-qui-anime-les-marches-3747686",
+      "publisher": "Investing.com (FR)",
+      "sourceId": "investing_fr_eco",
+      "lang": "fr",
+      "category": "Banques Centrales",
+      "pairs": [
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": true,
+      "importanceScore": 40,
+      "pubTime": 1798621479000,
+      "isoDate": "2026-12-30",
+      "dateStr": "30/12/2026",
+      "timeAgo": "il y a 17 h"
+    },
+    {
+      "id": "investing_fr_comm-1798593700000-k75cke",
+      "title": "L’or reste en baisse après que les minutes de la Fed laissent entrevoir de nouvelles hausses",
+      "summary": "",
+      "link": "https://fr.investing.com/news/commodities-news/lor-sous-pression-avant-la-publication-des-minutes-de-la-fed-3747567",
+      "publisher": "Investing.com (FR)",
+      "sourceId": "investing_fr_comm",
+      "lang": "fr",
+      "category": "Banques Centrales",
+      "pairs": [
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": true,
+      "importanceScore": 40,
+      "pubTime": 1798593700000,
+      "isoDate": "2026-12-30",
+      "dateStr": "30/12/2026",
+      "timeAgo": "il y a 1 j"
+    },
+    {
+      "id": "investing_en-1798553639000-qfe85s",
       "title": "Treasury yields jump to multi-week highs as haven demand fades, inflation worries",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/euro-yields-edge-higher-toward-1month-peaks-as-cuba-risks-fades-5105816",
@@ -708,7 +688,28 @@
       "isoDate": "2026-12-29",
       "dateStr": "29/12/2026",
       "timeAgo": "il y a 1 j"
+    },
+    {
+      "id": "investing_fr_comm-1798508975000-4klfpr",
+      "title": "Les prix de l’or chutent sous la pression du dollar et des hausses de taux",
+      "summary": "",
+      "link": "https://fr.investing.com/news/commodities-news/lor-progresse-malgre-les-risques-geopolitiques-mais-les-paris-sur-la-fed-limitent-les-gains-3746964",
+      "publisher": "Investing.com (FR)",
+      "sourceId": "investing_fr_comm",
+      "lang": "fr",
+      "category": "FX & Devises",
+      "pairs": [
+        "EUR/USD",
+        "CHF/USD"
+      ],
+      "isToday": false,
+      "isKeyDossier": true,
+      "importanceScore": 45,
+      "pubTime": 1798508975000,
+      "isoDate": "2026-12-29",
+      "dateStr": "29/12/2026",
+      "timeAgo": "il y a 2 j"
     }
   ],
-  "timestamp": "2026-12-30T20:36:35.533Z"
+  "timestamp": "2026-12-31T02:18:28.417Z"
 }
