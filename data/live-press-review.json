@@ -1,15 +1,15 @@
 {
   "success": true,
-  "total": 26,
+  "total": 25,
   "stats": {
     "fr": 16,
-    "en": 10,
+    "en": 9,
     "today": 1,
-    "keyDossiers": 24
+    "keyDossiers": 25
   },
   "articles": [
     {
-      "id": "investing_fr_eco-1798758504000-3ov18o",
+      "id": "investing_fr_eco-1798758504000-8cftpm",
       "title": "Trump impose des droits de douane de 35% sur les voitures canadiennes",
       "summary": "",
       "link": "https://fr.investing.com/news/economy-news/trump-impose-des-droits-de-douane-de-35-sur-les-voitures-canadiennes-3748818",
@@ -21,15 +21,15 @@
         "EUR/USD"
       ],
       "isToday": true,
-      "isKeyDossier": false,
+      "isKeyDossier": true,
       "importanceScore": 35,
       "pubTime": 1798758504000,
       "isoDate": "2027-01-01",
       "dateStr": "01/01/2027",
-      "timeAgo": "il y a 10 h"
+      "timeAgo": "il y a 18 h"
     },
     {
-      "id": "investing_en-1798750685000-2srvb2",
+      "id": "investing_en-1798750685000-ljzfak",
       "title": "Dollar closes out best year since 2014 as Fed hike bets swamp euro, pound",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-eyes-best-year-since-2015-yen-nears-intervention-5108458",
@@ -49,10 +49,10 @@
       "pubTime": 1798750685000,
       "isoDate": "2026-12-31",
       "dateStr": "31/12/2026",
-      "timeAgo": "il y a 12 h"
+      "timeAgo": "il y a 21 h"
     },
     {
-      "id": "investing_en-1798666955000-wvlie5",
+      "id": "investing_en-1798666955000-gu8f11",
       "title": "Loonie weakens slightly amid climb in the U.S. dollar after hawkish Fed minutes",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/loonie-weakens-slightly-amid-climb-in-the-us-dollar-after-hawkish-fed-minutes-5108007",
@@ -73,7 +73,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_en-1798658357000-0l7epj",
+      "id": "investing_en-1798658357000-k33fod",
       "title": "Dollar holds near 22-month high as Fed minutes show more rate hikes likely",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/asian-fx-yen-nears-intervention-levels-as-dollar-heads-for-decadebest-year-5107083",
@@ -94,7 +94,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_fx-1798605020000-av5gox",
+      "id": "investing_fr_fx-1798605020000-fe886m",
       "title": "Le dollar proche d’un sommet de 22 mois après les minutes de la Fed",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/devises-asiatiques--le-yen-frole-les-niveaux-dintervention-3747599",
@@ -115,7 +115,7 @@
       "timeAgo": "il y a 2 j"
     },
     {
-      "id": "investing_fr_fx-1798540450000-craauf",
+      "id": "investing_fr_fx-1798540450000-l60e08",
       "title": "La livre sterling progresse légèrement, freinée par la Fed et les tensions géopolitiques",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/la-livre-sterling-progresse-legerement-freinee-par-la-fed-et-les-tensions-geopolitiques-3747098",
@@ -135,10 +135,10 @@
       "pubTime": 1798540450000,
       "isoDate": "2026-12-29",
       "dateStr": "29/12/2026",
-      "timeAgo": "il y a 2 j"
+      "timeAgo": "il y a 3 j"
     },
     {
-      "id": "investing_en-1798726027000-1404qh",
+      "id": "investing_en-1798726027000-fbpopy",
       "title": "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/us-10year-yield-heads-for-1st-yearend-above-5-since-2001-on-fed-pivots-5108771",
@@ -156,10 +156,10 @@
       "pubTime": 1798726027000,
       "isoDate": "2026-12-31",
       "dateStr": "31/12/2026",
-      "timeAgo": "il y a 19 h"
+      "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_en-1798640439000-tg4rh0",
+      "id": "investing_en-1798640439000-fvpv7d",
       "title": "Treasury yields rise for second day as investors brace for Fed minutes",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/euro-yields-hover-near-1month-highs-capping-inflationscarred-2026-5107181",
@@ -177,10 +177,10 @@
       "pubTime": 1798640439000,
       "isoDate": "2026-12-30",
       "dateStr": "30/12/2026",
-      "timeAgo": "il y a 1 j"
+      "timeAgo": "il y a 2 j"
     },
     {
-      "id": "investing_fr_fx-1798757857000-v39jj8",
+      "id": "investing_fr_fx-1798757857000-d6gixr",
       "title": "Le dollar canadien clôture 2026 en baisse d’environ 5% sur l’année",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/le-dollar-canadien-cloture-2026-en-baisse-denviron-5-sur-lannee-3748813",
@@ -193,15 +193,15 @@
         "CHF/USD"
       ],
       "isToday": false,
-      "isKeyDossier": false,
+      "isKeyDossier": true,
       "importanceScore": 55,
       "pubTime": 1798757857000,
       "isoDate": "2026-12-31",
       "dateStr": "31/12/2026",
-      "timeAgo": "il y a 10 h"
+      "timeAgo": "il y a 19 h"
     },
     {
-      "id": "investing_fr_fx-1798718177000-4vwyfp",
+      "id": "investing_fr_fx-1798718177000-cjb8j2",
       "title": "L’avenir du dollar en tant que principale monnaie mondiale",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/lavenir-du-dollar-en-tant-que-principale-monnaie-mondiale-3748483",
@@ -219,10 +219,10 @@
       "pubTime": 1798718177000,
       "isoDate": "2026-12-31",
       "dateStr": "31/12/2026",
-      "timeAgo": "il y a 21 h"
+      "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_en-1798718177000-y59cmg",
+      "id": "investing_en-1798718177000-dsii34",
       "title": "Breaking down the dollar’s future as the world’s leading currency",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/breaking-down-the-dollars-future-as-the-worlds-leading-currency-5108670",
@@ -240,10 +240,10 @@
       "pubTime": 1798718177000,
       "isoDate": "2026-12-31",
       "dateStr": "31/12/2026",
-      "timeAgo": "il y a 21 h"
+      "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_fx-1798710729000-v7lohw",
+      "id": "investing_fr_fx-1798710729000-wy4wxj",
       "title": "La livre sterling se dirige vers sa pire année depuis 2022 face au dollar",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/la-livre-sterling-se-dirige-vers-sa-pire-annee-depuis-2022-face-au-dollar-3748398",
@@ -263,10 +263,10 @@
       "pubTime": 1798710729000,
       "isoDate": "2026-12-31",
       "dateStr": "31/12/2026",
-      "timeAgo": "il y a 23 h"
+      "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_en-1798710729000-dtv0gf",
+      "id": "investing_en-1798710729000-ga3zfk",
       "title": "Sterling today: Pound heads for worst year since 2022 as dollar dominates",
       "summary": "",
       "link": "https://www.investing.com/news/forex-news/sterling-today-pound-heads-for-worst-year-since-2022-as-dollar-dominates-5108543",
@@ -286,10 +286,10 @@
       "pubTime": 1798710729000,
       "isoDate": "2026-12-31",
       "dateStr": "31/12/2026",
-      "timeAgo": "il y a 23 h"
+      "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_eco-1798707672000-bx8apw",
+      "id": "investing_fr_eco-1798707672000-i8v0ay",
       "title": "Ton hawkish de la Fed, tensions avec l’Iran et droits de douane sur le cuivre",
       "summary": "",
       "link": "https://fr.investing.com/news/economy-news/ton-hawkish-de-la-fed-tensions-avec-liran-et-droits-de-douane-sur-le-cuivre-3748383",
@@ -310,7 +310,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_fx-1798693542000-nny3ds",
+      "id": "investing_fr_fx-1798693542000-qm0erh",
       "title": "Le dollar clôture sa meilleure année depuis 2014 face à l’euro et la livre",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/les-devises-asiatiques-mitigees-alors-que-le-dollar-vise-sa-meilleure-annee-depuis-2015-3748304",
@@ -331,7 +331,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_fx-1798666955000-i6u7l6",
+      "id": "investing_fr_fx-1798666955000-2g29s1",
       "title": "Le dollar canadien recule légèrement face à la hausse du billet vert",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/le-dollar-canadien-recule-legerement-face-a-la-hausse-du-billet-vert-3748157",
@@ -352,7 +352,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_fx-1798626729000-div0il",
+      "id": "investing_fr_fx-1798626729000-8vct4j",
       "title": "La livre sterling chute à son plus bas en 52 semaines face au dollar",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/la-livre-sterling-chute-a-son-plus-bas-en-52-semaines-face-au-dollar-3747725",
@@ -372,10 +372,10 @@
       "pubTime": 1798626729000,
       "isoDate": "2026-12-30",
       "dateStr": "30/12/2026",
-      "timeAgo": "il y a 1 j"
+      "timeAgo": "il y a 2 j"
     },
     {
-      "id": "ecb_press-1797850800000-fouill",
+      "id": "ecb_press-1797850800000-l42hp2",
       "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
       "summary": "",
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
@@ -393,10 +393,10 @@
       "pubTime": 1797850800000,
       "isoDate": "2026-12-21",
       "dateStr": "21/12/2026",
-      "timeAgo": "il y a 10 j"
+      "timeAgo": "il y a 11 j"
     },
     {
-      "id": "ecb_press-1797811200000-q7spku",
+      "id": "ecb_press-1797811200000-rzqtvj",
       "title": "Philip R. Lane: The December 2026 monetary policy decision",
       "summary": "",
       "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
@@ -416,28 +416,7 @@
       "timeAgo": "il y a 11 j"
     },
     {
-      "id": "ecb_press-1797602400000-3ny7my",
-      "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
-      "summary": "",
-      "link": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
-      "publisher": "BCE / ECB",
-      "sourceId": "ecb_press",
-      "lang": "en",
-      "category": "Banques Centrales",
-      "pairs": [
-        "EUR/USD",
-        "EUR/CHF"
-      ],
-      "isToday": false,
-      "isKeyDossier": true,
-      "importanceScore": 55,
-      "pubTime": 1797602400000,
-      "isoDate": "2026-12-18",
-      "dateStr": "18/12/2026",
-      "timeAgo": "il y a 13 j"
-    },
-    {
-      "id": "bfm_eco-1798736405000-3eza0u",
+      "id": "bfm_eco-1798736405000-b5uqpb",
       "title": "2026 aura été l'année du comeback pour le dollar",
       "summary": "2026 aura été l'année du comeback pour le dollar Après une année 2025 difficile, notamment à cause des droits de douane de Donald Trump, le dollar a repris des couleurs en 2026, notamment face à l'...",
       "link": "https://www.bfmtv.com/economie/video-2026-aura-ete-l-annee-du-comeback-pour-le-dollar_VN-202612310399.html",
@@ -455,10 +434,10 @@
       "pubTime": 1798736405000,
       "isoDate": "2026-12-31",
       "dateStr": "31/12/2026",
-      "timeAgo": "il y a 16 h"
+      "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_fx-1798726027000-isjta4",
+      "id": "investing_fr_fx-1798726027000-6o7xzh",
       "title": "Le rendement américain à 10 ans clôture l’année au-dessus de 5% pour la première fois depuis 2001",
       "summary": "",
       "link": "https://fr.investing.com/news/forex-news/le-rendement-americain-a-10-ans-cloture-lannee-audessus-de-5-pour-la-premiere-fois-depuis-2001-3748547",
@@ -475,10 +454,10 @@
       "pubTime": 1798726027000,
       "isoDate": "2026-12-31",
       "dateStr": "31/12/2026",
-      "timeAgo": "il y a 19 h"
+      "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_eco-1798717106000-t5gc6d",
+      "id": "investing_fr_eco-1798717106000-gze31y",
       "title": "Morgan Stanley prévoit trois hausses de taux de la Fed en 2027",
       "summary": "",
       "link": "https://fr.investing.com/news/economy-news/morgan-stanley-prevoit-trois-hausses-de-taux-de-la-fed-en-2027-3748468",
@@ -496,10 +475,10 @@
       "pubTime": 1798717106000,
       "isoDate": "2026-12-31",
       "dateStr": "31/12/2026",
-      "timeAgo": "il y a 21 h"
+      "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_eco-1798657556000-eilv3v",
+      "id": "investing_fr_eco-1798657556000-6b6xns",
       "title": "Presque tous les membres du FOMC anticipent de nouvelles hausses de taux",
       "summary": "",
       "link": "https://fr.investing.com/news/economy-news/presque-tous-les-membres-du-comite-de-politique-monetaire-de-la-fed-anticipent-de-nouvelles-hausses-de-taux-3748064",
@@ -520,7 +499,7 @@
       "timeAgo": "il y a 1 j"
     },
     {
-      "id": "investing_fr_comm-1798593700000-wgl1bi",
+      "id": "investing_fr_comm-1798593700000-ndnqhi",
       "title": "L’or reste en baisse après que les minutes de la Fed laissent entrevoir de nouvelles hausses",
       "summary": "",
       "link": "https://fr.investing.com/news/commodities-news/lor-sous-pression-avant-la-publication-des-minutes-de-la-fed-3747567",
@@ -541,7 +520,7 @@
       "timeAgo": "il y a 2 j"
     },
     {
-      "id": "investing_fr_ana-1798546800000-5nwohz",
+      "id": "investing_fr_ana-1798546800000-3iepwo",
       "title": "La Fed relève ses taux alors que le marché du travail s’affaiblit",
       "summary": "",
       "link": "https://fr.investing.com/analysis/la-fed-releve-ses-taux-alors-que-le-marche-du-travail-saffaiblit-200458893",
@@ -559,8 +538,8 @@
       "pubTime": 1798546800000,
       "isoDate": "2026-12-29",
       "dateStr": "29/12/2026",
-      "timeAgo": "il y a 2 j"
+      "timeAgo": "il y a 3 j"
     }
   ],
-  "timestamp": "2027-01-01T09:28:42.908Z"
+  "timestamp": "2027-01-01T17:58:52.579Z"
 }
